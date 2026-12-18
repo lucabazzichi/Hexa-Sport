@@ -5142,6 +5142,7 @@ try {
         if (typeof parsed.teamLogo === 'string') settings.teamLogo = parsed.teamLogo;
         if (parsed.teamLogoBySeason && typeof parsed.teamLogoBySeason === 'object') settings.teamLogoBySeason = parsed.teamLogoBySeason;
         if (parsed.opponentLogos && typeof parsed.opponentLogos === 'object') settings.opponentLogos = parsed.opponentLogos;
+        if (parsed.compLogos && typeof parsed.compLogos === 'object') settings.compLogos = parsed.compLogos;
       }
     }
   }
@@ -14324,6 +14325,13 @@ var hxMain = {res:'', lab:'', home:'', away:''}; var hxS1pos='alto'; var hxPhoto
 var hxPhoto = null, hxColor = null, hxCompLogo = null;
 var xt = {clogo:{on:false,val:''}, spon:{on:false,val:''}, comp:{on:false,val:'Serie A'}, gior:{on:false,val:'Giornata'}, marc:{on:false,val:''}, hash:{on:false,val:'#Forza'}};
 
+function compLogoKey(name){ return String(name||'').trim().toLowerCase() || '*'; }
+function getCompLogo(name){ return (settings.compLogos && settings.compLogos[compLogoKey(name)]) || null; }
+function setCompLogo(name, dataUrl){
+  if(!settings.compLogos) settings.compLogos = {};
+  if(dataUrl) settings.compLogos[compLogoKey(name)] = dataUrl; else delete settings.compLogos[compLogoKey(name)];
+  try { saveSettings(); } catch(e) {}
+}
 function hxNames1(h,a){ return '<span class="nm h">'+hxEsc(h)+'</span> <em>vs</em> <span class="nm a">'+hxEsc(a)+'</span>'; }
 function hxEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function hxInitials(s){s=String(s||'').trim(); if(!s) return '?'; var w=s.split(/\s+/),r=''; for(var i=0;i<w.length&&r.length<3;i++){if(w[i][0])r+=w[i][0];} return r.toUpperCase();}
@@ -14489,7 +14497,10 @@ function hxBuild(){
   document.getElementById('hxFmtChips').addEventListener('click',function(e){var c=e.target.closest('.hx-chip'); if(!c)return; hxCur.fmt=c.getAttribute('data-fmt'); var ch=this.children; for(var i=0;i<ch.length;i++) ch[i].classList.remove('on'); c.classList.add('on'); hxRender();});
   document.getElementById('hxSwatches').addEventListener('click',function(e){var c=e.target.closest('.hx-swt'); if(!c)return; var ch=this.children; for(var i=0;i<ch.length;i++) ch[i].classList.remove('on'); c.classList.add('on'); hxColor=c.getAttribute('data-col'); var g=document.getElementById('hxg'); if(g) hxSetColor(g,hxColor);});
   document.getElementById('hxPhotoInput').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0]; if(!f)return; hxLoadPhoto(f); try{e.target.value='';}catch(_){}});
-  document.getElementById('hxClogoInput').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){hxCompLogo=r.result; xt.clogo.on=true; hxSyncControls(); hxRender();}; r.readAsDataURL(f);});
+  document.getElementById('hxClogoInput').addEventListener('change',function(e){var inp=e.target; var f=inp.files&&inp.files[0]; if(!f)return;
+    var use=function(url){ hxCompLogo=url; setCompLogo(hxData().comp, url); xt.clogo.on=true; hxSyncControls(); hxRender(); inp.value=''; };
+    loadAndResizeImage(f, 240, use, function(){ var r=new FileReader(); r.onload=function(){ use(r.result); }; r.readAsDataURL(f); });
+  });
   var scr=document.getElementById('hxScritte');
   scr.addEventListener('click',function(e){var t=e.target.closest('.hx-tog'); if(!t)return; var k=t.getAttribute('data-x'); xt[k].on=!xt[k].on; t.classList.toggle('on',xt[k].on); var inp=document.querySelector('.hx-tin[data-x="'+k+'"]'); if(inp) inp.disabled=!xt[k].on; hxApply();});
   scr.addEventListener('input',function(e){var inp=e.target.closest('.hx-tin'); if(!inp)return; xt[inp.getAttribute('data-x')].val=inp.value; hxApply();});
@@ -14505,7 +14516,8 @@ function openHexaShare(){
   hxBuild();
   hxPhoto=null; hxColor=null; hxCompLogo=null; hxCur={style:1,fmt:'ar45'};
   var d=hxData();
-  xt.clogo={on:false,val:''};
+  hxCompLogo=getCompLogo(d.comp);
+  xt.clogo={on:!!hxCompLogo,val:''};
   xt.spon={on:false,val:''};
   xt.comp={on:!!d.comp, val:(d.comp||'Serie A')};
   xt.gior={on:false, val:'Giornata'};
