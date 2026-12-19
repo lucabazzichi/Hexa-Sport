@@ -1481,10 +1481,20 @@
   .bar-fill.red { background: var(--red); }
   .bar-fill.orange { background: #f0883e; }
   .bar-fill.white { background: var(--text); }
+  .bar-fill.muted { background: var(--text3); }
   .conv-red { color: var(--red); font-weight: 500; }
   .conv-orange { color: #f0883e; font-weight: 500; }
   .conv-white { color: var(--text); }
   .conv-green { color: var(--green); font-weight: 500; }
+  .conv-muted { color: var(--text3); }
+  /* Filtro competizione */
+  .comp-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .comp-chips::-webkit-scrollbar { display: none; }
+  .comp-chip { flex: none; font: inherit; font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--text2); background: var(--bg2); border: 1px solid var(--border2); border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; transition: all .15s; }
+  .comp-chip:hover { color: var(--text); }
+  .comp-chip.on { color: var(--accent); border-color: var(--accent); background: rgba(232,160,32,.12); }
+  .comp-chip small { font-size: 12px; font-weight: 600; color: var(--text3); margin-left: 5px; }
+  .comp-chip.on small { color: var(--accent); opacity: .75; }
   .bar-fill.blue { background: var(--blue); }
   .num-good { color: var(--green); font-weight: 500; }
   .num-bad { color: var(--red); font-weight: 500; }
@@ -3148,6 +3158,7 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 
   <div class="page" id="page-partite">
     <h1 class="page-mobile-title"><span class="pmt-icon">🏒</span><span data-i18n="navMatches">Partite</span></h1>
+    <div class="comp-chips" style="display:none"></div>
     <div class="action-bar" id="partite-action-bar">
       <button class="btn btn-primary" onclick="openNewPartita()"><span data-i18n="addMatch">+ Aggiungi partita</span></button>
       <!-- Iter 6: Avversari list -->
@@ -3168,6 +3179,7 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 
   <div class="page" id="page-giocatori">
     <h1 class="page-mobile-title"><span class="pmt-icon">👤</span><span data-i18n="navPlayers">Giocatori</span></h1>
+    <div class="comp-chips" style="display:none"></div>
     <div class="action-bar">
       <button class="btn btn-primary" onclick="openModal('modal-giocatore')"><span data-i18n="addPlayer">+ Aggiungi giocatore</span></button>
       <div class="export-menu-wrap" id="players-export-wrap" style="margin-left:auto;">
@@ -3189,6 +3201,7 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 
   <div class="page" id="page-portieri">
     <h1 class="page-mobile-title"><span class="pmt-icon">🥅</span><span data-i18n="navGoalies">Portieri</span></h1>
+    <div class="comp-chips" style="display:none"></div>
     <div class="action-bar">
       <button class="btn btn-primary" onclick="openModal('modal-portiere')"><span data-i18n="addGoalie">+ Aggiungi portiere</span></button>
       <div class="export-menu-wrap" id="goalies-export-wrap" style="margin-left:auto;">
@@ -4026,6 +4039,7 @@ var I18N = {
     deleteSelected: 'Elimina selezionate', confirmBulkDelete: 'Eliminare {N} partite? Operazione irreversibile.',
     // Iter 4: form streak
     formLast5: 'Ultime 5 partite', formNoMatches: 'Nessuna partita in stagione',
+    compAll: 'Tutte', compNone: 'Senza competizione',
     // Iter 7a: export menu
     exportLabel: 'Esporta', exportPng: '📷 Esporta PNG', exportPdf: '📄 Esporta PDF', exportXlsx: '📊 Esporta Excel', mvpTooltip: 'Migliore in campo',
     exportCsv: '📥 Esporta CSV', exportPlayersCsv: 'Esporta giocatori CSV', exportGoaliesCsv: 'Esporta portieri CSV',
@@ -6995,13 +7009,13 @@ function exportPlayersCSV() {
   // Build header row from PLAYER_STAT_KEYS for stat columns + leading fixed columns
   var header = [
     t('thPlayer'), t('thNumber') || '#', t('thRole') || t('rolePortiere'),
-    t('thPG'), t('chartMinutes') || 'Minuti'
+    t('thPG'), 'Minuti'
   ];
   for (var ii = 0; ii < PLAYER_STAT_KEYS.length; ii++) {
     header.push(t(PLAYER_STAT_KEYS[ii].labelKey || PLAYER_STAT_KEYS[ii].key));
   }
   // Derived columns
-  header.push('TD%', 'Rig%');
+  header.push('Conv%', 'TD%', 'Rig%');
 
   var rows = [header];
   // Sort by name
@@ -7010,7 +7024,7 @@ function exportPlayersCSV() {
   });
   for (var i = 0; i < players.length; i++) {
     var pl = players[i];
-    var agg = aggregatePlayerStats(pl.id);
+    var agg = aggregatePlayerStats(pl.id, getPartiteFiltered());
     if (agg.pg === 0) continue; // skip players with no games this season
     var row = [pl.nome, pl.numero || '', translateRole(pl.ruolo) || '', agg.pg, agg.minuti];
     for (var k = 0; k < PLAYER_STAT_KEYS.length; k++) {
@@ -7019,19 +7033,20 @@ function exportPlayersCSV() {
     // TD%  = tdSeg / (tdSeg + tdSb)
     var tdTot = (agg.tdSeg || 0) + (agg.tdSb || 0);
     var rigTot = (agg.rigSeg || 0) + (agg.rigSb || 0);
+    row.push(shotConv(agg) === null ? '—' : shotConv(agg).toFixed(1) + '%');
     row.push(tdTot > 0 ? ((agg.tdSeg / tdTot * 100).toFixed(1) + '%') : '—');
     row.push(rigTot > 0 ? ((agg.rigSeg / rigTot * 100).toFixed(1) + '%') : '—');
     rows.push(row);
   }
   var teamSlug = (getTeamName(currentSeason) || 'team').replace(/[^a-zA-Z0-9]/g, '_');
-  var fname = 'Hockey_Stats_giocatori_' + currentSeason.replace('/', '-') + '_' + teamSlug + '.csv';
+  var fname = 'Hexa_Sport_giocatori_' + currentSeason.replace('/', '-') + compFileSuffix() + '_' + teamSlug + '.csv';
   downloadCsv(fname, rows);
 }
 
 function exportGoaliesCSV() {
   var header = [
     t('thGoalie'), t('thNumber') || '#',
-    t('thPG'), t('chartMinutes') || 'Minuti'
+    t('thPG'), 'Minuti'
   ];
   for (var ii = 0; ii < GOALIE_STAT_KEYS.length; ii++) {
     header.push(t(GOALIE_STAT_KEYS[ii].labelKey || GOALIE_STAT_KEYS[ii].key));
@@ -7044,7 +7059,7 @@ function exportGoaliesCSV() {
   });
   for (var i = 0; i < goalies.length; i++) {
     var go = goalies[i];
-    var agg = aggregateGoalieStats(go.id);
+    var agg = aggregateGoalieStats(go.id, getPartiteFiltered());
     if (agg.pg === 0) continue;
     var row = [go.nome, go.numero || '', agg.pg, agg.minuti];
     for (var k = 0; k < GOALIE_STAT_KEYS.length; k++) {
@@ -7058,7 +7073,7 @@ function exportGoaliesCSV() {
     rows.push(row);
   }
   var teamSlug = (getTeamName(currentSeason) || 'team').replace(/[^a-zA-Z0-9]/g, '_');
-  var fname = 'Hockey_Stats_portieri_' + currentSeason.replace('/', '-') + '_' + teamSlug + '.csv';
+  var fname = 'Hexa_Sport_portieri_' + currentSeason.replace('/', '-') + compFileSuffix() + '_' + teamSlug + '.csv';
   downloadCsv(fname, rows);
 }
 
@@ -7120,7 +7135,7 @@ function buildStatsXLSX(headers, rows, colWidths) {
 
   // Row 0: title band (team + season)
   setCell(0, 0, xlsxTitleCell(teamName, 'left'));
-  setCell(0, nCols - 1, xlsxTitleCell(currentSeason, 'right'));
+  setCell(0, nCols - 1, xlsxTitleCell(currentSeason + (compFilterLabel() ? ' \u00B7 ' + compFilterLabel() : ''), 'right'));
   var merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: nCols - 2 } }];
 
   // Row 1: spacer (invisible)
@@ -7136,7 +7151,16 @@ function buildStatsXLSX(headers, rows, colWidths) {
       var v = rdata[ci];
       // First column = bold (name); others normal
       var styles = (ci === 0) ? { bold: true, halign: 'left' } : { halign: 'center' };
-      setCell(3 + ri, ci, xlsxStyledCell(v, styles));
+      var numFmt = null;
+      if (ci > 0 && typeof v === 'string') {
+        var mPct = v.match(/^(-?\d+(?:\.\d+)?)%$/);
+        if (mPct) { v = parseFloat(mPct[1]) / 100; numFmt = '0.0%'; }
+        else if (/^-?\d+\.\d+$/.test(v)) { numFmt = '0.00'; v = parseFloat(v); }
+        else if (/^\d+$/.test(v)) { v = parseInt(v, 10); }
+      }
+      var cellObj = xlsxStyledCell(v, styles);
+      if (numFmt) cellObj.z = numFmt;
+      setCell(3 + ri, ci, cellObj);
     }
   }
 
@@ -7169,23 +7193,24 @@ function exportPlayersXLSX() {
     try {
       var headers = [
         t('thPlayer'), t('thNumber') || '#', t('thRole') || t('rolePortiere'),
-        t('thPG'), t('chartMinutes') || 'Minuti'
+        t('thPG'), 'Minuti'
       ];
       for (var ii = 0; ii < PLAYER_STAT_KEYS.length; ii++) {
         headers.push(t(PLAYER_STAT_KEYS[ii].labelKey || PLAYER_STAT_KEYS[ii].key));
       }
-      headers.push('TD%', 'Rig%');
+      headers.push('Conv%', 'TD%', 'Rig%');
 
       var rows = [];
       var players = DB.giocatori.slice().sort(function(a,b){ return (a.nome || '').localeCompare(b.nome || ''); });
       for (var i = 0; i < players.length; i++) {
         var pl = players[i];
-        var agg = aggregatePlayerStats(pl.id);
+        var agg = aggregatePlayerStats(pl.id, getPartiteFiltered());
         if (agg.pg === 0) continue;
         var row = [pl.nome, pl.numero || '', translateRole(pl.ruolo) || '', agg.pg, agg.minuti];
         for (var k = 0; k < PLAYER_STAT_KEYS.length; k++) row.push(agg[PLAYER_STAT_KEYS[k].key] || 0);
         var tdTot = (agg.tdSeg || 0) + (agg.tdSb || 0);
         var rigTot = (agg.rigSeg || 0) + (agg.rigSb || 0);
+        row.push(shotConv(agg) === null ? '—' : shotConv(agg).toFixed(1) + '%');
         row.push(tdTot > 0 ? ((agg.tdSeg / tdTot * 100).toFixed(1) + '%') : '—');
         row.push(rigTot > 0 ? ((agg.rigSeg / rigTot * 100).toFixed(1) + '%') : '—');
         rows.push(row);
@@ -7193,12 +7218,12 @@ function exportPlayersXLSX() {
       // Column widths: Name 22, #  6, Role 14, PG 7, Min 8, then stats 9 each
       var colWidths = [22, 6, 14, 7, 8];
       for (var pcw = 0; pcw < PLAYER_STAT_KEYS.length; pcw++) colWidths.push(9);
-      colWidths.push(8, 8);  // TD% Rig%
+      colWidths.push(8, 8, 8);  // Conv% TD% Rig%
 
       var built = buildStatsXLSX(headers, rows, colWidths);
-      XLSX.utils.book_append_sheet(built.wb, built.ws, t('menuGiocatori') || 'Giocatori');
+      XLSX.utils.book_append_sheet(built.wb, built.ws, t('navPlayers') || 'Giocatori');
       var teamSlug = (getTeamName(currentSeason) || 'team').replace(/[^a-zA-Z0-9]/g, '_');
-      var fname = 'Hockey_Stats_giocatori_' + currentSeason.replace('/', '-') + '_' + teamSlug + '.xlsx';
+      var fname = 'Hexa_Sport_giocatori_' + currentSeason.replace('/', '-') + compFileSuffix() + '_' + teamSlug + '.xlsx';
       XLSX.writeFile(built.wb, fname);
     } catch (e) { console.error(e); }
     hidePdfToast();
@@ -7213,7 +7238,7 @@ function exportGoaliesXLSX() {
     try {
       var headers = [
         t('thGoalie'), t('thNumber') || '#',
-        t('thPG'), t('chartMinutes') || 'Minuti'
+        t('thPG'), 'Minuti'
       ];
       for (var ii = 0; ii < GOALIE_STAT_KEYS.length; ii++) {
         headers.push(t(GOALIE_STAT_KEYS[ii].labelKey || GOALIE_STAT_KEYS[ii].key));
@@ -7224,7 +7249,7 @@ function exportGoaliesXLSX() {
       var goalies = DB.portieri.slice().sort(function(a,b){ return (a.nome || '').localeCompare(b.nome || ''); });
       for (var i = 0; i < goalies.length; i++) {
         var go = goalies[i];
-        var agg = aggregateGoalieStats(go.id);
+        var agg = aggregateGoalieStats(go.id, getPartiteFiltered());
         if (agg.pg === 0) continue;
         var row = [go.nome, go.numero || '', agg.pg, agg.minuti];
         for (var k = 0; k < GOALIE_STAT_KEYS.length; k++) row.push(agg[GOALIE_STAT_KEYS[k].key] || 0);
@@ -7239,9 +7264,9 @@ function exportGoaliesXLSX() {
       colWidths.push(8, 8, 11);  // SV%, GAA, Clean Sheets
 
       var built = buildStatsXLSX(headers, rows, colWidths);
-      XLSX.utils.book_append_sheet(built.wb, built.ws, t('menuPortieri') || 'Portieri');
+      XLSX.utils.book_append_sheet(built.wb, built.ws, t('navGoalies') || 'Portieri');
       var teamSlug = (getTeamName(currentSeason) || 'team').replace(/[^a-zA-Z0-9]/g, '_');
-      var fname = 'Hockey_Stats_portieri_' + currentSeason.replace('/', '-') + '_' + teamSlug + '.xlsx';
+      var fname = 'Hexa_Sport_portieri_' + currentSeason.replace('/', '-') + compFileSuffix() + '_' + teamSlug + '.xlsx';
       XLSX.writeFile(built.wb, fname);
     } catch (e) { console.error(e); }
     hidePdfToast();
@@ -7262,7 +7287,7 @@ function exportMatchPDF() {
   document.body.appendChild(toast);
 
   // Lazy-load libs and then generate
-  Promise.all([loadScript(CDN_JSPDF), loadScript(CDN_AUTOTABLE)])
+  loadScript(CDN_JSPDF).then(function(){ return loadScript(CDN_AUTOTABLE); })
     .then(function(){ doExportPDF(); })
     .catch(function(err){
       console.error(err);
@@ -7280,6 +7305,11 @@ function exportMatchPDF() {
 //   - As `autoTable(doc, opts)` global (very new)
 // This helper tries all of them and throws a clear error if none work.
 function callAutoTable(doc, opts) {
+  // If the table plugin loaded before jsPDF it did not attach itself: attach it now.
+  if (doc && typeof doc.autoTable !== 'function' && typeof window.applyPlugin === 'function') {
+    var _J = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+    if (_J) { try { window.applyPlugin(_J); } catch (e) {} }
+  }
   if (doc && typeof doc.autoTable === 'function') {
     return doc.autoTable(opts);
   }
@@ -7438,16 +7468,18 @@ function doExportPDF() {
   }
 
   // ===== Team stats summary box =====
-  var totTiri = Number(p.tiriF) || 0;
+  var totTiri = 0;
   var totTiriP = 0, totRec = 0, totFalli = 0, totPersi = 0;
   for (var jj = 0; jj < conv.length; jj++) {
     var stJ = statsG[conv[jj]] || {};
+    totTiri  += Number(stJ.tiri) || 0;
     totTiriP += Number(stJ.tiriPorta) || 0;
     totRec   += Number(stJ.recuperi) || 0;
     totFalli += Number(stJ.falli) || 0;
     totPersi += Number(stJ.persi) || 0;
   }
-  var convPct = totTiri > 0 ? ((p.golF / totTiri) * 100).toFixed(1) + '%' : '\u2014';
+  if (totTiri === 0) totTiri = Number(p.tiriF) || 0;   // vecchie partite senza tiri per giocatore
+  var convPct = totTiriP > 0 ? (Math.min(100, (Number(p.golF) || 0) / totTiriP * 100)).toFixed(1) + '%' : '\u2014';
   // Fix: use clean, hardcoded short labels (not chart keys that might not be translated)
   var teamBox = [
     ['TIRI', totTiri],
@@ -7525,7 +7557,7 @@ function doExportPDF() {
       body: playerBody,
       startY: y + 2,
       theme: 'striped',
-      styles: { fontSize: 8, cellPadding: 1.5, halign: 'center' },
+      styles: { fontSize: 8, cellPadding: 1.2, halign: 'center' },
       headStyles: { fillColor: accent, textColor: [255,255,255], fontStyle: 'bold', halign: 'center' },
       columnStyles: { 0: { cellWidth: 45, halign: 'left' } },
       margin: { left: marginX, right: marginX },
@@ -7568,7 +7600,9 @@ function doExportPDF() {
   var convP = p.convocatiP || [];
   var statsP = p.statsP || {};
   if (convP.length > 0) {
-    if (y > pageH - 50) { doc.addPage(); y = 14; }
+    // Go to a new page only if the goalies block really does not fit above the footer
+    var goalieBlockH = 12 + 7 * (convP.length + 1);
+    if (y + goalieBlockH > pageH - 16) { doc.addPage(); y = 14; }
     drawSectionTitle((t('goaliesConv') || 'Portieri') + ' (' + convP.length + ')', y, accent);
     y += 3;  // piccolo gap titolo-tabella
 
@@ -7637,13 +7671,13 @@ function doExportPDF() {
   // Download
   var teamSlug = (getTeamName(currentSeason) || 'team').replace(/[^a-zA-Z0-9]/g, '_');
   var oppSlug = (p.avversario || 'opp').replace(/[^a-zA-Z0-9]/g, '_');
-  var fname = 'Hockey_' + teamSlug + '_vs_' + oppSlug + '_' + (p.data || 'undated') + '.pdf';
+  var fname = 'Hexa_Sport_' + teamSlug + '_vs_' + oppSlug + '_' + (p.data || 'undated') + '.pdf';
   doc.save(fname);
 }
 // ============== Iter 9b — Players / Goalies season PDF ==============
 function exportPlayersPDF() {
   showPdfToast();
-  Promise.all([loadScript(CDN_JSPDF), loadScript(CDN_AUTOTABLE)])
+  loadScript(CDN_JSPDF).then(function(){ return loadScript(CDN_AUTOTABLE); })
     .then(function(){ doExportPlayersPDF(); })
     .catch(function(err){ console.error(err); appAlert(t('exportNeedInternet')); })
     .finally(function(){
@@ -7652,7 +7686,7 @@ function exportPlayersPDF() {
 }
 function exportGoaliesPDF() {
   showPdfToast();
-  Promise.all([loadScript(CDN_JSPDF), loadScript(CDN_AUTOTABLE)])
+  loadScript(CDN_JSPDF).then(function(){ return loadScript(CDN_AUTOTABLE); })
     .then(function(){ doExportGoaliesPDF(); })
     .catch(function(err){ console.error(err); appAlert(t('exportNeedInternet')); })
     .finally(function(){
@@ -7685,7 +7719,7 @@ function drawSeasonPdfHeader(doc, title) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.setTextColor(120, 120, 120);
-  doc.text(title + ' \u00B7 ' + (t('seasonLabel') || 'Stagione') + ' ' + currentSeason, pageW - marginX, y + 9, { align: 'right' });
+  doc.text(title + ' \u00B7 ' + (t('seasonLabel') || 'Stagione') + ' ' + currentSeason + (compFilterLabel() ? ' \u00B7 ' + compFilterLabel() : ''), pageW - marginX, y + 9, { align: 'right' });
   // Underline
   doc.setDrawColor(232, 160, 32);
   doc.setLineWidth(0.5);
@@ -7731,7 +7765,7 @@ function doExportSeasonPDF() {
   });
   for (var i = 0; i < players.length; i++) {
     var pl = players[i];
-    var agg = aggregatePlayerStats(pl.id);
+    var agg = aggregatePlayerStats(pl.id, getPartiteFiltered());
     if (agg.pg === 0) continue;
     var tdTot = (agg.tdSeg || 0) + (agg.tdSb || 0);
     var rigTot = (agg.rigSeg || 0) + (agg.rigSb || 0);
@@ -7740,6 +7774,7 @@ function doExportSeasonPDF() {
       agg.pg, agg.minuti || 0,
       agg.gol || 0, agg.assist || 0,
       agg.tiri || 0, agg.tiriPorta || 0,
+      (shotConv(agg) === null ? '\u2014' : shotConv(agg).toFixed(1) + '%'),
       agg.recuperi || 0, agg.persi || 0, agg.falli || 0,
       agg.rigSeg || 0, agg.rigSb || 0,
       agg.tdSeg || 0, agg.tdSb || 0,
@@ -7748,7 +7783,7 @@ function doExportSeasonPDF() {
       agg.cartGiallo || 0, agg.cartBlu || 0, agg.cartRosso || 0
     ]);
   }
-  var playerHead = ['Giocatore', '#', 'Ruolo', 'PG', 'Min', 'G', 'A', 'T', 'TP', 'R', 'P', 'F', 'Rs', 'Rsb', 'Ts', 'Tsb', 'TD%', 'Rig%', 'CG', 'CB', 'CR'];
+  var playerHead = ['Giocatore', '#', 'Ruolo', 'PG', 'Min', 'G', 'A', 'T', 'TP', 'Conv%', 'R', 'P', 'F', 'Rs', 'Rsb', 'Ts', 'Tsb', 'TD%', 'Rig%', 'CG', 'CB', 'CR'];
 
   if (playerRows.length === 0) {
     doc.setFont('helvetica', 'italic');
@@ -7781,7 +7816,7 @@ function doExportSeasonPDF() {
   });
   for (var g = 0; g < goalies.length; g++) {
     var go = goalies[g];
-    var aggG = aggregateGoalieStats(go.id);
+    var aggG = aggregateGoalieStats(go.id, getPartiteFiltered());
     if (aggG.pg === 0) continue;
     var shots = (aggG.parate || 0) + (aggG.golSubiti || 0);
     var sv = shots > 0 ? ((aggG.parate / shots) * 100).toFixed(1) + '%' : '\u2014';
@@ -7818,7 +7853,7 @@ function doExportSeasonPDF() {
 
   drawSeasonPdfFooter(doc);
   var teamSlug = (getTeamName(currentSeason) || 'team').replace(/[^a-zA-Z0-9]/g, '_');
-  doc.save('Hockey_statistiche_' + currentSeason.replace('/', '-') + '_' + teamSlug + '.pdf');
+  doc.save('Hexa_Sport_statistiche_' + currentSeason.replace('/', '-') + compFileSuffix() + '_' + teamSlug + '.pdf');
 }
 
 // Section title helper for season PDF (color bar + title), takes doc as param
@@ -8085,6 +8120,78 @@ function getPartiteCurrentSeason() {
   return arr;
 }
 
+// ============== Filtro competizione (Partite, Giocatori, Portieri ed export) ==============
+// Un solo filtro condiviso fra le tre pagine. Riparte da "Tutte" a ogni apertura dell'app.
+// null = tutte le competizioni; '__none__' = partite senza competizione; altrimenti il nome normalizzato.
+var compFilter = null;
+function compKey(name) { return String(name || '').trim().toLowerCase(); }
+// Competizioni della stagione corrente: [{key, label, n}], ordinate per nome; "Senza competizione" in fondo.
+function getSeasonCompetitions() {
+  var pt = getPartiteCurrentSeason(), map = {}, list = [], none = 0;
+  for (var i = 0; i < pt.length; i++) {
+    var raw = String(pt[i].competizione || '').trim();
+    if (!raw) { none++; continue; }
+    var k = compKey(raw);
+    if (!map[k]) { map[k] = { key: k, label: raw, n: 0 }; list.push(map[k]); }
+    map[k].n++;
+  }
+  list.sort(function(a, b){ return a.label.localeCompare(b.label); });
+  if (none > 0 && list.length > 0) list.push({ key: '__none__', label: t('compNone'), n: none });
+  return list;
+}
+// Partite della stagione corrente filtrate per competizione.
+function getPartiteFiltered() {
+  var pt = getPartiteCurrentSeason();
+  if (!compFilter) return pt;
+  return pt.filter(function(m){
+    var k = compKey(m.competizione);
+    return compFilter === '__none__' ? !k : k === compFilter;
+  });
+}
+// Nome leggibile della competizione scelta ('' se Tutte).
+function compFileSuffix() {
+  var l = compFilterLabel();
+  return l ? '_' + l.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') : '';
+}
+function compFilterLabel() {
+  if (!compFilter) return '';
+  var list = getSeasonCompetitions();
+  for (var i = 0; i < list.length; i++) if (list[i].key === compFilter) return list[i].label;
+  return '';
+}
+// Disegna la riga di pulsanti nelle tre pagine (nascosta se c'è una sola competizione).
+function renderCompChips() {
+  var list = getSeasonCompetitions();
+  var valid = !compFilter;
+  for (var i = 0; i < list.length; i++) if (list[i].key === compFilter) valid = true;
+  if (!valid) compFilter = null;            // es. cambio stagione: la competizione non c'è più
+  var boxes = document.querySelectorAll('.comp-chips');
+  var show = list.length >= 2;
+  var total = getPartiteCurrentSeason().length;
+  var html = '';
+  if (show) {
+    html += '<button type="button" class="comp-chip' + (!compFilter ? ' on' : '') + '" onclick="setCompFilter(null)">' + escapeHtml(t('compAll')) + '<small>' + total + '</small></button>';
+    for (var j = 0; j < list.length; j++) {
+      var c = list[j];
+      html += '<button type="button" class="comp-chip' + (compFilter === c.key ? ' on' : '') + '" onclick="setCompFilterIdx(' + j + ')">' + escapeHtml(c.label) + '<small>' + c.n + '</small></button>';
+    }
+  }
+  __compChipKeys = list.map(function(c){ return c.key; });
+  for (var b = 0; b < boxes.length; b++) {
+    boxes[b].innerHTML = html;
+    boxes[b].style.display = show ? '' : 'none';
+  }
+}
+var __compChipKeys = [];
+function setCompFilterIdx(i) { setCompFilter(__compChipKeys[i]); }
+function setCompFilter(key) {
+  compFilter = key || null;
+  renderPartite();
+  renderGiocatori();
+  renderPortieri();
+}
+// ============== fine Filtro competizione ==============
+
 var PLAYER_STAT_KEYS = [
   { key:'gol', labelKey:'statGoal' },
   { key:'assist', labelKey:'statAssist' },
@@ -8158,7 +8265,7 @@ function computeMatchMVP(match) {
   var maxAttack = 0, maxRecuperi = 0, maxMin = 0, maxTiri = 0, maxPersi = 0;
   for (var k = 0; k < convocati.length; k++) {
     var sk = statsG[convocati[k]] || {};
-    var aRaw = (Number(sk.gol) || 0) * 2 + (Number(sk.assist) || 0);
+    var aRaw = (Number(sk.gol) || 0) * 4 + (Number(sk.assist) || 0) * 3;
     if (aRaw > maxAttack) maxAttack = aRaw;
     var rk = Number(sk.recuperi) || 0; if (rk > maxRecuperi) maxRecuperi = rk;
     var mk = Number(sk.minuti) || 0;   if (mk > maxMin) maxMin = mk;
@@ -8182,25 +8289,28 @@ function computeMatchMVP(match) {
     var cRosso   = Number(s.cartRosso) || 0;
 
     // 1. ATTACCO (45%): gol e assist insieme, premiando il volume.
-    //    Ogni gol vale 2, ogni assist 1. Scalato sul migliore attaccante della partita.
-    var attackRaw = gol * 2 + assist;
+    //    Un assist vale 3/4 di un gol (gol x4, assist x3), come nel Game Score dell'hockey su ghiaccio.
+    //    Scalato sul migliore attaccante della partita.
+    var attackRaw = gol * 4 + assist * 3;
     var attackScore = maxAttack > 0 ? (attackRaw / maxAttack) * 100 : 0;
 
     // 2. DIFESA (25%): palloni recuperati, scalati sul migliore della partita.
     var defenseScore = maxRecuperi > 0 ? (recuperi / maxRecuperi) * 100 : 0;
 
-    // 3. MINUTI (10%): minuti rispetto al piu' impiegato. Se nessuno ha minuti: 50 neutro.
+    // 3. MINUTI (5%): minuti rispetto al piu' impiegato. Se nessuno ha minuti: 50 neutro.
     var minScore = maxMin > 0 ? (minuti / maxMin) * 100 : 50;
 
-    // 4. CURA DEL PALLONE (10%): meno palle perse = punteggio piu' alto.
+    // 4. CURA DEL PALLONE (15%): meno palle perse = punteggio piu' alto,
+    //    in proporzione ai minuti giocati (chi entra per pochi minuti non prende il massimo gratis).
     var ballCare = maxPersi > 0 ? Math.max(0, 100 - (persi / maxPersi) * 100) : 100;
+    if (maxMin > 0) ballCare = ballCare * (minuti / maxMin);
 
-    // 5. PRECISIONE AL TIRO (10%): cinismo, tanti gol con pochi tiri.
-    var sprecati = Math.max(0, tiri - gol);
-    var shotPrec = maxTiri > 0 ? Math.max(0, 100 - (sprecati / maxTiri) * 80) : 50;
-    if (tiri === 0) shotPrec = 50;
+    // 5. PRECISIONE AL TIRO (10%): gol / tiri in porta, come la conversione.
+    //    30% di conversione = punteggio pieno. Chi non tira in porta prende 30 (neutro basso).
+    var tiriPorta = Number(s.tiriPorta) || 0;
+    var shotPrec = tiriPorta > 0 ? Math.min(100, (gol / tiriPorta) * 100 / 30 * 100) : 30;
 
-    var base = attackScore * 0.45 + defenseScore * 0.25 + minScore * 0.10 + ballCare * 0.10 + shotPrec * 0.10;
+    var base = attackScore * 0.45 + defenseScore * 0.25 + minScore * 0.05 + ballCare * 0.15 + shotPrec * 0.10;
 
     // DISCIPLINA: falli e cartellini tolgono punti.
     //   - ogni fallo: -2 (totale falli limitato a -15, per non azzerare un difensore ruvido)
@@ -9468,12 +9578,12 @@ function getPortiereById(id) {
   return null;
 }
 
-function aggregatePlayerStats(playerId) {
+function aggregatePlayerStats(playerId, partiteList) {
   var agg = {};
   for (var i = 0; i < PLAYER_STAT_KEYS.length; i++) agg[PLAYER_STAT_KEYS[i].key] = 0;
   agg.minuti = 0;
   agg.pg = 0;
-  var partite = getPartiteCurrentSeason();
+  var partite = partiteList || getPartiteCurrentSeason();
   for (var j = 0; j < partite.length; j++) {
     var match = partite[j];
     if (!match.convocatiG || match.convocatiG.indexOf(playerId) === -1) continue;
@@ -9488,7 +9598,7 @@ function aggregatePlayerStats(playerId) {
   return agg;
 }
 
-function aggregateGoalieStats(goalieId) {
+function aggregateGoalieStats(goalieId, partiteList) {
   var agg = {};
   for (var i = 0; i < GOALIE_STAT_KEYS.length; i++) agg[GOALIE_STAT_KEYS[i].key] = 0;
   agg.minuti = 0;
@@ -9496,7 +9606,7 @@ function aggregateGoalieStats(goalieId) {
   agg.golGaa = 0;    // gol subiti in quelle stesse partite
   agg.pg = 0;
   agg.clean = 0;
-  var partite = getPartiteCurrentSeason();
+  var partite = partiteList || getPartiteCurrentSeason();
   for (var j = 0; j < partite.length; j++) {
     var match = partite[j];
     if (!match.convocatiP || match.convocatiP.indexOf(goalieId) === -1) continue;
@@ -9530,14 +9640,26 @@ function shotConv(s) {
   if (!s || !(Number(s.tiriPorta) > 0)) return null;
   return Math.min(100, ((Number(s.gol) || 0) / Number(s.tiriPorta)) * 100);
 }
-// Fasce colore della conversione: rosso < 40%, arancione 40-60%, bianco (neutro) 60-80%, verde da 80%.
+// Fasce colore della conversione, tarate come la percentuale di tiro dell'hockey su ghiaccio
+// (media NHL intorno al 9-10%): rosso < 6%, arancione 6-10%, bianco 10-18%, verde da 18%.
 function convTier(p) {
   if (p === null || p === undefined) return '';
-  if (p < 40) return 'red';
-  if (p < 60) return 'orange';
-  if (p < 80) return 'white';
+  if (p < 6) return 'red';
+  if (p < 10) return 'orange';
+  if (p < 18) return 'white';
   return 'green';
 }
+// Come convTier, ma senza colore (grigio) se i tiri in porta sono meno delle partite giocate:
+// con pochi tiri la percentuale non è affidabile (le classifiche NHL chiedono almeno 1 tiro a partita).
+function convTierFor(s) {
+  var v = shotConv(s);
+  if (v === null) return '';
+  if (s && Number(s.pg) > 0 && (Number(s.tiriPorta) || 0) < Number(s.pg)) return 'muted';
+  return convTier(v);
+}
+// Lunghezza della barra: piena al 30% di conversione.
+var CONV_BAR_FULL = 30;
+function convBarWidth(v) { return v === null ? 0 : Math.min(100, v / CONV_BAR_FULL * 100); }
 
 // ============== Iter 6 — Avversari ==============
 // Aggregate everything about matches played against a given opponent (by name), ALL seasons.
@@ -9553,6 +9675,7 @@ function aggregateOpponentStats(opponentName, seasonFilter) {
     mediaFatti: 0, mediaSubiti: 0,
     totTiriF: 0, totTiriS: 0,
     totPP: 0, totPPgol: 0, totPK: 0, totPKgol: 0,
+    totPkGolFatti: 0, totPpGolSubiti: 0,
     cleanSheet: 0,
     // Aggregated player stats across these matches (for top scorers + TD%/Rig%)
     totTdSeg: 0, totTdSb: 0, totRigSeg: 0, totRigSb: 0,
@@ -9590,6 +9713,8 @@ function aggregateOpponentStats(opponentName, seasonFilter) {
     res.totPPgol += Number(match.ppGol) || 0;
     res.totPK    += Number(match.pk)    || 0;
     res.totPKgol += Number(match.pkGol) || 0;
+    res.totPkGolFatti  += Number(match.pkGolFatti)  || 0;
+    res.totPpGolSubiti += Number(match.ppGolSubiti) || 0;
     if (gs === 0) res.cleanSheet++;
 
     // result
@@ -9996,7 +10121,7 @@ function renderAvversarioDetail(name) {
   html += statCard(t('goalsScored'), s.golFatti, s.mediaFatti.toFixed(1) + ' ' + t('avgPerMatch'));
   html += statCard(t('goalsConceded'), s.golSubiti, s.mediaSubiti.toFixed(1) + ' ' + t('avgPerMatch'));
   html += statCard(t('avvCleanSheets'), s.cleanSheet, n > 0 ? (s.cleanSheet / n * 100).toFixed(0) + '%' : '');
-  html += statCard('SV%', svPct + (svPct !== '—' ? '' : ''), t('avvSaveShots') + ': ' + s.totParate + '/' + svShots,
+  html += statCard('SV%', svPct + (svPct !== '—' ? '%' : ''), t('avvSaveShots') + ': ' + s.totParate + '/' + svShots,
                    pctClass(svPct, 80, 65));
   html += statCard(t('offEff'), effOff + (effOff !== '—' ? '%' : ''), t('subOffEff'),
                    pctClass(effOff, 20, 10));
@@ -10006,6 +10131,14 @@ function renderAvversarioDetail(name) {
                    pctClass(ppPct, 25, 10));
   html += statCard(t('pkPct'), pkPct + (pkPct !== '—' ? '%' : ''), t('subPk'),
                    pctClass(pkPct, 80, 60));
+  var pkGfPct = s.totPK > 0 ? (s.totPkGolFatti  / s.totPK * 100).toFixed(1) : '—';
+  var ppGsPct = s.totPP > 0 ? (s.totPpGolSubiti / s.totPP * 100).toFixed(1) : '—';
+  html += statCard('⚡ ' + t('pkGolFattiCard'), pkGfPct + (pkGfPct !== '—' ? '%' : ''),
+                   s.totPkGolFatti + ' ' + t('subPp') + ' ' + s.totPK + ' · ' + t('subPkGolFatti'),
+                   (s.totPkGolFatti > 0 ? 'good' : ''));
+  html += statCard('🚨 ' + t('ppGolSubitiCard'), ppGsPct + (ppGsPct !== '—' ? '%' : ''),
+                   s.totPpGolSubiti + ' ' + t('subPp') + ' ' + s.totPP + ' · ' + t('subPpGolSubiti'),
+                   (s.totPpGolSubiti > 0 ? 'bad' : ''));
   html += statCard(t('shotDom'), shotRatio + (shotRatio !== '—' ? '%' : ''), t('subShotDom'),
                    pctClass(shotRatio, 50, 40));
   html += statCard('⚡ ' + t('tdPct'),  tdPctV + (tdPctV !== '—' ? '%' : ''),  s.totTdSeg + ' / ' + tdTot + ' · ' + t('subTdPct'),
@@ -12122,7 +12255,7 @@ function renderDashboard() {
   } else {
     for (var ti = 0; ti < top5G.length; ti++) {
       var rowG = top5G[ti];
-      var convV = shotConv(rowG.s); var conv = convV === null ? '—' : convV.toFixed(1) + '%'; var convCls = convV === null ? '' : ' conv-' + convTier(convV);
+      var convV = shotConv(rowG.s); var conv = convV === null ? '—' : convV.toFixed(1) + '%'; var convCls = convV === null ? '' : ' conv-' + convTierFor(rowG.s);
       htmlTopG += '<tr><td><strong>' + rowG.p.nome + '</strong><br><span style="font-size:12px;color:var(--text3)">' + translateRole(rowG.p.ruolo) + '</span></td>' +
         '<td class="c"><strong>' + rowG.s.gol + '</strong></td><td class="c">' + rowG.s.assist + '</td><td class="c' + convCls + '">' + conv + '</td></tr>';
     }
@@ -12358,7 +12491,8 @@ async function bulkDeleteSelectedMatches() {
 // ============== fine Iter 3 ==============
 
 function renderPartite() {
-  var partiteStagione = getPartiteCurrentSeason();
+  renderCompChips();
+  var partiteStagione = getPartiteFiltered();
   // Iter 1: sort by date descending (most recent first). Matches without date go to the bottom.
   partiteStagione = partiteStagione.slice().sort(function(a, b){
     var da = a.data || '';
@@ -13006,6 +13140,8 @@ function sortActiveCls(currentSort, key) {
 }
 
 function renderGiocatori() {
+  renderCompChips();
+  var __ptF = getPartiteFiltered();
   // Build sortable header
   var thead = document.getElementById('giocatori-thead');
   if (thead) {
@@ -13051,7 +13187,7 @@ function renderGiocatori() {
   }
   var list = [];
   for (var i = 0; i < DB.giocatori.length; i++) {
-    list.push({ p: DB.giocatori[i], s: aggregatePlayerStats(DB.giocatori[i].id) });
+    list.push({ p: DB.giocatori[i], s: aggregatePlayerStats(DB.giocatori[i].id, __ptF) });
   }
   // Sort by giocSort.key
   list.sort(function(a, b){
@@ -13085,8 +13221,8 @@ function renderGiocatori() {
     var s = list[k].s;
     var convV = shotConv(s);
     var conv = convV === null ? '—' : convV.toFixed(1);
-    var convColor = convTier(convV);
-    var convWidth = convV === null ? 0 : convV;
+    var convColor = convTierFor(s);
+    var convWidth = convBarWidth(convV);
     html += '<tr><td><strong>' + g.nome + '</strong></td>' +
       '<td class="c" style="color:var(--text3)">' + (g.numero || '—') + '</td>' +
       '<td>' + translateRole(g.ruolo) + '</td>' +
@@ -13134,6 +13270,8 @@ function renderGiocatori() {
 }
 
 function renderPortieri() {
+  renderCompChips();
+  var __ptF = getPartiteFiltered();
   // Build sortable header
   var thead = document.getElementById('portieri-thead');
   if (thead) {
@@ -13172,7 +13310,7 @@ function renderPortieri() {
   }
   var list = [];
   for (var i = 0; i < DB.portieri.length; i++) {
-    list.push({ p: DB.portieri[i], s: aggregateGoalieStats(DB.portieri[i].id) });
+    list.push({ p: DB.portieri[i], s: aggregateGoalieStats(DB.portieri[i].id, __ptF) });
   }
   // Sort by portSort.key
   list.sort(function(a, b){
