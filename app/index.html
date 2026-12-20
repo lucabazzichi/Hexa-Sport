@@ -31,6 +31,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Link in sola lettura: ?vedi=CODICE apre l'app in visione, senza account e senza poter modificare */
+var HX_VIEW = (function(){ try { var m = /[?&]vedi=([A-Za-z0-9]{8,40})/.exec(location.search); return m ? m[1] : null; } catch (e) { return null; } })();
+window.HX_VIEW = HX_VIEW;
+if (HX_VIEW) document.documentElement.classList.add('hx-ro');
+</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- ============== Firebase (compat SDK — works with this app's ES5 style) ============== -->
 <script src="https://www.gstatic.com/firebasejs/12.14.0/firebase-app-compat.js"></script>
@@ -1488,13 +1494,36 @@
   .conv-green { color: var(--green); font-weight: 500; }
   .conv-muted { color: var(--text3); }
   /* Filtro competizione */
-  .comp-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .comp-chips { display: none; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .comp-chips::-webkit-scrollbar { display: none; }
   .comp-chip { flex: none; font: inherit; font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--text2); background: var(--bg2); border: 1px solid var(--border2); border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; transition: all .15s; }
   .comp-chip:hover { color: var(--text); }
   .comp-chip.on { color: var(--accent); border-color: var(--accent); background: rgba(232,160,32,.12); }
   .comp-chip small { font-size: 12px; font-weight: 600; color: var(--text3); margin-left: 5px; }
   .comp-chip.on small { color: var(--accent); opacity: .75; }
+  /* Computer: pulsanti nella riga dei comandi; telefono: riga sotto il titolo */
+  .comp-chips.cc-desk.cc-on { display: flex; }
+  @media (min-width: 769px) { .action-bar:has(.comp-chips.cc-desk.cc-on) { flex-wrap: nowrap; } }
+  .action-bar .comp-chips.cc-desk { flex: 1 1 auto; min-width: 0; margin: 0 4px; flex-wrap: nowrap; overflow: visible; padding-bottom: 0; }
+  .action-bar .comp-chips.cc-desk .comp-chip { padding: 7px 13px; }
+  .comp-more { position: relative; flex: none; }
+  .comp-more-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 200px; background: var(--bg2); border: 1px solid var(--border2); border-radius: 8px; box-shadow: 0 8px 22px rgba(0,0,0,.25); padding: 6px; z-index: 50; }
+  .comp-more.open .comp-more-menu { display: block; }
+  .comp-more-item { padding: 9px 10px; border-radius: 6px; font-size: 14px; font-weight: 600; color: var(--text); display: flex; justify-content: space-between; gap: 12px; cursor: pointer; white-space: nowrap; }
+  .comp-more-item:hover { background: var(--bg3); }
+  .comp-more-item small { color: var(--text3); font-weight: 600; }
+  .back-bar .comp-chips.cc-desk { margin-left: auto; flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; padding-bottom: 0; }
+  @media (min-width: 769px) { #page-avversari-list .back-bar, #page-avversario-detail .back-bar { flex-wrap: nowrap; } }
+  #page-avversario-detail .comp-chips.cc-mobile { margin-top: 4px; }
+  .dash-comp-bar { display: none; }
+  .dash-comp-bar.has-chips { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+  .dash-comp-title { flex: none; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); }
+  .dash-comp-bar .comp-chips.cc-desk { flex: 1 1 auto; min-width: 0; margin: 0; padding-bottom: 0; overflow: visible; }
+  .dash-comp-bar .comp-chips.cc-desk > .comp-chip:first-child { margin-left: auto; }   /* a destra se c'è spazio */
+  @media (max-width: 768px) {
+    .comp-chips.cc-mobile.cc-on { display: flex; }
+    .comp-chips.cc-desk.cc-on, .dash-comp-bar.has-chips { display: none; }
+  }
   .bar-fill.blue { background: var(--blue); }
   .num-good { color: var(--green); font-weight: 500; }
   .num-bad { color: var(--red); font-weight: 500; }
@@ -2954,6 +2983,84 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 #hxstage .crest .hx-crestimg{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:3; }
 
 </style>
+<style>
+/* ===== Link di condivisione in sola lettura ===== */
+.shr-badge{font-size:10px !important;padding:2px 7px !important;margin-left:6px;vertical-align:1px;letter-spacing:.04em}
+#share-settings-body .shr-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#share-settings-body .shr-block{padding:14px 0;border-bottom:1px solid var(--border)}
+#share-settings-body .shr-block:first-child{padding-top:4px}
+#share-settings-body .shr-block:last-child{border-bottom:0;padding-bottom:0}
+.shr-lbl{font-size:15px;font-weight:600;color:var(--text)}
+.shr-hint{font-size:13px;color:var(--text2);line-height:1.4;margin-top:4px}
+.shr-link{margin-top:10px;display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--text);min-width:0}
+.shr-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;-webkit-user-select:all;user-select:all}
+.shr-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.shr-btn{font:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:9px 14px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shr-btn.pri{background:var(--accent);border-color:var(--accent);color:#0d1117}
+.shr-btn.red{color:var(--red)}
+.shr-btn.big{width:100%;padding:12px;font-size:15px;margin-top:12px}
+.shr-btn:disabled{opacity:.55;cursor:default}
+.shr-ok{font-size:12.5px;color:var(--green);font-weight:700}
+.shr-err{font-size:13px;color:var(--red);margin-top:10px;line-height:1.45}
+.shr-pin{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.shr-pin i{font-style:normal;width:40px;height:46px;border-radius:9px;background:var(--bg3);border:1px solid var(--border2);display:grid;place-items:center;font-size:22px;font-weight:800;font-family:ui-monospace,Menlo,monospace;color:var(--text)}
+.shr-pin input{width:112px;font:inherit;font-size:20px;font-weight:800;letter-spacing:.3em;text-align:center;padding:9px 6px;border-radius:9px;border:1px solid var(--accent);background:var(--bg);color:var(--text)}
+.shr-checks{margin-top:8px;display:grid;gap:5px}
+.shr-checks div{font-size:13.5px;color:var(--text2);line-height:1.4}
+.shr-checks b{color:var(--green);margin-right:6px}
+.shr-checks .no b{color:var(--red)}
+.shr-more{font:inherit;font-size:13.5px;font-weight:700;color:var(--text2);background:none;border:0;padding:0;display:flex;align-items:center;gap:6px;cursor:pointer}
+.shr-more .ar{font-size:10px;display:inline-block;transition:transform .15s}
+.shr-more.open .ar{transform:rotate(90deg)}
+.shr-upd{font-size:12.5px;color:var(--text3);margin-top:8px;line-height:1.45}
+.shr-lock{text-align:center;padding:6px 4px 2px}
+.shr-lock .ic{font-size:30px}
+.shr-lock h4{margin:6px 0 4px;font-size:16px;color:var(--text)}
+.shr-lock p{margin:0 auto;font-size:13px;color:var(--text2);line-height:1.45;max-width:330px}
+.shr-lock .shr-btn{max-width:300px}
+@media (max-width:600px){ #share-settings-body .xt{display:none !important} .shr-desk{display:none !important} }
+@media (min-width:601px){ .shr-mob{display:none !important} }
+
+/* --- Visione in sola lettura (chi apre il link) --- */
+html.hx-ro #auth-screen, html.hx-ro #profile-btn, html.hx-ro #profile-menu,
+html.hx-ro .ss-arrow, html.hx-ro #cloud-status, html.hx-ro #verify-banner, html.hx-ro #hexa-announce-bar,
+html.hx-ro #partite-action-bar > .btn-primary, html.hx-ro #btn-select-matches, html.hx-ro #match-bulk-bar,
+html.hx-ro #page-giocatori .action-bar > .btn-primary, html.hx-ro #page-portieri .action-bar > .btn-primary,
+html.hx-ro #btn-live-mode, html.hx-ro #edit-mode-toggle-btn, html.hx-ro #btn-edit-match-info, html.hx-ro #btn-delete-match,
+html.hx-ro .swipe-info-btn, html.hx-ro .swipe-convoke-section-btn, html.hx-ro #btn-convoca-g, html.hx-ro #btn-convoca-p,
+html.hx-ro #mobile-convoke-actions, html.hx-ro .avv-logo-empty,
+html.hx-ro #giocatori-thead th:last-child, html.hx-ro #giocatori-tbody td:last-child:not([colspan]),
+html.hx-ro #portieri-thead th:last-child, html.hx-ro #portieri-tbody td:last-child:not([colspan]) { display:none !important; }
+html.hx-ro .season-selector{pointer-events:none;cursor:default}
+html.hx-ro .season-selector select{display:none !important}
+html.hx-ro .avv-logo-img{pointer-events:none;cursor:default}
+html.hx-ro .lp-pressing{transform:none !important;border-color:var(--border) !important}
+#hx-ro-bar{background:rgba(232,160,32,.14);color:var(--accent);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;border-bottom:1px solid rgba(232,160,32,.25);text-align:center}
+body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
+#hx-ro-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.hx-ro-foot{font-size:12px;color:var(--text3);text-align:center;margin:28px 0 8px}
+.hx-ro-foot a{color:var(--accent);font-weight:700;text-decoration:none}
+#hx-gate{position:fixed;inset:0;z-index:100000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#hx-gate .g-in{width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#hx-gate .g-logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.07em;color:var(--accent);font-size:16px}
+#hx-gate .g-logo svg{width:26px;height:26px}
+#hx-gate .g-crest{width:78px;height:78px;border-radius:20px;background:var(--bg3);border:1px solid var(--border2);display:grid;place-items:center;font-size:36px;margin:22px 0 12px;overflow:hidden}
+#hx-gate .g-crest img{width:100%;height:100%;object-fit:contain}
+#hx-gate h2{margin:0;font-size:22px;color:var(--text);line-height:1.2}
+#hx-gate .g-sub{font-size:13.5px;color:var(--text2);margin-top:6px}
+#hx-gate .g-pin{position:relative;display:flex;gap:10px;margin-top:24px}
+#hx-gate .g-pin i{font-style:normal;width:50px;height:58px;border-radius:10px;background:var(--bg2);border:1px solid var(--border2);display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--text)}
+#hx-gate .g-pin i.cur{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,160,32,.22)}
+#hx-gate .g-pin input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;background:transparent;color:transparent;caret-color:transparent}
+#hx-gate .g-btn{margin-top:18px;width:100%;max-width:300px;font:inherit;font-size:15px;font-weight:700;border-radius:10px;padding:12px;border:0;background:var(--accent);color:#0d1117;cursor:pointer}
+#hx-gate .g-btn:disabled{opacity:.55}
+#hx-gate .g-err{color:var(--red);font-size:13.5px;margin-top:12px;min-height:18px}
+#hx-gate .g-small{font-size:12.5px;color:var(--text3);margin-top:14px;line-height:1.5;max-width:300px}
+#hx-gate .g-ic{font-size:40px;margin-top:24px}
+.hx-spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--border2);border-top-color:var(--accent);animation:hxspin .8s linear infinite;margin-top:28px}
+@keyframes hxspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .hx-spin{animation-duration:2.4s} }
+</style>
 </head>
 <body>
 
@@ -3140,6 +3247,8 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 
   <div class="page active" id="page-dashboard">
     <h1 class="page-mobile-title"><span class="pmt-icon">📊</span><span data-i18n="navDashboard">Riepilogo</span></h1>
+    <div class="comp-chips cc-mobile"></div>
+    <div class="dash-comp-bar"><span class="dash-comp-title" data-i18n="compSeasonSummary">Riepilogo stagione</span><div class="comp-chips cc-desk"></div></div>
     <div class="stat-row" id="dash-cards"></div>
     <!-- Iter 5: Trend stagione -->
     <div id="dash-trend-section" style="display:none;">
@@ -3158,9 +3267,10 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 
   <div class="page" id="page-partite">
     <h1 class="page-mobile-title"><span class="pmt-icon">🏒</span><span data-i18n="navMatches">Partite</span></h1>
-    <div class="comp-chips" style="display:none"></div>
+    <div class="comp-chips cc-mobile"></div>
     <div class="action-bar" id="partite-action-bar">
       <button class="btn btn-primary" onclick="openNewPartita()"><span data-i18n="addMatch">+ Aggiungi partita</span></button>
+      <div class="comp-chips cc-desk"></div>
       <!-- Iter 6: Avversari list -->
       <button id="btn-avversari-list" class="btn match-select-btn" onclick="openAvversariList()" style="margin-left:auto;">🆚 <span data-i18n="avvMenuBtn">Avversari</span></button>
       <!-- Iter 3: Selection mode (desktop only) -->
@@ -3179,9 +3289,10 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 
   <div class="page" id="page-giocatori">
     <h1 class="page-mobile-title"><span class="pmt-icon">👤</span><span data-i18n="navPlayers">Giocatori</span></h1>
-    <div class="comp-chips" style="display:none"></div>
+    <div class="comp-chips cc-mobile"></div>
     <div class="action-bar">
       <button class="btn btn-primary" onclick="openModal('modal-giocatore')"><span data-i18n="addPlayer">+ Aggiungi giocatore</span></button>
+      <div class="comp-chips cc-desk"></div>
       <div class="export-menu-wrap" id="players-export-wrap" style="margin-left:auto;">
         <button class="btn btn-ghost" id="btn-players-export-menu" style="font-size:12px;padding:8px 14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;" onclick="togglePlayersExportMenu(event)">📤 <span data-i18n="exportLabel">Esporta</span> ▾</button>
         <div class="export-menu" id="players-export-menu">
@@ -3201,9 +3312,10 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 
   <div class="page" id="page-portieri">
     <h1 class="page-mobile-title"><span class="pmt-icon">🥅</span><span data-i18n="navGoalies">Portieri</span></h1>
-    <div class="comp-chips" style="display:none"></div>
+    <div class="comp-chips cc-mobile"></div>
     <div class="action-bar">
       <button class="btn btn-primary" onclick="openModal('modal-portiere')"><span data-i18n="addGoalie">+ Aggiungi portiere</span></button>
+      <div class="comp-chips cc-desk"></div>
       <div class="export-menu-wrap" id="goalies-export-wrap" style="margin-left:auto;">
         <button class="btn btn-ghost" id="btn-goalies-export-menu" style="font-size:12px;padding:8px 14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;" onclick="toggleGoaliesExportMenu(event)">📤 <span data-i18n="exportLabel">Esporta</span> ▾</button>
         <div class="export-menu" id="goalies-export-menu">
@@ -3443,6 +3555,12 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
       </div>
     </div>
 
+    <!-- Condivisione: link in sola lettura (Pro e Società) -->
+    <div class="settings-page-section" id="share-section">
+      <div class="settings-page-section-title">🔗 <span data-i18n="shareTitle">Condivisione</span> <span class="plan-badge plan-pro shr-badge">Pro</span><span class="plan-badge plan-societa shr-badge">Società</span></div>
+      <div id="share-settings-body"></div>
+    </div>
+
     <!-- Lingua e notifiche -->
     <div class="settings-page-section">
       <div class="settings-page-section-title">🌐 <span data-i18n="settingsLangAndNotif">Lingua e notifiche</span></div>
@@ -3514,7 +3632,9 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
     <div class="back-bar">
       <button class="back-btn" onclick="showPage('partite')">← <span data-i18n="backToMatches">Torna alle partite</span></button>
       <span style="font-size:13px;color:var(--text3);" data-i18n="avvListTitle">Tutte le squadre affrontate</span>
+      <div class="comp-chips cc-desk"></div>
     </div>
+    <div class="comp-chips cc-mobile"></div>
     <div id="avv-list-content"></div>
   </div>
 
@@ -3523,6 +3643,7 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
     <div class="back-bar">
       <button class="back-btn" onclick="avversarioGoBack()">← <span data-i18n="back">Indietro</span></button>
       <span id="avv-breadcrumb" style="font-size:13px;color:var(--text3);"></span>
+      <div class="comp-chips cc-desk"></div>
     </div>
     <div id="avv-detail-content"></div>
   </div>
@@ -4039,7 +4160,8 @@ var I18N = {
     deleteSelected: 'Elimina selezionate', confirmBulkDelete: 'Eliminare {N} partite? Operazione irreversibile.',
     // Iter 4: form streak
     formLast5: 'Ultime 5 partite', formNoMatches: 'Nessuna partita in stagione',
-    compAll: 'Tutte', compNone: 'Senza competizione',
+    trendPpSeason: 'PP% stagione', trendPkSeason: 'PK% stagione', trendSeasonShort: 'stagione', trendNoPp: 'nessuna superiorità in questa partita', trendNoPk: 'nessuna inferiorità in questa partita', trendGoalsOnPp: 'gol su', trendConcOnPk: 'subiti su',
+    compAll: 'Tutte', compNone: 'Senza competizione', compMore: 'Altre', compSeasonSummary: 'Riepilogo stagione',
     // Iter 7a: export menu
     exportLabel: 'Esporta', exportPng: '📷 Esporta PNG', exportPdf: '📄 Esporta PDF', exportXlsx: '📊 Esporta Excel', mvpTooltip: 'Migliore in campo',
     exportCsv: '📥 Esporta CSV', exportPlayersCsv: 'Esporta giocatori CSV', exportGoaliesCsv: 'Esporta portieri CSV',
@@ -5143,7 +5265,7 @@ function applyTranslations() {
 // ============== STEP H3 — Settings (theme + accent + toast) ==============
 var settings = { themeMode: 'auto', accentColor: 'orange', compactMode: false, teamName: '', teamLogo: '', opponentLogos: {} };
 try {
-  if (typeof window.localStorage !== 'undefined') {
+  if (typeof window.localStorage !== 'undefined' && !window.HX_VIEW) {
     var saved = window.localStorage.getItem('hockey_settings');
     if (saved) {
       var parsed = JSON.parse(saved);
@@ -5157,12 +5279,14 @@ try {
         if (parsed.teamLogoBySeason && typeof parsed.teamLogoBySeason === 'object') settings.teamLogoBySeason = parsed.teamLogoBySeason;
         if (parsed.opponentLogos && typeof parsed.opponentLogos === 'object') settings.opponentLogos = parsed.opponentLogos;
         if (parsed.compLogos && typeof parsed.compLogos === 'object') settings.compLogos = parsed.compLogos;
+        if (parsed.share && typeof parsed.share === 'object') settings.share = parsed.share;
       }
     }
   }
 } catch(e) {}
 
 function saveSettings() {
+  if (window.HX_VIEW) return;
   try {
     window.localStorage.setItem('hockey_settings', JSON.stringify(settings));
   } catch(e) {}
@@ -8035,7 +8159,7 @@ var DEFAULT_SEASON = '2025/26';
 var currentSeason = DEFAULT_SEASON;
 
 try {
-  if (typeof window.localStorage !== 'undefined') {
+  if (typeof window.localStorage !== 'undefined' && !window.HX_VIEW) {
     var savedSeason = window.localStorage.getItem('hockey_current_season');
     if (savedSeason && SEASONS.indexOf(savedSeason) !== -1) {
       currentSeason = savedSeason;
@@ -8044,7 +8168,7 @@ try {
 } catch(e) {}
 
 try {
-  if (typeof window.localStorage !== 'undefined') {
+  if (typeof window.localStorage !== 'undefined' && !window.HX_VIEW) {
     var raw = window.localStorage.getItem('hockey_db_v3');
     if (raw) {
       var parsed = JSON.parse(raw);
@@ -8059,6 +8183,7 @@ try {
 } catch(e) { console.warn("LocalStorage non disponibile."); }
 
 function save() {
+  if (window.HX_VIEW) return;
   try {
     if (typeof window.localStorage !== 'undefined') {
       window.localStorage.setItem('hockey_db_v3', JSON.stringify(DB));
@@ -8067,6 +8192,7 @@ function save() {
 }
 
 function saveSeason() {
+  if (window.HX_VIEW) return;
   try {
     if (typeof window.localStorage !== 'undefined') {
       window.localStorage.setItem('hockey_current_season', currentSeason);
@@ -8142,11 +8268,20 @@ function getSeasonCompetitions() {
 // Partite della stagione corrente filtrate per competizione.
 function getPartiteFiltered() {
   var pt = getPartiteCurrentSeason();
-  if (!compFilter) return pt;
+  var eff = seasonEffComp();
+  if (!eff) return pt;
   return pt.filter(function(m){
     var k = compKey(m.competizione);
-    return compFilter === '__none__' ? !k : k === compFilter;
+    return eff === '__none__' ? !k : k === eff;
   });
+}
+// Filtro valido per la stagione corrente: se la competizione scelta non c'è in questa stagione vale come "Tutte"
+// (la scelta resta, così negli Avversari o in un'altra stagione torna attiva).
+function seasonEffComp() {
+  if (!compFilter) return null;
+  var list = getSeasonCompetitions();
+  for (var i = 0; i < list.length; i++) if (list[i].key === compFilter) return compFilter;
+  return null;
 }
 // Nome leggibile della competizione scelta ('' se Tutte).
 function compFileSuffix() {
@@ -8162,30 +8297,128 @@ function compFilterLabel() {
 // Disegna la riga di pulsanti nelle tre pagine (nascosta se c'è una sola competizione).
 function renderCompChips() {
   var list = getSeasonCompetitions();
-  var valid = !compFilter;
-  for (var i = 0; i < list.length; i++) if (list[i].key === compFilter) valid = true;
-  if (!valid) compFilter = null;            // es. cambio stagione: la competizione non c'è più
+  var effS = seasonEffComp();
   var boxes = document.querySelectorAll('.comp-chips');
   var show = list.length >= 2;
   var total = getPartiteCurrentSeason().length;
   var html = '';
   if (show) {
-    html += '<button type="button" class="comp-chip' + (!compFilter ? ' on' : '') + '" onclick="setCompFilter(null)">' + escapeHtml(t('compAll')) + '<small>' + total + '</small></button>';
+    html += '<button type="button" class="comp-chip' + (!effS ? ' on' : '') + '" onclick="setCompFilter(null)">' + escapeHtml(t('compAll')) + '<small>' + total + '</small></button>';
     for (var j = 0; j < list.length; j++) {
       var c = list[j];
-      html += '<button type="button" class="comp-chip' + (compFilter === c.key ? ' on' : '') + '" onclick="setCompFilterIdx(' + j + ')">' + escapeHtml(c.label) + '<small>' + c.n + '</small></button>';
+      html += '<button type="button" class="comp-chip' + (effS === c.key ? ' on' : '') + '" onclick="setCompFilterIdx(' + j + ')">' + escapeHtml(c.label) + '<small>' + c.n + '</small></button>';
     }
   }
   __compChipKeys = list.map(function(c){ return c.key; });
+  var moreHtml = '<span class="comp-more"><button type="button" class="comp-chip comp-more-btn" onclick="toggleCompMore(event, this)"></button><span class="comp-more-menu"></span></span>';
   for (var b = 0; b < boxes.length; b++) {
-    boxes[b].innerHTML = html;
-    boxes[b].style.display = show ? '' : 'none';
+    var isDesk = boxes[b].classList.contains('cc-desk');
+    boxes[b].innerHTML = html + (isDesk && show ? moreHtml : '');
+    boxes[b].classList.toggle('cc-on', show);
+  }
+  var bars = document.querySelectorAll('.dash-comp-bar');
+  for (var k = 0; k < bars.length; k++) bars[k].classList.toggle('has-chips', show);
+  fitCompChips();
+}
+// Computer: mostra i pulsanti che ci stanno nella riga; gli altri vanno nel menù "Altre (n)".
+// La competizione scelta resta sempre visibile.
+function fitCompChips() {
+  var boxes = document.querySelectorAll('.comp-chips.cc-desk');
+  for (var b = 0; b < boxes.length; b++) {
+    var box = boxes[b];
+    if (!box.classList.contains('cc-on') || !box.offsetParent) continue;   // pagina non visibile o filtro nascosto
+    var items = [].slice.call(box.querySelectorAll('.comp-chip:not(.comp-more-btn)'));
+    var more = box.querySelector('.comp-more'); if (!more) continue;
+    var btn = more.querySelector('.comp-more-btn'), menu = more.querySelector('.comp-more-menu');
+    box.style.overflow = 'hidden'; more.classList.remove('open');
+    for (var i = 0; i < items.length; i++) items[i].style.display = '';
+    more.style.display = 'none';
+    if (box.scrollWidth > box.clientWidth + 1) {
+      more.style.display = '';
+      var hidden = [];
+      for (var j = items.length - 1; j > 0 && box.scrollWidth > box.clientWidth + 1; j--) {
+        if (items[j].classList.contains('on')) continue;
+        items[j].style.display = 'none'; hidden.unshift(items[j]);
+        btn.textContent = t('compMore') + ' (' + hidden.length + ') \u25BE';
+      }
+      menu.innerHTML = '';
+      hidden.forEach(function(h){
+        var it = document.createElement('div'); it.className = 'comp-more-item';
+        it.innerHTML = h.innerHTML;
+        it.onclick = h.onclick;
+        menu.appendChild(it);
+      });
+    }
+    box.style.overflow = 'visible';
   }
 }
+function toggleCompMore(e, btn) {
+  if (e) e.stopPropagation();
+  var wrap = btn.parentNode; var open = !wrap.classList.contains('open');
+  var all = document.querySelectorAll('.comp-more.open'); for (var i = 0; i < all.length; i++) all[i].classList.remove('open');
+  if (open) wrap.classList.add('open');
+}
+document.addEventListener('click', function(e){
+  if (e.target.closest && e.target.closest('.comp-more')) return;
+  var all = document.querySelectorAll('.comp-more.open'); for (var i = 0; i < all.length; i++) all[i].classList.remove('open');
+});
+var __fitCompTimer = null;
+window.addEventListener('resize', function(){ clearTimeout(__fitCompTimer); __fitCompTimer = setTimeout(fitCompChips, 120); });
 var __compChipKeys = [];
 function setCompFilterIdx(i) { setCompFilter(__compChipKeys[i]); }
+// ---- Avversari: guardano sempre tutte le stagioni; il filtro sceglie solo la competizione ----
+function matchInComp(m, key) {
+  var k = compKey(m.competizione);
+  return key === '__none__' ? !k : k === key;
+}
+function compListFor(matches) {
+  var map = {}, list = [], none = 0;
+  for (var i = 0; i < matches.length; i++) {
+    var raw = String(matches[i].competizione || '').trim();
+    if (!raw) { none++; continue; }
+    var k = compKey(raw);
+    if (!map[k]) { map[k] = { key: k, label: raw, n: 0 }; list.push(map[k]); }
+    map[k].n++;
+  }
+  list.sort(function(a, b){ return a.label.localeCompare(b.label); });
+  if (none > 0 && list.length > 0) list.push({ key: '__none__', label: t('compNone'), n: none });
+  return list;
+}
+// Filtro valido per questa lista: se la competizione scelta non c'è (es. avversario mai incontrato in coppa) si mostra "Tutte",
+// senza cambiare il filtro delle altre pagine.
+function effectiveComp(list) {
+  if (!compFilter) return null;
+  for (var i = 0; i < list.length; i++) if (list[i].key === compFilter) return compFilter;
+  return null;
+}
+var __avvChipKeys = [];
+function renderAvvChips(scopeSel, list, eff, total) {
+  var show = list.length >= 2;
+  __avvChipKeys = list.map(function(c){ return c.key; });
+  var html = '';
+  if (show) {
+    html += '<button type="button" class="comp-chip' + (!eff ? ' on' : '') + '" onclick="setAvvComp(-1)">' + escapeHtml(t('compAll')) + '<small>' + total + '</small></button>';
+    for (var j = 0; j < list.length; j++) {
+      html += '<button type="button" class="comp-chip' + (eff === list[j].key ? ' on' : '') + '" onclick="setAvvComp(' + j + ')">' + escapeHtml(list[j].label) + '<small>' + list[j].n + '</small></button>';
+    }
+  }
+  var moreHtml = '<span class="comp-more"><button type="button" class="comp-chip comp-more-btn" onclick="toggleCompMore(event, this)"></button><span class="comp-more-menu"></span></span>';
+  var boxes = document.querySelectorAll(scopeSel + ' .comp-chips');
+  for (var b = 0; b < boxes.length; b++) {
+    boxes[b].innerHTML = html + (boxes[b].classList.contains('cc-desk') && show ? moreHtml : '');
+    boxes[b].classList.toggle('cc-on', show);
+  }
+  fitCompChips();
+}
+function setAvvComp(i) {
+  setCompFilter(i < 0 ? null : __avvChipKeys[i]);
+  if (document.getElementById('page-avversari-list').classList.contains('active')) renderAvversariList();
+  if (document.getElementById('page-avversario-detail').classList.contains('active') && currentAvversario) renderAvversarioDetail(currentAvversario);
+}
+
 function setCompFilter(key) {
   compFilter = key || null;
+  renderDashboard();
   renderPartite();
   renderGiocatori();
   renderPortieri();
@@ -8387,7 +8620,7 @@ var liveTickerInterval = null;   // setInterval handle for UI refresh
 
 // Load any saved live state at startup (resume after page reload)
 try {
-  if (typeof window.localStorage !== 'undefined') {
+  if (typeof window.localStorage !== 'undefined' && !window.HX_VIEW) {
     var savedLive = window.localStorage.getItem('hockey_live_state');
     if (savedLive) {
       liveState = JSON.parse(savedLive);
@@ -8426,6 +8659,7 @@ try {
 } catch(e) { liveState = null; }
 
 function saveLiveState() {
+  if (window.HX_VIEW) return;
   try {
     if (liveState) window.localStorage.setItem('hockey_live_state', JSON.stringify(liveState));
     else window.localStorage.removeItem('hockey_live_state');
@@ -9423,7 +9657,47 @@ function openLiveFifthMenu() {
 
 // ============== fine N5b — Substitution menus ==============
 
+// Scorrimento tra le pagine: ogni pagina nuova parte dall'alto; tornando indietro da un dettaglio
+// (partita o avversario) si ritrova il punto in cui si era nella pagina precedente.
+var __scrollMem = {};
+var __DETAIL_PAGES = { 'match-detail': 1, 'avversario-detail': 1 };
+function hxActivePageId() {
+  var el = document.querySelector('.page.active');
+  return el ? el.id.replace(/^page-/, '') : '';
+}
+function hxPageKey(id) {
+  if (id === 'match-detail') return 'match-detail:' + (currentDetailMatchId || '');
+  if (id === 'avversario-detail') return 'avv:' + (currentAvversario || '');
+  return id;
+}
+function hxCurrentScroll() {
+  return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+}
+function hxScrollTo(y) {
+  function go() {
+    try { window.scrollTo(0, y); } catch (e) {}
+    if (document.documentElement) document.documentElement.scrollTop = y;
+    if (document.body) document.body.scrollTop = y;
+  }
+  go();
+  if (window.requestAnimationFrame) requestAnimationFrame(go);
+  setTimeout(go, 60);   // iPhone: dopo che grafici e immagini hanno preso posto
+}
+function hxBeforeNav() {
+  var from = hxActivePageId();
+  var key = hxPageKey(from);
+  if (from) __scrollMem[key] = hxCurrentScroll();
+  return { from: from, key: key };
+}
+function hxAfterNav(info, toId) {
+  var toKey = hxPageKey(toId);
+  if (info && toKey === info.key) return;          // stessa pagina ridisegnata: non muovere
+  var back = info && __DETAIL_PAGES[info.from] && __scrollMem[toKey] != null;
+  hxScrollTo(back ? __scrollMem[toKey] : 0);
+}
+
 function showPage(id) {
+  var __nav = hxBeforeNav();
   // Leaving the match detail while a live session is active:
   // 1) pause the clock (must be resumed manually)
   // 2) exit the live UI so the normal header/menus reappear — but KEEP the session,
@@ -9449,7 +9723,28 @@ function showPage(id) {
   }
   // STEP H3: sync settings UI when entering settings page
   if (id === 'settings' && typeof syncSettingsUI === 'function') syncSettingsUI();
+  savePageState({ p: id });
   renderAll();
+  hxAfterNav(__nav, id);
+}
+
+function savePageState(st) { try { sessionStorage.setItem('hexa_page_state', JSON.stringify(st)); } catch (e) {} }
+function restorePageState() {
+  var st = null;
+  try { st = JSON.parse(sessionStorage.getItem('hexa_page_state') || 'null'); } catch (e) { st = null; }
+  if (!st || !st.p || st.p === 'dashboard' || st.p === 'admin') return;
+  if (window.HX_VIEW && (!window.__hxViewReady || st.p === 'settings' || st.p === 'account')) return;
+  try {
+    if (st.p === 'match-detail') {
+      if (st.id && getPartitaById(st.id)) openMatchDetail(st.id); else showPage('partite');
+    } else if (st.p === 'avversari-list') {
+      openAvversariList();
+    } else if (st.p === 'avversario-detail') {
+      if (st.name) openAvversarioDetail(st.name); else openAvversariList();
+    } else if (document.getElementById('page-' + st.p)) {
+      showPage(st.p);
+    }
+  } catch (e) {}
 }
 
 function syncBodyScrollLock() {
@@ -9583,7 +9878,7 @@ function aggregatePlayerStats(playerId, partiteList) {
   for (var i = 0; i < PLAYER_STAT_KEYS.length; i++) agg[PLAYER_STAT_KEYS[i].key] = 0;
   agg.minuti = 0;
   agg.pg = 0;
-  var partite = partiteList || getPartiteCurrentSeason();
+  var partite = partiteList || getPartiteFiltered();
   for (var j = 0; j < partite.length; j++) {
     var match = partite[j];
     if (!match.convocatiG || match.convocatiG.indexOf(playerId) === -1) continue;
@@ -9606,7 +9901,7 @@ function aggregateGoalieStats(goalieId, partiteList) {
   agg.golGaa = 0;    // gol subiti in quelle stesse partite
   agg.pg = 0;
   agg.clean = 0;
-  var partite = partiteList || getPartiteCurrentSeason();
+  var partite = partiteList || getPartiteFiltered();
   for (var j = 0; j < partite.length; j++) {
     var match = partite[j];
     if (!match.convocatiP || match.convocatiP.indexOf(goalieId) === -1) continue;
@@ -9665,7 +9960,7 @@ function convBarWidth(v) { return v === null ? 0 : Math.min(100, v / CONV_BAR_FU
 // Aggregate everything about matches played against a given opponent (by name), ALL seasons.
 // Returns: { name, partite[], v, p, s, golFatti, golSubiti, mediaFatti, mediaSubiti,
 //            topScorers[], formStreak[] (most recent last) }
-function aggregateOpponentStats(opponentName, seasonFilter) {
+function aggregateOpponentStats(opponentName, seasonFilter, compKeyFilter) {
   // seasonFilter: undefined/null = ALL seasons; a string = only that season
   var res = {
     name: opponentName,
@@ -9693,6 +9988,7 @@ function aggregateOpponentStats(opponentName, seasonFilter) {
     var m = DB.partite[i];
     if (!m.avversario || m.avversario.trim().toLowerCase() !== target) continue;
     if (seasonFilter && m.season !== seasonFilter) continue;
+    if (compKeyFilter && !matchInComp(m, compKeyFilter)) continue;
     matches.push(m);
   }
   matches.sort(function(a, b){ return (a.data || '').localeCompare(b.data || ''); });
@@ -9819,7 +10115,7 @@ function getAllCompetitions() {
 //   svPct                         — saves / (saves + goalsAgainst) by goalies, per match
 //   ppPct / pkPct                 — power-play & penalty-kill percentages per match
 function computeSeasonTrends() {
-  var partite = getPartiteCurrentSeason();
+  var partite = getPartiteFiltered();
   // Sort chronologically (oldest first); fallback to id if no date
   partite = partite.slice().sort(function(a, b){
     var da = a.data || '';
@@ -9836,8 +10132,11 @@ function computeSeasonTrends() {
     offEffPct: [],
     svPct: [],
     ppPct: [], pkPct: [],
+    ppSeason: [], pkSeason: [],          // % della stagione fino a quella partita (come le caselle del Riepilogo)
+    ppN: [], ppG: [], pkN: [], pkG: [],  // superiorità/inferiorità e gol di quella partita
     goalDiffCum: []
   };
+  var cumPP = 0, cumPPg = 0, cumPK = 0, cumPKg = 0;
   var cumW = 0, cumD = 0, cumL = 0;
   var cumDiff = 0;
 
@@ -9893,6 +10192,10 @@ function computeSeasonTrends() {
     s.ppPct.push(pp > 0 ? +(ppGol / pp * 100).toFixed(1) : null);
     // PK% — efficacia = 1 - golSubiti/PK
     s.pkPct.push(pk > 0 ? +((1 - pkGol / pk) * 100).toFixed(1) : null);
+    cumPP += pp; cumPPg += ppGol; cumPK += pk; cumPKg += pkGol;
+    s.ppSeason.push(cumPP > 0 ? +(cumPPg / cumPP * 100).toFixed(1) : null);
+    s.pkSeason.push(cumPK > 0 ? +((1 - cumPKg / cumPK) * 100).toFixed(1) : null);
+    s.ppN.push(pp); s.ppG.push(ppGol); s.pkN.push(pk); s.pkG.push(pkGol);
   }
 
   return { labels: labels, dates: dates, series: s, count: partite.length };
@@ -9968,7 +10271,9 @@ var avvBackTarget = { type: 'partite' };  // where the back button should go
 
 function openAvversarioDetail(name, fromMatchId) {
   if (!name) return;
+  var __nav = hxBeforeNav();
   currentAvversario = name;
+  savePageState({ p: 'avversario-detail', name: name });
   // Remember where we came from: a specific match, the opponents list, or just matches
   if (fromMatchId) {
     avvBackTarget = { type: 'match', matchId: fromMatchId };
@@ -9991,6 +10296,7 @@ function openAvversarioDetail(name, fromMatchId) {
   document.getElementById('page-avversario-detail').classList.add('active');
   currentDetailMatchId = null;
   renderAvversarioDetail(name);
+  hxAfterNav(__nav, 'avversario-detail');
 }
 
 // Back button on the opponent detail page
@@ -10007,9 +10313,12 @@ function avversarioGoBack() {
 var avvScopeFilter = 'all';  // 'all' or 'season' — current scope toggle
 
 function renderAvversarioDetail(name) {
-  // Use season filter if avvScopeFilter is 'season'
-  var seasonFilter = (avvScopeFilter === 'season') ? currentSeason : null;
-  var s = aggregateOpponentStats(name, seasonFilter);
+  // Sempre tutte le stagioni; il filtro sceglie solo la competizione
+  var seasonFilter = null;
+  var allVs = aggregateOpponentStats(name, null).partite;
+  var avvComps = compListFor(allVs);
+  var effD = effectiveComp(avvComps);
+  var s = aggregateOpponentStats(name, null, effD);
   var container = document.getElementById('avv-detail-content');
   var bc = document.getElementById('avv-breadcrumb');
   if (bc) bc.textContent = name;
@@ -10017,7 +10326,9 @@ function renderAvversarioDetail(name) {
 
   var teamName = getTeamName(currentSeason) || 'Team';
   var n = s.partite.length;
-  var scopeLabel = seasonFilter ? (t('avvScopeSeason') + ' ' + currentSeason) : t('allSeasons');
+  var __seas = {}; for (var si = 0; si < s.partite.length; si++) __seas[s.partite[si].season || ''] = 1;
+  var scopeLabel = t('allSeasons') + ' (' + Object.keys(__seas).length + ')';
+  if (effD) { for (var ci = 0; ci < avvComps.length; ci++) if (avvComps[ci].key === effD) scopeLabel += ' \u00B7 ' + escapeHtml(avvComps[ci].label); }
 
   // ===== Helper: builds a stat card =====
   function statCard(label, value, sub, cls) {
@@ -10061,11 +10372,8 @@ function renderAvversarioDetail(name) {
   html += '      <div class="avv-sub">' + n + ' ' + (n === 1 ? t('avvMatchSingular') : t('avvMatchPlural')) + ' · ' + scopeLabel + '</div>';
   html += '    </div>';
   html += '  </div>';
-  html += '  <div class="avv-scope-toggle">';
-  html += '    <button class="avv-scope-btn ' + (avvScopeFilter === 'season' ? 'active' : '') + '" onclick="setAvvScope(\'season\')">' + t('avvScopeSeason') + '</button>';
-  html += '    <button class="avv-scope-btn ' + (avvScopeFilter === 'all'    ? 'active' : '') + '" onclick="setAvvScope(\'all\')">' + t('avvScopeAll') + '</button>';
-  html += '  </div>';
   html += '</div>';
+  html += '<div class="comp-chips cc-mobile"></div>';
 
   // ===== If no matches in selected scope: short message and skip the rest =====
   if (n === 0) {
@@ -10188,6 +10496,7 @@ function renderAvversarioDetail(name) {
   html += '</div>';
 
   container.innerHTML = html;
+  renderAvvChips('#page-avversario-detail', avvComps, effD, allVs.length);
 }
 
 // Toggle the scope and re-render
@@ -10328,18 +10637,24 @@ function openAvversarioFromMatch() {
 
 // Opens the list of all opponents ever faced
 function openAvversariList() {
+  var __nav = hxBeforeNav();
   var pages = document.querySelectorAll('.page');
   for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
   var btns = document.querySelectorAll('nav button');
   for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
   document.getElementById('page-avversari-list').classList.add('active');
+  savePageState({ p: 'avversari-list' });
   renderAvversariList();
+  hxAfterNav(__nav, 'avversari-list');
 }
 
 function renderAvversariList() {
   var container = document.getElementById('avv-list-content');
   if (!container) return;
-  var opponents = getAllOpponents();
+  var allComps = compListFor(DB.partite);
+  var effL = effectiveComp(allComps);
+  renderAvvChips('#page-avversari-list', allComps, effL, DB.partite.length);
+  var opponents = getAllOpponents().filter(function(nm){ return !effL || aggregateOpponentStats(nm, null, effL).partite.length > 0; });
   if (opponents.length === 0) {
     container.innerHTML = '<div class="avv-empty">' + t('avvNoOpponents') + '</div>';
     return;
@@ -10348,7 +10663,7 @@ function renderAvversariList() {
   var html = '<div class="avv-grid">';
   for (var i = 0; i < opponents.length; i++) {
     var name = opponents[i];
-    var s = aggregateOpponentStats(name);
+    var s = aggregateOpponentStats(name, null, effL);
     var n = s.partite.length;
     var logoSmall = getOpponentLogo(name);
     html += '<div class="avv-grid-card" onclick="openAvversarioByIndex(' + i + ')">';
@@ -11369,6 +11684,7 @@ function toggleDetailGoalieSelect(id) {
 }
 
 function openMatchDetail(matchId) {
+  var __nav = hxBeforeNav();
   currentDetailMatchId = matchId;
   selectedDetailPlayers = [];
   selectedDetailGoalies = [];
@@ -11392,6 +11708,7 @@ function openMatchDetail(matchId) {
   var btns = document.querySelectorAll('nav button');
   for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
   document.getElementById('page-match-detail').classList.add('active');
+  savePageState({ p: 'match-detail', id: matchId });
   cascadeOnNextRender = true;
   renderMatchDetail(matchId);
   if (liveState && liveState.matchId === matchId) {
@@ -11407,6 +11724,7 @@ function openMatchDetail(matchId) {
     statsEl.classList.add('cascade');
     setTimeout(function(){ statsEl.classList.remove('cascade'); }, 1200);
   }
+  hxAfterNav(__nav, 'match-detail');
 }
 
 function renderMatchSummaryStats(p) {
@@ -12154,7 +12472,8 @@ function updateDetailCharts() {
 }
 
 function renderDashboard() {
-  var pt = getPartiteCurrentSeason();
+  renderCompChips();
+  var pt = getPartiteFiltered();
   var n = pt.length;
   var V = 0, P = 0, S = 0;
   var totGolF = 0, totGolS = 0, totTiriF = 0, totTiriS = 0;
@@ -12403,7 +12722,7 @@ function rebuildDashCharts() {
 // Returns the last 5 matches of the current season, ordered chronologically (oldest → newest in the streak)
 function getFormStreakMatches(limit) {
   limit = limit || 5;
-  var ps = getPartiteCurrentSeason().slice().sort(function(a, b){
+  var ps = getPartiteFiltered().slice().sort(function(a, b){
     var da = a.data || '', db = b.data || '';
     if (da === db) return 0;
     if (!da) return 1;
@@ -12553,14 +12872,14 @@ function renderPartite() {
 // ============== Iter 5 — Trend stagione: render ==============
 // Available tabs (key matches series key) — translations are looked up at render time.
 var TREND_TABS = [
+  { id: 'form',      labelKey: 'trendTabForm'     },
   { id: 'goals',     labelKey: 'trendTabGoals'    },
   { id: 'goalDiff',  labelKey: 'trendTabGoalDiff' },
-  { id: 'form',      labelKey: 'trendTabForm'     },
   { id: 'offEff',    labelKey: 'trendTabOffEff'   },
   { id: 'sv',        labelKey: 'trendTabSv'       },
   { id: 'ppPk',      labelKey: 'trendTabPpPk'     }
 ];
-var currentTrendTab = 'goals';   // remembered between renders
+var currentTrendTab = 'form';   // remembered between renders
 var trendChartInstance = null;
 
 function renderTrendSection() {
@@ -12620,6 +12939,7 @@ function renderTrendChart(data, tabId) {
 
   // Choose datasets based on selected tab
   var datasets = [];
+  var tooltipExtra = {};
   var yAxisOpts = { beginAtZero: true };
   var s = data.series;
 
@@ -12671,15 +12991,24 @@ function renderTrendChart(data, tabId) {
     datasets.push({ label: t('formDraws'),  data: s.formCumD, borderColor: blueCol,  backgroundColor: blueCol + '33',  tension: 0.2, fill: false });
     datasets.push({ label: t('formLosses'), data: s.formCumL, borderColor: redCol,   backgroundColor: redCol + '33',   tension: 0.2, fill: false });
   } else if (tabId === 'offEff') {
-    datasets.push({ label: t('offEff') + ' (%)', data: s.offEffPct, borderColor: accent, backgroundColor: accent + '33', tension: 0.3, fill: true });
+    datasets.push({ label: t('offEff') + ' (%)', data: s.offEffPct, borderColor: accent, backgroundColor: accent + '33', tension: 0.3, fill: true, spanGaps: true });
     yAxisOpts = { beginAtZero: true, suggestedMax: 100, ticks: { callback: function(v){ return v + '%'; } } };
   } else if (tabId === 'sv') {
-    datasets.push({ label: 'SV%', data: s.svPct, borderColor: greenCol, backgroundColor: greenCol + '33', tension: 0.3, fill: true });
+    datasets.push({ label: 'SV%', data: s.svPct, borderColor: greenCol, backgroundColor: greenCol + '33', tension: 0.3, fill: true, spanGaps: true });
     yAxisOpts = { beginAtZero: false, suggestedMin: 50, suggestedMax: 100, ticks: { callback: function(v){ return v + '%'; } } };
   } else if (tabId === 'ppPk') {
-    datasets.push({ label: 'PP%', data: s.ppPct, borderColor: accent,  backgroundColor: accent + '33',  tension: 0.3, fill: false });
-    datasets.push({ label: 'PK%', data: s.pkPct, borderColor: blueCol, backgroundColor: blueCol + '33', tension: 0.3, fill: false });
-    yAxisOpts = { beginAtZero: true, suggestedMax: 100, ticks: { callback: function(v){ return v + '%'; } } };
+    datasets.push({ label: t('trendPpSeason'), data: s.ppSeason, borderColor: accent,  backgroundColor: accent + '1A',  tension: 0.35, cubicInterpolationMode: 'monotone', fill: 'origin', spanGaps: true, borderWidth: 2.5,
+                    pointRadius: s.ppN.map(function(n){ return n > 0 ? 4 : 0; }), pointHoverRadius: 6 });
+    datasets.push({ label: t('trendPkSeason'), data: s.pkSeason, borderColor: blueCol, backgroundColor: blueCol + '14', tension: 0.35, cubicInterpolationMode: 'monotone', fill: 'origin', spanGaps: true, borderWidth: 2.5,
+                    pointRadius: s.pkN.map(function(n){ return n > 0 ? 4 : 0; }), pointHoverRadius: 6 });
+    yAxisOpts = { min: 0, max: 100, ticks: { callback: function(v){ return v + '%'; } } };
+    tooltipExtra = { callbacks: { label: function(ctx) {
+      var i = ctx.dataIndex, isPP = ctx.datasetIndex === 0;
+      var n = isPP ? s.ppN[i] : s.pkN[i], g = isPP ? s.ppG[i] : s.pkG[i];
+      var head = (isPP ? 'PP' : 'PK') + ' ' + t('trendSeasonShort') + ' ' + (ctx.parsed.y === null ? '\u2014' : ctx.parsed.y + '%');
+      if (!n) return head + ' \u00B7 ' + (isPP ? t('trendNoPp') : t('trendNoPk'));
+      return head + ' \u00B7 ' + g + ' ' + (isPP ? t('trendGoalsOnPp') : t('trendConcOnPk')) + ' ' + n + (isPP ? ' PP' : ' PK');
+    } } };
   }
 
   // Build the x-axis labels: "1 · 09/05" (match # · date)
@@ -12699,7 +13028,7 @@ function renderTrendChart(data, tabId) {
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { labels: { color: textCol, font: { size: 12 } } },
-        tooltip: { mode: 'index', intersect: false }
+        tooltip: Object.assign({ mode: 'index', intersect: false }, tooltipExtra)
       },
       scales: {
         x: {
@@ -13404,6 +13733,7 @@ document.addEventListener("DOMContentLoaded", function() {
   applyTranslations();
   renderAll();
   appBooted = true;  // STEP H3: enable on-the-fly theme re-renders from now on
+  restorePageState();   // dopo un aggiornamento torna sulla pagina dov'eri
 
   // N5g.8 fix: re-mark orphan cards when window is resized (columns count may change).
   // Debounced to avoid hammering layout during drag-resize.
@@ -13726,6 +14056,8 @@ document.addEventListener("DOMContentLoaded", function() {
   window.fbDB = fbDB;
 
   var cloudReady = false;   // true quando i dati dell'utente corrente sono pronti
+  window.hxCloudReady = function(){ return !!(cloudReady && cloudUid); };
+  function hxShareKick(){ if (window.hxShareOnCloudReady) setTimeout(window.hxShareOnCloudReady, 600); }
   var cloudUid = null;      // utente per cui stiamo sincronizzando
   var cloudTimer = null;    // per non salvare troppo spesso
 
@@ -13894,12 +14226,14 @@ document.addEventListener("DOMContentLoaded", function() {
         // Il cloud ha già dati → sono la verità
         applyCloudState(doc.data());
         cloudReady = true;
+        hxShareKick();
       } else if (localHasData()) {
         // Cloud vuoto + dati sul dispositivo → chiedi conferma prima di caricarli
         var msg = tt('cloudMigrateAsk', 'Vuoi caricare nel tuo account i dati presenti su questo dispositivo? Premi "Annulla" se questo non \u00e8 l\u2019account giusto.');
         var ask = window.appConfirm ? appConfirm(msg) : Promise.resolve(window.confirm(msg));
         ask.then(function(ok) {
           cloudReady = true;
+          hxShareKick();
           if (ok) {
             window.cloudSaveNow();
           } else {
@@ -13913,6 +14247,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
       } else {
         cloudReady = true; // niente da migrare
+        hxShareKick();
       }
     }).catch(function(e) {
       console.warn('initCloudForUser:', e);
@@ -13977,6 +14312,7 @@ document.addEventListener("DOMContentLoaded", function() {
   fbAuth.onAuthStateChanged(function(user){
     var sp = el('auth-splash');
     if (sp) sp.style.display = 'none';
+    if (window.HX_VIEW) { showAuthScreen(false); return; }
     var btn = el('auth-submit-btn');
     if (btn) btn.disabled = false;
     if (user) {
@@ -14009,6 +14345,497 @@ document.addEventListener("DOMContentLoaded", function() {
 })();
 </script>
 <!-- ============== fine Firebase Auth ============== -->
+<script>
+/* ===================== Link di condivisione in sola lettura =====================
+   Come funziona:
+   - L'allenatore (piano Pro o Società) crea un link .../app/?vedi=CODICE dalle Impostazioni.
+   - L'app pubblica una COPIA delle statistiche della stagione più recente su Firestore:
+       shareGate/{CODICE}  -> scheda d'ingresso (nome squadra, logo, se serve il PIN)
+       shared/{ID}         -> le statistiche; ID = CODICE senza PIN, oppure SHA-256(CODICE:PIN) con PIN
+     Senza il PIN giusto il documento delle statistiche non si trova nemmeno.
+   - La copia si aggiorna da sola dopo ogni salvataggio. Mai account, impostazioni o altre stagioni.
+   - Chi apre il link vede l'app in sola lettura: niente aggiunte, modifiche o eliminazioni.
+*/
+(function(){
+  function T(k, fb){ try { var v = (typeof t === 'function') ? t(k) : null; return (v && v !== k) ? v : fb; } catch (e) { return fb; } }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function sha256Hex(str){
+    try {
+      if (window.crypto && crypto.subtle && window.TextEncoder) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+          var a = new Uint8Array(buf), h = '';
+          for (var i = 0; i < a.length; i++) h += ('0' + a[i].toString(16)).slice(-2);
+          return h;
+        });
+      }
+    } catch (e) {}
+    return Promise.reject(new Error('crypto-non-disponibile'));
+  }
+  function dataDocId(token, pin){ return pin ? sha256Hex(token + ':' + pin) : Promise.resolve(token); }
+  window.hxShareDataDocId = dataDocId;
+  var LOGO_SVG = '<svg viewBox="0 0 32 32" fill="none"><polygon points="16,2 28.124,9 28.124,23 16,30 3.876,23 3.876,9" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill="none"/><rect x="10.5" y="18" width="3" height="5" rx="0.6" fill="currentColor"/><rect x="14.5" y="14.5" width="3" height="8.5" rx="0.6" fill="currentColor"/><rect x="18.5" y="11" width="3" height="12" rx="0.6" fill="currentColor"/></svg>';
+
+  /* ======================= LATO DI CHI APRE IL LINK ======================= */
+  if (window.HX_VIEW) {
+    var token = window.HX_VIEW, PIN_KEY = 'hexa_view_pin_' + token;
+    var gate = null, gateEl = null, ready = false, lastFetch = 0, curPin = '';
+
+    // Tutto ciò che modifica i dati diventa inattivo (i pulsanti sono anche nascosti dal CSS)
+    ['toggleEditMode','openLiveStartModal','deleteCurrentMatch','editCurrentMatchInfo','openNewPartita',
+     'toggleMatchSelectionMode','toggleMatchSelection','bulkDeleteSelectedMatches','openConvocaModal','convocaPlayer',
+     'editGiocatore','deleteGiocatore','editPortiere','deletePortiere','saveGiocatore','savePortiere','savePartita',
+     'updateStat','editStatInline','resolveShotChoice','openOpponentLogoMenu','onOpponentLogoFile','removeOpponentLogo',
+     'onModalOpponentLogoFile','removeModalOpponentLogo','setTeamName','setTeamLogo','handleLogoUpload','openLogoEmojiPicker',
+     'triggerImportData','handleImportFile','confirmClearAllData','exportAllData','openSettings','openAccount','openGuide',
+     'openAdmin','toggleProfileMenu','changeSeason','openTemplateDownloadModal','maybeShowGuide'
+    ].forEach(function(n){ if (typeof window[n] === 'function') window[n] = function(){}; });
+    if (typeof window.openModal === 'function') {
+      var __hxOpenModal = window.openModal;
+      window.openModal = function(id){
+        if (/^modal-(giocatore|portiere|partita|convoca|live|logo-emoji|clear|acc-)/.test(String(id || ''))) return;
+        return __hxOpenModal.apply(this, arguments);
+      };
+    }
+
+    function ensureGate(){
+      if (!gateEl) { gateEl = document.createElement('div'); gateEl.id = 'hx-gate'; document.body.appendChild(gateEl); }
+      gateEl.style.display = 'flex';
+      return gateEl;
+    }
+    function hideGate(){ if (gateEl) gateEl.style.display = 'none'; }
+    function crest(){
+      var lg = gate && gate.logo;
+      if (lg && String(lg).indexOf('data:image/') === 0) return '<img src="' + esc(lg) + '" alt="">';
+      return esc(lg || '\uD83C\uDFD2');
+    }
+    function showLoading(){
+      ensureGate().innerHTML = '<div class="g-in"><div class="g-logo">' + LOGO_SVG + 'HEXA SPORT</div><div class="hx-spin" role="status" aria-label="Caricamento"></div></div>';
+    }
+    function showMsg(icon, title, text, retry){
+      ensureGate().innerHTML = '<div class="g-in"><div class="g-logo">' + LOGO_SVG + 'HEXA SPORT</div>' +
+        '<div class="g-ic">' + icon + '</div><h2 style="margin-top:10px">' + esc(title) + '</h2>' +
+        '<div class="g-small" style="margin-top:8px">' + esc(text) + '</div>' +
+        (retry ? '<button class="g-btn" type="button" onclick="location.reload()">' + esc(T('shareViewRetry', 'Riprova')) + '</button>' : '') + '</div>';
+    }
+    function invalid(){
+      ready = false;
+      showMsg('\uD83D\uDD17', T('shareViewInvalid', 'Link non più valido'), T('shareViewInvalidHint', 'Chiedi quello nuovo all\u2019allenatore.'), false);
+    }
+    function offline(){
+      if (ready) return;   // se le statistiche sono già sullo schermo, lasciale
+      showMsg('\uD83D\uDCF6', T('shareViewOffline', 'Connessione assente'), T('shareViewOfflineHint', 'Controlla internet e riprova.'), true);
+    }
+    function showPin(err){
+      ready = false;
+      var g = ensureGate();
+      g.innerHTML = '<div class="g-in"><div class="g-logo">' + LOGO_SVG + 'HEXA SPORT</div>' +
+        '<div class="g-crest">' + crest() + '</div>' +
+        '<h2>' + esc((gate && gate.team) || T('shareViewTeam', 'Statistiche squadra')) + '</h2>' +
+        '<div class="g-sub">' + esc(T('shareViewSeason', 'Statistiche stagione')) + ' ' + esc((gate && gate.season) || '') + ' \u00b7 ' + esc(T('shareViewReadOnly', 'sola lettura')) + '</div>' +
+        '<label class="g-pin" aria-label="PIN"><i></i><i></i><i></i><i></i>' +
+        '<input id="hx-pin-in" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*"></label>' +
+        '<button class="g-btn" id="hx-pin-go" type="button" disabled>' + esc(T('shareViewEnter', 'Entra')) + '</button>' +
+        '<div class="g-err" id="hx-pin-err">' + esc(err || '') + '</div>' +
+        '<div class="g-small">' + esc(T('shareViewPinHint', 'Il PIN te lo dà l\u2019allenatore. Su questo dispositivo te lo chiediamo solo la prima volta.')) + '</div></div>';
+      var inp = document.getElementById('hx-pin-in'), go = document.getElementById('hx-pin-go');
+      var boxes = g.querySelectorAll('.g-pin i');
+      function paint(){
+        var v = inp.value.replace(/\D/g, '').slice(0, 4);
+        if (inp.value !== v) inp.value = v;
+        for (var i = 0; i < 4; i++) { boxes[i].textContent = v[i] || ''; boxes[i].className = (i === v.length && document.activeElement === inp) ? 'cur' : ''; }
+        go.disabled = v.length !== 4;
+        return v;
+      }
+      function submit(){
+        var v = paint(); if (v.length !== 4) return;
+        go.disabled = true; document.getElementById('hx-pin-err').textContent = '';
+        inp.blur();
+        fetchData(v, false);
+      }
+      inp.addEventListener('input', function(){ if (paint().length === 4) submit(); });
+      inp.addEventListener('focus', paint); inp.addEventListener('blur', paint);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') submit(); });
+      go.addEventListener('click', submit);
+      try { inp.focus(); } catch (e) {}
+      paint();
+    }
+    function denied(e){ return e && (e.code === 'permission-denied' || e.code === 'not-found'); }
+    function readGate(){
+      return window.fbDB.collection('shareGate').doc(token).get().then(function(doc){
+        if (!doc.exists) return null;
+        var gd = doc.data() || {};
+        if (gd.until && new Date(gd.until).getTime() < Date.now()) return null;
+        return gd;
+      });
+    }
+    function start(){
+      if (!window.fbDB) { offline(); return; }
+      showLoading();
+      readGate().then(function(gd){
+        if (!gd) return invalid();
+        gate = gd;
+        if (gate.accent) { try { settings.accentColor = gate.accent; document.body.setAttribute('data-accent', gate.accent); } catch (e) {} }
+        if (!gate.pin) return fetchData('', true);
+        var saved = ''; try { saved = localStorage.getItem(PIN_KEY) || ''; } catch (e) {}
+        if (saved) fetchData(saved, true); else showPin('');
+      }).catch(function(e){ if (denied(e)) invalid(); else offline(); });
+    }
+    function fetchData(pin, silent){
+      dataDocId(token, pin).then(function(id){
+        return window.fbDB.collection('shared').doc(id).get();
+      }).then(function(doc){
+        if (!doc.exists) return pin ? wrongPin(silent) : invalid();
+        if (pin) { try { localStorage.setItem(PIN_KEY, pin); } catch (e) {} }
+        curPin = pin;
+        applyPayload(doc.data() || {});
+      }).catch(function(e){
+        if (denied(e)) { if (pin) wrongPin(silent); else invalid(); }
+        else if (e && e.message === 'crypto-non-disponibile') showMsg('\u26A0\uFE0F', T('shareViewOldBrowser', 'Browser non supportato'), T('shareViewOldBrowserHint', 'Apri il link con Safari o Chrome aggiornati.'), false);
+        else offline();
+      });
+    }
+    function wrongPin(silent){
+      try { localStorage.removeItem(PIN_KEY); } catch (e) {}
+      showPin(silent ? '' : T('shareViewWrongPin', 'PIN errato. Riprova.'));
+    }
+    function ensureChrome(){
+      var bar = document.getElementById('hx-ro-bar');
+      if (!bar) {
+        bar = document.createElement('div'); bar.id = 'hx-ro-bar';
+        var hdr = document.querySelector('header');
+        if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(bar, hdr); else document.body.insertBefore(bar, document.body.firstChild);
+      }
+      bar.innerHTML = '<span class="dot"></span><span>' + esc(T('shareViewBar', 'Sola lettura')) + ' \u00b7 ' + esc((typeof getTeamName === 'function' && getTeamName()) || (gate && gate.team) || '') + '</span>';
+      if (!document.getElementById('hx-ro-foot')) {
+        var main = document.querySelector('main');
+        if (main) {
+          var f = document.createElement('div'); f.id = 'hx-ro-foot'; f.className = 'hx-ro-foot';
+          f.innerHTML = esc(T('shareViewMadeWith', 'Statistiche create con')) + ' <a href="https://lucabazzichi.github.io/Hexa-Sport/" target="_blank" rel="noopener">Hexa Sport</a>';
+          main.appendChild(f);
+        }
+      }
+    }
+    function applyPayload(data){
+      var d = data.db || {};
+      DB.partite = Array.isArray(d.partite) ? d.partite : [];
+      DB.giocatori = Array.isArray(d.giocatori) ? d.giocatori : [];
+      DB.portieri = Array.isArray(d.portieri) ? d.portieri : [];
+      if (data.season && SEASONS.indexOf(data.season) !== -1) currentSeason = data.season;
+      var s = data.settings || {};
+      ['teamName','teamNameBySeason','teamLogo','teamLogoBySeason','opponentLogos','compLogos','accentColor'].forEach(function(k){
+        if (s[k] != null) settings[k] = s[k];
+      });
+      var first = !ready;
+      ready = true; window.__hxViewReady = true; lastFetch = Date.now();
+      try { buildSeasonSelector(); } catch (e) {}
+      try { applyTeamIdentity(); } catch (e) {}
+      try { document.body.setAttribute('data-accent', settings.accentColor || 'orange'); } catch (e) {}
+      ensureChrome();
+      try { document.title = (getTeamName() || 'Hexa Sport') + ' \u00b7 ' + currentSeason + ' \u00b7 Hexa Sport'; } catch (e) {}
+      hideGate();
+      try {
+        var act = (document.querySelector('.page.active') || {}).id || '';
+        if (first) { renderAll(); restorePageState(); }
+        else if (act === 'page-match-detail' && currentDetailMatchId && getPartitaById(currentDetailMatchId)) renderMatchDetail(currentDetailMatchId);
+        else if (act === 'page-match-detail') showPage('partite');
+        else if (act === 'page-avversario-detail' && currentAvversario) renderAvversarioDetail(currentAvversario);
+        else if (act === 'page-avversari-list') renderAvversariList();
+        else renderAll();
+      } catch (e) { console.warn('vista sola lettura:', e); }
+    }
+    function refresh(){
+      if (!window.fbDB) return;
+      lastFetch = Date.now();
+      readGate().then(function(gd){
+        if (!gd) return invalid();
+        gate = gd;
+        if (!gate.pin) return fetchData('', true);
+        var saved = curPin; try { saved = saved || localStorage.getItem(PIN_KEY) || ''; } catch (e) {}
+        if (saved) fetchData(saved, true); else showPin('');
+      }).catch(function(e){ if (denied(e)) invalid(); });
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'visible' && ready && Date.now() - lastFetch > 60000) refresh();
+    });
+    showLoading();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 0); });
+    else setTimeout(start, 0);
+    return;
+  }
+
+  /* ======================= LATO DELL'ALLENATORE (Impostazioni) ======================= */
+  var plan = null, busy = false, err = '', copied = false, showInfo = false, editPin = false;
+  var lastDataSig = null, lastGateSig = null, schedTimer = null, publishing = false, again = false;
+
+  function user(){ return window.fbAuth && window.fbAuth.currentUser; }
+  function cfg(){ return (typeof settings !== 'undefined' && settings.share && settings.share.token) ? settings.share : null; }
+  function setCfg(c){ settings.share = c; saveSettings(); }
+  function paid(){ return !!(plan && (plan.p === 'pro' || plan.p === 'societa')); }
+  function randToken(n){
+    var a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', out = '';
+    var buf = new Uint32Array(n); crypto.getRandomValues(buf);
+    for (var i = 0; i < n; i++) out += a[buf[i] % a.length];
+    return out;
+  }
+  function randPin(){ var b = new Uint32Array(1); crypto.getRandomValues(b); return ('000' + (b[0] % 10000)).slice(-4); }
+  function linkUrl(c){ return location.href.split(/[?#]/)[0].replace(/index\.html$/, '') + '?vedi=' + c.token; }
+  function loadPlan(force){
+    var u = user();
+    if (!u || !window.fbDB) return Promise.resolve(null);
+    if (!force && plan && plan.uid === u.uid && Date.now() - plan.at < 300000) return Promise.resolve(plan);
+    return window.fbDB.collection('users').doc(u.uid).get().then(function(doc){
+      var d = doc.exists ? (doc.data() || {}) : {};
+      var p = d.plan || 'free';
+      var until = (typeof d.planExpiresAt === 'string') ? d.planExpiresAt : null;
+      if (until && new Date(until).getTime() < Date.now()) { p = 'free'; until = null; }
+      plan = { uid: u.uid, p: p, until: until, at: Date.now() };
+      return plan;
+    });
+  }
+  // Stagione del link: la più recente con almeno una partita (altrimenti quella corrente)
+  function shareSeason(){
+    var best = -1;
+    for (var i = 0; i < DB.partite.length; i++) { var k = SEASONS.indexOf(DB.partite[i].season); if (k > best) best = k; }
+    return best >= 0 ? SEASONS[best] : currentSeason;
+  }
+  function buildPayload(c, uid){
+    var S = shareSeason();
+    var partite = DB.partite.filter(function(m){ return m.season === S; });
+    var gIds = {}, pIds = {};
+    partite.forEach(function(m){
+      (m.convocatiG || []).forEach(function(id){ gIds[id] = 1; });
+      (m.convocatiP || []).forEach(function(id){ pIds[id] = 1; });
+      Object.keys(m.statsG || {}).forEach(function(id){ gIds[id] = 1; });
+      Object.keys(m.statsP || {}).forEach(function(id){ pIds[id] = 1; });
+    });
+    var gioc = DB.giocatori.filter(function(g){ return gIds[g.id]; });
+    var port = DB.portieri.filter(function(g){ return pIds[g.id]; });
+    if (!partite.length) { gioc = DB.giocatori.slice(); port = DB.portieri.slice(); }
+    var opp = {}, ol = settings.opponentLogos || {};
+    partite.forEach(function(m){ var k = m.avversario; if (k && ol[k]) opp[k] = ol[k]; });
+    var team = getTeamName(S) || '';
+    var logo = getTeamLogo(S) || '';
+    var nbs = {}; nbs[S] = team; var lbs = {}; lbs[S] = logo;
+    var st = { teamName: team, teamNameBySeason: nbs, teamLogo: logo, teamLogoBySeason: lbs, opponentLogos: opp,
+               compLogos: settings.compLogos || {}, accentColor: settings.accentColor || 'orange' };
+    return {
+      gate: { owner: uid, pin: !!c.pin, team: team, season: S, logo: (logo.length < 120000 ? logo : ''),
+              accent: settings.accentColor || 'orange', until: (plan && plan.until) || null },
+      data: { owner: uid, season: S, db: { partite: partite, giocatori: gioc, portieri: port }, settings: st }
+    };
+  }
+  function sig(o){ var s = JSON.stringify(o), h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + ':' + h; }
+  function errText(e){
+    if (e && e.code === 'permission-denied') return T('shareErrRules', 'Il link non si può salvare: mancano le regole di Firebase per la condivisione.');
+    return T('shareErrNet', 'Non riesco ad aggiornare il link. Controlla la connessione e riprova.');
+  }
+  function takeDown(c){
+    if (!c || !window.fbDB) return Promise.resolve();
+    var ops = [window.fbDB.collection('shareGate').doc(c.token).delete().catch(function(){}),
+               window.fbDB.collection('shared').doc(c.token).delete().catch(function(){})];
+    if (c.pin) ops.push(dataDocId(c.token, c.pin).then(function(id){ return window.fbDB.collection('shared').doc(id).delete(); }).catch(function(){}));
+    return Promise.all(ops);
+  }
+  function removeDataDoc(c){
+    if (!c || !window.fbDB) return Promise.resolve();
+    return dataDocId(c.token, c.pin).then(function(id){ return window.fbDB.collection('shared').doc(id).delete(); }).catch(function(){});
+  }
+  function publish(force){
+    var c = cfg(), u = user();
+    if (!c || !c.on || !u || !window.fbDB) return Promise.resolve(false);
+    if (c.owner && c.owner !== u.uid) return Promise.resolve(false);
+    if (window.hxCloudReady && !window.hxCloudReady()) return Promise.resolve(false);
+    if (publishing) { again = true; return Promise.resolve(false); }
+    publishing = true;
+    return loadPlan(false).then(function(pl){
+      if (!pl) return false;
+      if (!paid()) {   // piano gratis (o scaduto): il link si spegne
+        return takeDown(c).then(function(){ var c2 = cfg(); if (c2 && c2.on) { c2.on = false; setCfg(c2); } lastDataSig = lastGateSig = null; return false; });
+      }
+      var P = buildPayload(c, u.uid);
+      P = JSON.parse(JSON.stringify(P));   // copia pulita: niente valori 'undefined' che Firestore rifiuta
+      if (JSON.stringify(P.data).length > 900 * 1024) { err = T('shareErrSize', 'Troppi dati per il link (immagini molto pesanti?).'); return false; }
+      return dataDocId(c.token, c.pin).then(function(id){
+        var ds = sig(P.data) + '|' + id, gs = sig(P.gate) + '|' + c.token;
+        var chain = Promise.resolve(), wrote = false;
+        if (force || ds !== lastDataSig) { wrote = true; P.data.updatedAt = Date.now(); chain = chain.then(function(){ return window.fbDB.collection('shared').doc(id).set(P.data); }).then(function(){ lastDataSig = ds; }); }
+        if (force || gs !== lastGateSig) { wrote = true; P.gate.updatedAt = Date.now(); chain = chain.then(function(){ return window.fbDB.collection('shareGate').doc(c.token).set(P.gate); }).then(function(){ lastGateSig = gs; }); }
+        return chain.then(function(){
+          if (wrote) { try { localStorage.setItem('hexa_share_last_at', String(Date.now())); } catch (e) {} }
+          err = ''; return true;
+        });
+      });
+    }).catch(function(e){ console.warn('link condivisione:', e); err = errText(e); return false; })
+      .then(function(r){
+        publishing = false;
+        renderShareUI();
+        if (again) { again = false; schedule(800); }
+        return r;
+      });
+  }
+  function schedule(ms){
+    var c = cfg(); if (!c || !c.on) return;
+    if (schedTimer) clearTimeout(schedTimer);
+    schedTimer = setTimeout(function(){ schedTimer = null; publish(false); }, ms || 3000);
+  }
+  // Dopo ogni salvataggio la copia del link si aggiorna (solo se qualcosa è cambiato)
+  if (typeof save === 'function') { var __hxS1 = save; save = function(){ __hxS1.apply(this, arguments); schedule(3000); }; window.save = save; }
+  if (typeof saveSettings === 'function') { var __hxS2 = saveSettings; saveSettings = function(){ __hxS2.apply(this, arguments); schedule(3000); }; window.saveSettings = saveSettings; }
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden' && schedTimer) { clearTimeout(schedTimer); schedTimer = null; publish(false); } });
+  window.hxShareOnCloudReady = function(){
+    plan = null; err = ''; lastDataSig = lastGateSig = null;
+    var c = cfg(), u = user();
+    if (c && u && c.owner && c.owner !== u.uid) { delete settings.share; c = null; }
+    loadPlan(true).then(function(){ if (c && c.on) publish(false); else renderShareUI(); }).catch(function(){ renderShareUI(); });
+  };
+
+  // ---------- interfaccia nelle Impostazioni ----------
+  function toggleHtml(on, fn){
+    return '<label class="toggle-switch"><input type="checkbox"' + (on ? ' checked' : '') + ' onchange="' + fn + '(this.checked)"' + (busy ? ' disabled' : '') + '><span class="toggle-slider"></span></label>';
+  }
+  function renderShareUI(){
+    var box = document.getElementById('share-settings-body');
+    if (!box) return;
+    var u = user();
+    if (!u || !window.fbDB) { box.innerHTML = '<div class="shr-hint">' + esc(T('shareLogin', 'Accedi per usare il link di condivisione.')) + '</div>'; return; }
+    if (!plan || plan.uid !== u.uid) {
+      box.innerHTML = '<div class="shr-hint">' + esc(T('loading', 'Caricamento\u2026')) + '</div>';
+      loadPlan(false).then(function(){ if (plan) renderShareUI(); })
+        .catch(function(){ box.innerHTML = '<div class="shr-err">' + esc(T('sharePlanErr', 'Impossibile verificare il piano. Controlla la connessione.')) + '</div>'; });
+      return;
+    }
+    var S = shareSeason();
+    if (!paid()) {
+      box.innerHTML = '<div class="shr-lock"><div class="ic">\uD83D\uDD12</div><h4>' + esc(T('shareLinkTitle', 'Link in sola lettura')) + '</h4>' +
+        '<p>' + esc(T('shareLockText', 'Fai vedere le statistiche della stagione a giocatori, genitori e staff, senza che possano modificare nulla.')) + '</p>' +
+        '<button class="shr-btn pri big" type="button" onclick="openAccount()">' + esc(T('shareLockBtn', 'Disponibile con Pro e Società \u00b7 Vedi i piani')) + '</button></div>';
+      return;
+    }
+    var c = cfg(), h = '';
+    var errH = err ? '<div class="shr-err">' + esc(err) + '</div>' : '';
+    if (!c || !c.on) {
+      h += '<div class="shr-block"><div class="shr-row"><div><div class="shr-lbl">' + esc(T('shareLinkTitle', 'Link in sola lettura')) + '</div>' +
+           '<div class="shr-hint xt">' + esc(T('shareOffHint', 'Chi lo apre vede le statistiche della stagione') + ' ' + S + ' ' + T('shareOffHint2', 'senza poter modificare nulla. Non serve registrarsi.')) + '</div></div>' +
+           toggleHtml(false, 'hxShareToggle') + '</div>' +
+           '<button class="shr-btn pri big" type="button" onclick="' + (c ? 'hxShareToggle(true)' : 'hxShareCreate()') + '"' + (busy ? ' disabled' : '') + '>' +
+           esc(busy ? T('shareWorking', 'Attendi\u2026') : (c ? T('shareReactivate', 'Riattiva link') : T('shareCreate', '\uFF0B Crea link'))) + '</button>' +
+           '<div class="shr-upd xt">' + esc(c ? T('shareReactHint', 'Torna attivo lo stesso link di prima, con lo stesso PIN.') : T('shareCreateHint', 'Il link nasce già con un PIN, che puoi togliere quando vuoi.')) + '</div>' + errH + '</div>';
+      box.innerHTML = h; return;
+    }
+    var url = linkUrl(c);
+    h += '<div class="shr-block"><div class="shr-row"><div><div class="shr-lbl">' + esc(T('shareLinkTitle', 'Link in sola lettura')) + '</div>' +
+         '<div class="shr-hint xt">' + esc(T('shareOnHint', 'Attivo \u00b7 si aggiorna da solo ogni volta che salvi.')) + '</div></div>' + toggleHtml(true, 'hxShareToggle') + '</div>' +
+         '<div class="shr-link">\uD83D\uDD17 <span>' + esc(url.replace(/^https?:\/\//, '')) + '</span></div>' +
+         '<div class="shr-btns"><button class="shr-btn pri" type="button" onclick="hxShareCopy()">' + esc(T('shareCopy', 'Copia link')) + '</button>' +
+         '<button class="shr-btn" type="button" onclick="hxShareSend()">\uD83D\uDCE4 ' + esc(T('shareSend', 'Condividi')) + '</button>' +
+         (copied ? '<span class="shr-ok">\u2713 ' + esc(T('shareCopied', 'Copiato')) + '</span>' : '') + '</div>' + errH +
+         (err ? '<div class="shr-btns"><button class="shr-btn" type="button" onclick="hxShareRetry()">' + esc(T('shareRetry', 'Riprova')) + '</button></div>' : '') + '</div>';
+    h += '<div class="shr-block"><div class="shr-row"><div><div class="shr-lbl">\uD83D\uDD12 PIN</div>' +
+         '<div class="shr-hint xt">' + esc(T('sharePinHint', 'Chiesto solo la prima volta su ogni telefono. Dillo a voce o mandalo in un messaggio a parte, non insieme al link.')) + '</div></div>' +
+         toggleHtml(!!c.pin, 'hxSharePinToggle') + '</div>';
+    if (c.pin) {
+      if (editPin) {
+        h += '<div class="shr-pin"><input id="hx-pin-edit" type="tel" inputmode="numeric" maxlength="4" pattern="[0-9]*" value="' + esc(c.pin) + '" aria-label="Nuovo PIN">' +
+             '<button class="shr-btn pri" type="button" onclick="hxSharePinSave()">' + esc(T('save', 'Salva')) + '</button>' +
+             '<button class="shr-btn" type="button" onclick="hxSharePinEdit(false)">' + esc(T('cancel', 'Annulla')) + '</button></div>';
+      } else {
+        h += '<div class="shr-pin">' + c.pin.split('').map(function(x){ return '<i>' + esc(x) + '</i>'; }).join('') +
+             '<button class="shr-btn" type="button" style="margin-left:4px" onclick="hxSharePinEdit(true)"' + (busy ? ' disabled' : '') + '>' + esc(T('sharePinChange', 'Cambia PIN')) + '</button></div>';
+      }
+    }
+    h += '</div>';
+    var checks = '<div class="shr-checks">' +
+      '<div><b>\u2713</b>' + esc(T('shareSee1', 'Riepilogo, Partite, Giocatori, Portieri, Avversari e grafici')) + '</div>' +
+      '<div><b>\u2713</b>' + esc(T('shareSee2', 'Filtro competizione e download di PDF, Excel e immagine del risultato')) + '</div>' +
+      '<div><b>\u2713</b>' + esc(T('shareSee3a', 'Solo la stagione più recente') + ' (' + S + '). ' + T('shareSee3b', 'Quando ne inizi una nuova, passa da solo a quella')) + '</div>' +
+      '<div class="no"><b>\u2715</b>' + esc(T('shareSee4', 'Aggiungere, modificare o eliminare \u00b7 Impostazioni \u00b7 Account')) + '</div></div>';
+    var lastAt = 0; try { lastAt = parseInt(localStorage.getItem('hexa_share_last_at') || '0', 10) || 0; } catch (e) {}
+    var lastTxt = '';
+    if (lastAt) { var dt = new Date(lastAt); lastTxt = T('shareLast', 'Ultimo aggiornamento del link:') + ' ' + dt.toLocaleDateString('it-IT', { day: '2-digit', month: 'short' }) + ' ' + dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); }
+    h += '<div class="shr-block"><div class="shr-desk"><div class="shr-lbl">\uD83D\uDC41 ' + esc(T('shareSeeTitle', 'Cosa vede chi apre il link')) + '</div>' + checks + '</div>' +
+         '<div class="shr-mob"><button type="button" class="shr-more' + (showInfo ? ' open' : '') + '" onclick="hxShareInfo()"><span class="ar">\u25B6</span>\uD83D\uDC41 ' + esc(T('shareSeeTitle', 'Cosa vede chi apre il link')) + '</button>' + (showInfo ? checks : '') + '</div>' +
+         (lastTxt ? '<div class="shr-upd xt">' + esc(lastTxt) + '</div>' : '') + '</div>';
+    h += '<div class="shr-block"><div class="shr-btns" style="margin-top:0"><button class="shr-btn" type="button" onclick="hxShareRegen()"' + (busy ? ' disabled' : '') + '>\u21BB ' + esc(T('shareRegen', 'Rigenera link')) + '</button>' +
+         '<button class="shr-btn red" type="button" onclick="hxShareToggle(false)"' + (busy ? ' disabled' : '') + '>' + esc(T('shareOff', 'Disattiva')) + '</button></div>' +
+         '<div class="shr-upd xt">' + esc(T('shareRegenHint', 'Rigenera: il link vecchio smette di funzionare e devi mandare quello nuovo. Disattiva: nessuno può più aprirlo, finché non lo riattivi.')) + '</div></div>';
+    box.innerHTML = h;
+  }
+  window.renderShareUI = renderShareUI;
+  if (typeof syncSettingsUI === 'function') {
+    var __hxSync = syncSettingsUI;
+    syncSettingsUI = function(){ var r = __hxSync.apply(this, arguments); try { renderShareUI(); } catch (e) {} return r; };
+    window.syncSettingsUI = syncSettingsUI;
+  }
+  function ask(msg){ return (typeof appConfirm === 'function') ? appConfirm(msg) : Promise.resolve(window.confirm(msg)); }
+  function run(p){ busy = true; err = ''; renderShareUI(); return p.then(function(r){ busy = false; renderShareUI(); return r; }, function(e){ busy = false; err = errText(e); renderShareUI(); }); }
+
+  window.hxShareCreate = function(){
+    if (busy) return;
+    var u = user(); if (!u) return;
+    var c = { token: randToken(12), pin: randPin(), on: true, owner: u.uid };
+    setCfg(c); lastDataSig = lastGateSig = null;
+    run(loadPlan(true).then(function(){ return publish(true); }));
+  };
+  window.hxShareToggle = function(on){
+    var c = cfg();
+    if (on) {
+      if (!c) { window.hxShareCreate(); return; }
+      c.on = true; setCfg(c); lastDataSig = lastGateSig = null;
+      run(publish(true));
+      return;
+    }
+    if (!c) return;
+    ask(T('shareOffAsk', 'Disattivare il link? Nessuno potrà più aprirlo finché non lo riattivi.')).then(function(ok){
+      if (!ok) { renderShareUI(); return; }
+      run(takeDown(c).then(function(){ c.on = false; setCfg(c); lastDataSig = lastGateSig = null; err = ''; }));
+    });
+  };
+  window.hxShareRegen = function(){
+    var c = cfg(); if (!c || busy) return;
+    ask(T('shareRegenAsk', 'Creare un link nuovo? Quello attuale smetterà di funzionare e dovrai mandare quello nuovo a tutti.')).then(function(ok){
+      if (!ok) return;
+      var old = { token: c.token, pin: c.pin };
+      run(takeDown(old).then(function(){ c.token = randToken(12); setCfg(c); lastDataSig = lastGateSig = null; return publish(true); }));
+    });
+  };
+  window.hxSharePinToggle = function(on){
+    var c = cfg(); if (!c) return;
+    var old = { token: c.token, pin: c.pin };
+    editPin = false;
+    run(removeDataDoc(old).then(function(){ c.pin = on ? randPin() : ''; setCfg(c); lastDataSig = lastGateSig = null; return publish(true); }));
+  };
+  window.hxSharePinEdit = function(on){ editPin = !!on; renderShareUI(); if (on) { var i = document.getElementById('hx-pin-edit'); if (i) { try { i.focus(); i.select(); } catch (e) {} } } };
+  window.hxSharePinSave = function(){
+    var c = cfg(); var i = document.getElementById('hx-pin-edit'); if (!c || !i) return;
+    var v = String(i.value || '').replace(/\D/g, '');
+    if (v.length !== 4) { if (typeof appAlert === 'function') appAlert(T('sharePinBad', 'Il PIN deve avere 4 cifre.')); return; }
+    editPin = false;
+    if (v === c.pin) { renderShareUI(); return; }
+    var old = { token: c.token, pin: c.pin };
+    run(removeDataDoc(old).then(function(){ c.pin = v; setCfg(c); lastDataSig = lastGateSig = null; return publish(true); }));
+  };
+  window.hxShareRetry = function(){ lastDataSig = lastGateSig = null; run(loadPlan(true).then(function(){ return publish(true); })); };
+  window.hxShareInfo = function(){ showInfo = !showInfo; renderShareUI(); };
+  function flashCopied(){ copied = true; renderShareUI(); setTimeout(function(){ copied = false; renderShareUI(); }, 2200); }
+  window.hxShareCopy = function(){
+    var c = cfg(); if (!c) return;
+    var url = linkUrl(c);
+    function fallback(){
+      try { var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); flashCopied(); } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(flashCopied, fallback); else fallback();
+  };
+  window.hxShareSend = function(){
+    var c = cfg(); if (!c) return;
+    var url = linkUrl(c), team = getTeamName(shareSeason()) || 'Hexa Sport';
+    if (navigator.share) {
+      navigator.share({ title: team + ' \u00b7 Hexa Sport', text: T('shareMsg', 'Statistiche') + ' ' + team + ' ' + shareSeason() + ' (' + T('shareViewReadOnly', 'sola lettura') + ')', url: url }).catch(function(){});
+    } else window.hxShareCopy();
+  };
+})();
+</script>
+
 <script>
 (function () {
   if ('serviceWorker' in navigator) {
