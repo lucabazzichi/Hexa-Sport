@@ -1519,7 +1519,6 @@ if (HX_VIEW) document.documentElement.classList.add('hx-ro');
   .dash-comp-bar.has-chips { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
   .dash-comp-title { flex: none; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); }
   .dash-comp-bar .comp-chips.cc-desk { flex: 1 1 auto; min-width: 0; margin: 0; padding-bottom: 0; overflow: visible; }
-  .dash-comp-bar .comp-chips.cc-desk > .comp-chip:first-child { margin-left: auto; }   /* a destra se c'è spazio */
   @media (max-width: 768px) {
     .comp-chips.cc-mobile.cc-on { display: flex; }
     .comp-chips.cc-desk.cc-on, .dash-comp-bar.has-chips { display: none; }
@@ -3001,6 +3000,21 @@ body.hexa-admin-only .hexa-guide-overlay { display:none !important; }
 .shr-btn.big{width:100%;padding:12px;font-size:15px;margin-top:12px}
 .shr-btn:disabled{opacity:.55;cursor:default}
 .shr-ok{font-size:12.5px;color:var(--green);font-weight:700}
+.shr-sync{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-top:10px}
+.shr-dots{width:14px;height:14px;border-radius:50%;border:2px solid var(--border2);border-top-color:var(--accent);animation:hxspin .8s linear infinite;flex:none}
+.shr-pin input::placeholder{color:var(--text3);letter-spacing:.3em}
+.shr-mini{display:inline-grid;grid-auto-flow:column;gap:3px;background:var(--bg3);border-radius:9px;padding:3px;margin-top:10px}
+.shr-mini button{font:inherit;border:0;background:transparent;border-radius:7px;padding:7px 16px;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer}
+.shr-mini button.on{background:var(--bg2);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.shr-mini button:disabled{opacity:.55;cursor:default}
+.shr-pwd{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.shr-pwdbox{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:0 6px 0 12px;height:44px;flex:1 1 160px;min-width:0}
+.shr-pwdbox span{font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.shr-pwdbox span.dots{letter-spacing:.18em}
+.shr-eye{font:inherit;border:0;background:transparent;font-size:17px;padding:6px;border-radius:7px;cursor:pointer;line-height:1}
+.shr-pwdin{flex:1 1 160px;min-width:0;height:44px;border-radius:9px;border:1.5px solid var(--accent);background:var(--bg);padding:0 12px;font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;color:var(--text)}
+.shr-note{font-size:12.5px;color:var(--text3);margin-top:7px;line-height:1.4}
+.shr-note b{color:var(--text2)}
 .shr-err{font-size:13px;color:var(--red);margin-top:10px;line-height:1.45}
 .shr-pin{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
 .shr-pin i{font-style:normal;width:40px;height:46px;border-radius:9px;background:var(--bg3);border:1px solid var(--border2);display:grid;place-items:center;font-size:22px;font-weight:800;font-family:ui-monospace,Menlo,monospace;color:var(--text)}
@@ -3064,6 +3078,10 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
 #hx-gate .g-pin i{font-style:normal;width:50px;height:58px;border-radius:10px;background:var(--bg2);border:1px solid var(--border2);display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--text)}
 #hx-gate .g-pin i.cur{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,160,32,.22)}
 #hx-gate .g-pin input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;background:transparent;color:transparent;caret-color:transparent}
+#hx-gate .g-pwd{margin-top:24px;width:100%;max-width:300px;display:flex;align-items:center;background:var(--bg2);border:1.5px solid var(--border2);border-radius:11px;height:52px;padding:0 6px 0 14px}
+#hx-gate .g-pwd:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,160,32,.2)}
+#hx-gate .g-pwd input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;font-weight:600;color:var(--text);outline:none;height:100%;padding:0}
+#hx-gate .g-eye{border:0;background:transparent;font-size:18px;padding:8px;cursor:pointer;line-height:1}
 #hx-gate .g-btn{margin-top:18px;width:100%;max-width:300px;font:inherit;font-size:15px;font-weight:700;border-radius:10px;padding:12px;border:0;background:var(--accent);color:#0d1117;cursor:pointer}
 #hx-gate .g-btn:disabled{opacity:.55}
 #hx-gate .g-err{color:var(--red);font-size:13.5px;margin-top:12px;min-height:18px}
@@ -3260,7 +3278,7 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
   <div class="page active" id="page-dashboard">
     <h1 class="page-mobile-title"><span class="pmt-icon">📊</span><span data-i18n="navDashboard">Riepilogo</span></h1>
     <div class="comp-chips cc-mobile"></div>
-    <div class="dash-comp-bar"><span class="dash-comp-title" data-i18n="compSeasonSummary">Riepilogo stagione</span><div class="comp-chips cc-desk"></div></div>
+    <div class="dash-comp-bar"><div class="comp-chips cc-desk"></div></div>
     <div class="stat-row" id="dash-cards"></div>
     <!-- Iter 5: Trend stagione -->
     <div id="dash-trend-section" style="display:none;">
@@ -14391,7 +14409,7 @@ document.addEventListener("DOMContentLoaded", function() {
   /* ======================= LATO DI CHI APRE IL LINK ======================= */
   if (window.HX_VIEW) {
     var token = window.HX_VIEW, PIN_KEY = 'hexa_view_pin_' + token;
-    var gate = null, gateEl = null, ready = false, lastFetch = 0, curPin = '';
+    var gate = null, gateEl = null, ready = false, lastFetch = 0, curPin = '', lastVer = null, polling = false;
 
     // Tutto ciò che modifica i dati diventa inattivo (i pulsanti sono anche nascosti dal CSS)
     ['toggleEditMode','openLiveStartModal','deleteCurrentMatch','editCurrentMatchInfo','openNewPartita',
@@ -14457,6 +14475,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     function showPin(err){
       ready = false;
+      if (gate && gate.kind === 'pwd') return showPwd(err);
       var g = ensureGate();
       g.innerHTML = '<div class="g-in"><div class="g-logo">' + LOGO_SVG + 'HEXA SPORT</div>' +
         '<div class="g-crest">' + crest() + '</div>' +
@@ -14486,6 +14505,40 @@ document.addEventListener("DOMContentLoaded", function() {
       inp.addEventListener('focus', paint); inp.addEventListener('blur', paint);
       inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') submit(); });
       go.addEventListener('click', submit);
+      try { inp.focus(); } catch (e) {}
+      paint();
+    }
+    function showPwd(err){
+      ready = false;
+      var g = ensureGate();
+      g.innerHTML = '<div class="g-in"><div class="g-logo">' + LOGO_SVG + 'HEXA SPORT</div>' +
+        '<div class="g-crest">' + crest() + '</div>' +
+        '<h2>' + esc((gate && gate.team) || T('shareViewTeam', 'Statistiche squadra')) + '</h2>' +
+        '<div class="g-sub">' + esc(T('shareViewSeason', 'Statistiche stagione')) + ' ' + esc((gate && gate.season) || '') + ' \u00b7 ' + esc(T('shareViewReadOnly', 'sola lettura')) + '</div>' +
+        '<div class="g-pwd"><input id="hx-pwd-in" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="Password" aria-label="Password">' +
+        '<button class="g-eye" id="hx-pwd-eye" type="button" aria-label="Mostra password">\uD83D\uDC41</button></div>' +
+        '<button class="g-btn" id="hx-pin-go" type="button" disabled>' + esc(T('shareViewEnter', 'Entra')) + '</button>' +
+        '<div class="g-err" id="hx-pin-err">' + esc(err || '') + '</div>' +
+        '<div class="g-small">' + esc(T('shareViewPwdHint1', 'La password te la dà l\u2019allenatore.')) + ' <b style="color:var(--text2)">' + esc(T('shareViewPwdHint2', 'Attenzione a maiuscole e minuscole.')) + '</b> ' + esc(T('shareViewPwdHint3', 'Su questo dispositivo te la chiediamo solo la prima volta.')) + '</div></div>';
+      var inp = document.getElementById('hx-pwd-in'), go = document.getElementById('hx-pin-go'), eye = document.getElementById('hx-pwd-eye');
+      function val(){ return String(inp.value || '').replace(/^\s+|\s+$/g, ''); }
+      function paint(){ go.disabled = !val().length; }
+      function submit(){
+        var v = val(); if (!v) return;
+        go.disabled = true; document.getElementById('hx-pin-err').textContent = '';
+        inp.blur();
+        fetchData(v, false);
+      }
+      inp.addEventListener('input', paint);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+      go.addEventListener('click', submit);
+      eye.addEventListener('mousedown', function(e){ e.preventDefault(); });
+      eye.addEventListener('click', function(){
+        var show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        eye.textContent = show ? '\uD83D\uDE48' : '\uD83D\uDC41';
+        eye.setAttribute('aria-label', show ? 'Nascondi password' : 'Mostra password');
+      });
       try { inp.focus(); } catch (e) {}
       paint();
     }
@@ -14526,7 +14579,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     function wrongPin(silent){
       try { localStorage.removeItem(PIN_KEY); } catch (e) {}
-      showPin(silent ? '' : T('shareViewWrongPin', 'PIN errato. Riprova.'));
+      showPin(silent ? '' : ((gate && gate.kind === 'pwd') ? T('shareViewWrongPwd', 'Password errata. Controlla maiuscole e minuscole.') : T('shareViewWrongPin', 'PIN errato. Riprova.')));
     }
     function ensureChrome(){
       var bar = document.getElementById('hx-ro-bar');
@@ -14557,6 +14610,7 @@ document.addEventListener("DOMContentLoaded", function() {
       });
       var first = !ready;
       ready = true; window.__hxViewReady = true; lastFetch = Date.now();
+      lastVer = data.ver || null;
       try { buildSeasonSelector(); } catch (e) {}
       try { applyTeamIdentity(); } catch (e) {}
       try { document.body.setAttribute('data-accent', settings.accentColor || 'orange'); } catch (e) {}
@@ -14573,20 +14627,28 @@ document.addEventListener("DOMContentLoaded", function() {
         else renderAll();
       } catch (e) { console.warn('vista sola lettura:', e); }
     }
+    // Controllo leggero: si legge solo la scheda d'ingresso; le statistiche si riscaricano solo se sono cambiate
     function refresh(){
-      if (!window.fbDB) return;
-      lastFetch = Date.now();
+      if (!window.fbDB || polling) return;
+      polling = true; lastFetch = Date.now();
       readGate().then(function(gd){
+        polling = false;
         if (!gd) return invalid();
+        var kindChanged = gate && ((gate.kind || 'pin') !== (gd.kind || 'pin') || !!gate.pin !== !!gd.pin);
         gate = gd;
+        if (!kindChanged && gd.ver && gd.ver === lastVer) return;   // niente di nuovo
         if (!gate.pin) return fetchData('', true);
         var saved = curPin; try { saved = saved || localStorage.getItem(PIN_KEY) || ''; } catch (e) {}
         if (saved) fetchData(saved, true); else showPin('');
-      }).catch(function(e){ if (denied(e)) invalid(); });
+      }).catch(function(e){ polling = false; if (denied(e)) invalid(); });
     }
     document.addEventListener('visibilitychange', function(){
-      if (document.visibilityState === 'visible' && ready && Date.now() - lastFetch > 60000) refresh();
+      if (document.visibilityState === 'visible' && ready && Date.now() - lastFetch > 30000) refresh();
     });
+    // Mentre la pagina è aperta e visibile, ogni minuto controlla se ci sono novità
+    setInterval(function(){
+      if (ready && document.visibilityState === 'visible' && Date.now() - lastFetch >= 55000) refresh();
+    }, 15000);
     showLoading();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 0); });
     else setTimeout(start, 0);
@@ -14594,8 +14656,13 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   /* ======================= LATO DELL'ALLENATORE (Impostazioni) ======================= */
-  var plan = null, busy = false, err = '', copied = false, showInfo = false, editPin = false;
-  var lastDataSig = null, lastGateSig = null, schedTimer = null, publishing = false, again = false;
+  var plan = null, err = '', copied = false, showInfo = false;
+  var editPin = false, editKind = 'pin', pinDraft = '', pinErr = '', pendingRender = false, showPwd = false;
+  var uiOps = 0, syncMsg = '';
+  var lastDataSig = null, lastGateSig = null, schedTimer = null;
+  // Tutte le operazioni sul cloud passano da una sola fila: mai due insieme, sempre nell'ordine giusto
+  var queue = Promise.resolve();
+  function enqueue(fn){ var p = queue.then(fn, fn); queue = p.then(function(){}, function(){}); return p; }
 
   function user(){ return window.fbAuth && window.fbAuth.currentUser; }
   function cfg(){ return (typeof settings !== 'undefined' && settings.share && settings.share.token) ? settings.share : null; }
@@ -14628,7 +14695,32 @@ document.addEventListener("DOMContentLoaded", function() {
     for (var i = 0; i < DB.partite.length; i++) { var k = SEASONS.indexOf(DB.partite[i].season); if (k > best) best = k; }
     return best >= 0 ? SEASONS[best] : currentSeason;
   }
-  function buildPayload(c, uid){
+  // Per la schermata del PIN basta uno stemma piccolo (128 px): si carica molto più in fretta
+  var thumbCache = { src: null, out: '' };
+  function gateLogo(logo){
+    logo = logo || '';
+    if (String(logo).indexOf('data:image/') !== 0) return Promise.resolve(logo);
+    if (thumbCache.src === logo) return Promise.resolve(thumbCache.out);
+    return new Promise(function(res){
+      var img = new Image();
+      img.onload = function(){
+        var out = '';
+        try {
+          var s = Math.min(1, 128 / Math.max(img.width || 1, img.height || 1));
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round((img.width || 1) * s)); cv.height = Math.max(1, Math.round((img.height || 1) * s));
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          out = cv.toDataURL('image/png');
+          if (out.length > logo.length) out = logo;
+        } catch (e) { out = logo; }
+        if (out.length > 120000) out = '';
+        thumbCache = { src: logo, out: out }; res(out);
+      };
+      img.onerror = function(){ res(''); };
+      img.src = logo;
+    });
+  }
+  function buildPayload(c, uid, gLogo){
     var S = shareSeason();
     var partite = DB.partite.filter(function(m){ return m.season === S; });
     var gIds = {}, pIds = {};
@@ -14641,15 +14733,20 @@ document.addEventListener("DOMContentLoaded", function() {
     var gioc = DB.giocatori.filter(function(g){ return gIds[g.id]; });
     var port = DB.portieri.filter(function(g){ return pIds[g.id]; });
     if (!partite.length) { gioc = DB.giocatori.slice(); port = DB.portieri.slice(); }
+    // solo i loghi che servono davvero in questa stagione (la copia resta leggera)
     var opp = {}, ol = settings.opponentLogos || {};
     partite.forEach(function(m){ var k = m.avversario; if (k && ol[k]) opp[k] = ol[k]; });
+    var comp = {}, cl = settings.compLogos || {};
+    partite.forEach(function(m){
+      try { var k = (typeof compLogoKey === 'function') ? compLogoKey(m.competizione) : ''; if (k && cl[k]) comp[k] = cl[k]; } catch (e) {}
+    });
     var team = getTeamName(S) || '';
     var logo = getTeamLogo(S) || '';
-    var nbs = {}; nbs[S] = team; var lbs = {}; lbs[S] = logo;
-    var st = { teamName: team, teamNameBySeason: nbs, teamLogo: logo, teamLogoBySeason: lbs, opponentLogos: opp,
-               compLogos: settings.compLogos || {}, accentColor: settings.accentColor || 'orange' };
+    var nbs = {}; nbs[S] = team;
+    var st = { teamName: team, teamNameBySeason: nbs, teamLogo: logo, teamLogoBySeason: {}, opponentLogos: opp,
+               compLogos: comp, accentColor: settings.accentColor || 'orange' };
     return {
-      gate: { owner: uid, pin: !!c.pin, team: team, season: S, logo: (logo.length < 120000 ? logo : ''),
+      gate: { owner: uid, pin: !!c.pin, kind: c.pin ? (c.kind === 'pwd' ? 'pwd' : 'pin') : null, team: team, season: S, logo: gLogo || '',
               accent: settings.accentColor || 'orange', until: (plan && plan.until) || null },
       data: { owner: uid, season: S, db: { partite: partite, giocatori: gioc, portieri: port }, settings: st }
     };
@@ -14659,54 +14756,64 @@ document.addEventListener("DOMContentLoaded", function() {
     if (e && e.code === 'permission-denied') return T('shareErrRules', 'Il link non si può salvare: mancano le regole di Firebase per la condivisione.');
     return T('shareErrNet', 'Non riesco ad aggiornare il link. Controlla la connessione e riprova.');
   }
+  function delDoc(col, id){ return window.fbDB.collection(col).doc(id).delete().catch(function(){}); }
   function takeDown(c){
     if (!c || !window.fbDB) return Promise.resolve();
-    var ops = [window.fbDB.collection('shareGate').doc(c.token).delete().catch(function(){}),
-               window.fbDB.collection('shared').doc(c.token).delete().catch(function(){})];
-    if (c.pin) ops.push(dataDocId(c.token, c.pin).then(function(id){ return window.fbDB.collection('shared').doc(id).delete(); }).catch(function(){}));
+    var ops = [delDoc('shareGate', c.token), delDoc('shared', c.token)];
+    if (c.pin) ops.push(dataDocId(c.token, c.pin).then(function(id){ return delDoc('shared', id); }).catch(function(){}));
     return Promise.all(ops);
   }
   function removeDataDoc(c){
     if (!c || !window.fbDB) return Promise.resolve();
-    return dataDocId(c.token, c.pin).then(function(id){ return window.fbDB.collection('shared').doc(id).delete(); }).catch(function(){});
+    return dataDocId(c.token, c.pin).then(function(id){ return delDoc('shared', id); }).catch(function(){});
   }
-  function publish(force){
+  function doPublish(force){
     var c = cfg(), u = user();
     if (!c || !c.on || !u || !window.fbDB) return Promise.resolve(false);
     if (c.owner && c.owner !== u.uid) return Promise.resolve(false);
     if (window.hxCloudReady && !window.hxCloudReady()) return Promise.resolve(false);
-    if (publishing) { again = true; return Promise.resolve(false); }
-    publishing = true;
+    var snap = { token: c.token, pin: c.pin, kind: c.kind };
     return loadPlan(false).then(function(pl){
       if (!pl) return false;
       if (!paid()) {   // piano gratis (o scaduto): il link si spegne
-        return takeDown(c).then(function(){ var c2 = cfg(); if (c2 && c2.on) { c2.on = false; setCfg(c2); } lastDataSig = lastGateSig = null; return false; });
+        return takeDown(snap).then(function(){ var c2 = cfg(); if (c2 && c2.on) { c2.on = false; setCfg(c2); } lastDataSig = lastGateSig = null; return false; });
       }
-      var P = buildPayload(c, u.uid);
-      P = JSON.parse(JSON.stringify(P));   // copia pulita: niente valori 'undefined' che Firestore rifiuta
-      if (JSON.stringify(P.data).length > 900 * 1024) { err = T('shareErrSize', 'Troppi dati per il link (immagini molto pesanti?).'); return false; }
-      return dataDocId(c.token, c.pin).then(function(id){
-        var ds = sig(P.data) + '|' + id, gs = sig(P.gate) + '|' + c.token;
-        var chain = Promise.resolve(), wrote = false;
-        if (force || ds !== lastDataSig) { wrote = true; P.data.updatedAt = Date.now(); chain = chain.then(function(){ return window.fbDB.collection('shared').doc(id).set(P.data); }).then(function(){ lastDataSig = ds; }); }
-        if (force || gs !== lastGateSig) { wrote = true; P.gate.updatedAt = Date.now(); chain = chain.then(function(){ return window.fbDB.collection('shareGate').doc(c.token).set(P.gate); }).then(function(){ lastGateSig = gs; }); }
-        return chain.then(function(){
-          if (wrote) { try { localStorage.setItem('hexa_share_last_at', String(Date.now())); } catch (e) {} }
-          err = ''; return true;
+      return gateLogo(getTeamLogo(shareSeason())).then(function(gl){
+        var P = JSON.parse(JSON.stringify(buildPayload(snap, u.uid, gl)));   // copia pulita: niente 'undefined'
+        if (JSON.stringify(P.data).length > 900 * 1024) { err = T('shareErrSize', 'Troppi dati per il link (immagini molto pesanti?).'); return false; }
+        return dataDocId(snap.token, snap.pin).then(function(id){
+          var ds = sig(P.data) + '|' + id;
+          P.data.ver = P.gate.ver = String(ds.split('|')[0]).replace(/[^0-9a-z:-]/gi, '');   // chi guarda riscarica solo se cambia
+          var gs = sig(P.gate) + '|' + snap.token;
+          var ops = [];
+          if (force || ds !== lastDataSig) { P.data.updatedAt = Date.now(); ops.push(window.fbDB.collection('shared').doc(id).set(P.data).then(function(){ lastDataSig = ds; })); }
+          if (force || gs !== lastGateSig) { P.gate.updatedAt = Date.now(); ops.push(window.fbDB.collection('shareGate').doc(snap.token).set(P.gate).then(function(){ lastGateSig = gs; })); }
+          if (!ops.length) { err = ''; return true; }
+          return Promise.all(ops).then(function(){
+            try { localStorage.setItem('hexa_share_last_at', String(Date.now())); } catch (e) {}
+            err = ''; return true;
+          });
         });
       });
-    }).catch(function(e){ console.warn('link condivisione:', e); err = errText(e); return false; })
-      .then(function(r){
-        publishing = false;
-        renderShareUI();
-        if (again) { again = false; schedule(800); }
-        return r;
-      });
+    }).catch(function(e){ console.warn('link condivisione:', e); err = errText(e); return false; });
   }
+  function publish(force){ return enqueue(function(){ return doPublish(force); }); }
+  // Durante una partita Live (un salvataggio a ogni tocco) il link si aggiorna al massimo una volta al minuto,
+  // per non consumare traffico: chi guarda il link non lo vede comunque in diretta.
+  var schedLive = false;
   function schedule(ms){
     var c = cfg(); if (!c || !c.on) return;
+    var live = !!(document.body && document.body.classList.contains('live-mode'));
+    if (live && schedTimer && schedLive) return;
     if (schedTimer) clearTimeout(schedTimer);
-    schedTimer = setTimeout(function(){ schedTimer = null; publish(false); }, ms || 3000);
+    schedLive = live;
+    schedTimer = setTimeout(function(){ schedTimer = null; schedLive = false; publish(false).then(function(){ renderShareUI(); }); }, live ? 60000 : (ms || 3000));
+  }
+  // Operazione chiesta da te: l'interfaccia cambia subito, il cloud si aggiorna dietro con la scritta "Aggiornamento…"
+  function track(msg, p){
+    uiOps++; syncMsg = msg; err = ''; renderShareUI();
+    return Promise.resolve(p).then(function(r){ uiOps--; renderShareUI(); return r; },
+                                    function(e){ uiOps--; err = errText(e); renderShareUI(); });
   }
   // Dopo ogni salvataggio la copia del link si aggiorna (solo se qualcosa è cambiato)
   if (typeof save === 'function') { var __hxS1 = save; save = function(){ __hxS1.apply(this, arguments); schedule(3000); }; window.save = save; }
@@ -14716,16 +14823,20 @@ document.addEventListener("DOMContentLoaded", function() {
     plan = null; err = ''; lastDataSig = lastGateSig = null;
     var c = cfg(), u = user();
     if (c && u && c.owner && c.owner !== u.uid) { delete settings.share; c = null; }
-    loadPlan(true).then(function(){ if (c && c.on) publish(false); else renderShareUI(); }).catch(function(){ renderShareUI(); });
+    loadPlan(true).then(function(){ if (c && c.on) publish(false).then(function(){ renderShareUI(); }); else renderShareUI(); }).catch(function(){ renderShareUI(); });
   };
 
   // ---------- interfaccia nelle Impostazioni ----------
-  function toggleHtml(on, fn){
-    return '<label class="toggle-switch"><input type="checkbox"' + (on ? ' checked' : '') + ' onchange="' + fn + '(this.checked)"' + (busy ? ' disabled' : '') + '><span class="toggle-slider"></span></label>';
+  function toggleHtml(on, fn, dis){
+    return '<label class="toggle-switch"><input type="checkbox"' + (on ? ' checked' : '') + ' onchange="' + fn + '(this.checked)"' + (dis ? ' disabled' : '') + '><span class="toggle-slider"></span></label>';
   }
   function renderShareUI(){
     var box = document.getElementById('share-settings-body');
     if (!box) return;
+    // mentre scrivi il nuovo PIN non ridisegnare nulla (altrimenti la tastiera si chiude e le cifre spariscono)
+    var act = document.activeElement;
+    if (editPin && act && act.id === 'hx-pin-edit') { pendingRender = true; return; }
+    pendingRender = false;
     var u = user();
     if (!u || !window.fbDB) { box.innerHTML = '<div class="shr-hint">' + esc(T('shareLogin', 'Accedi per usare il link di condivisione.')) + '</div>'; return; }
     if (!plan || plan.uid !== u.uid) {
@@ -14741,36 +14852,57 @@ document.addEventListener("DOMContentLoaded", function() {
         '<button class="shr-btn pri big" type="button" onclick="openAccount()">' + esc(T('shareLockBtn', 'Disponibile con Pro e Società \u00b7 Vedi i piani')) + '</button></div>';
       return;
     }
-    var c = cfg(), h = '';
+    var c = cfg(), h = '', working = uiOps > 0;
     var errH = err ? '<div class="shr-err">' + esc(err) + '</div>' : '';
+    var syncH = working ? '<div class="shr-sync"><span class="shr-dots"></span>' + esc(syncMsg || T('shareSyncing', 'Aggiornamento del link\u2026')) + '</div>' : '';
     if (!c || !c.on) {
       h += '<div class="shr-block"><div class="shr-row"><div><div class="shr-lbl">' + esc(T('shareLinkTitle', 'Link in sola lettura')) + '</div>' +
            '<div class="shr-hint xt">' + esc(T('shareOffHint', 'Chi lo apre vede le statistiche della stagione') + ' ' + S + ' ' + T('shareOffHint2', 'senza poter modificare nulla. Non serve registrarsi.')) + '</div></div>' +
-           toggleHtml(false, 'hxShareToggle') + '</div>' +
-           '<button class="shr-btn pri big" type="button" onclick="' + (c ? 'hxShareToggle(true)' : 'hxShareCreate()') + '"' + (busy ? ' disabled' : '') + '>' +
-           esc(busy ? T('shareWorking', 'Attendi\u2026') : (c ? T('shareReactivate', 'Riattiva link') : T('shareCreate', '\uFF0B Crea link'))) + '</button>' +
-           '<div class="shr-upd xt">' + esc(c ? T('shareReactHint', 'Torna attivo lo stesso link di prima, con lo stesso PIN.') : T('shareCreateHint', 'Il link nasce già con un PIN, che puoi togliere quando vuoi.')) + '</div>' + errH + '</div>';
+           toggleHtml(false, 'hxShareToggle', working) + '</div>' +
+           (working ? syncH :
+           '<button class="shr-btn pri big" type="button" onclick="' + (c ? 'hxShareToggle(true)' : 'hxShareCreate()') + '">' +
+           esc(c ? T('shareReactivate', 'Riattiva link') : T('shareCreate', '\uFF0B Crea link')) + '</button>' +
+           '<div class="shr-upd xt">' + esc(c ? T('shareReactHint', 'Torna attivo lo stesso link di prima, con la stessa protezione.') : T('shareCreateHint', 'Il link nasce già con un PIN, che puoi togliere quando vuoi.')) + '</div>') + errH + '</div>';
       box.innerHTML = h; return;
     }
     var url = linkUrl(c);
     h += '<div class="shr-block"><div class="shr-row"><div><div class="shr-lbl">' + esc(T('shareLinkTitle', 'Link in sola lettura')) + '</div>' +
-         '<div class="shr-hint xt">' + esc(T('shareOnHint', 'Attivo \u00b7 si aggiorna da solo ogni volta che salvi.')) + '</div></div>' + toggleHtml(true, 'hxShareToggle') + '</div>' +
+         '<div class="shr-hint xt">' + esc(T('shareOnHint', 'Attivo \u00b7 si aggiorna da solo ogni volta che salvi.')) + '</div></div>' + toggleHtml(true, 'hxShareToggle', working) + '</div>' +
          '<div class="shr-link">\uD83D\uDD17 <span>' + esc(url.replace(/^https?:\/\//, '')) + '</span></div>' +
-         '<div class="shr-btns"><button class="shr-btn pri" type="button" onclick="hxShareCopy()">' + esc(T('shareCopy', 'Copia link')) + '</button>' +
-         '<button class="shr-btn" type="button" onclick="hxShareSend()">\uD83D\uDCE4 ' + esc(T('shareSend', 'Condividi')) + '</button>' +
-         (copied ? '<span class="shr-ok">\u2713 ' + esc(T('shareCopied', 'Copiato')) + '</span>' : '') + '</div>' + errH +
-         (err ? '<div class="shr-btns"><button class="shr-btn" type="button" onclick="hxShareRetry()">' + esc(T('shareRetry', 'Riprova')) + '</button></div>' : '') + '</div>';
-    h += '<div class="shr-block"><div class="shr-row"><div><div class="shr-lbl">\uD83D\uDD12 PIN</div>' +
-         '<div class="shr-hint xt">' + esc(T('sharePinHint', 'Chiesto solo la prima volta su ogni telefono. Dillo a voce o mandalo in un messaggio a parte, non insieme al link.')) + '</div></div>' +
-         toggleHtml(!!c.pin, 'hxSharePinToggle') + '</div>';
+         '<div class="shr-btns"><button class="shr-btn pri" type="button" onclick="hxShareCopy()"' + (working ? ' disabled' : '') + '>' + esc(T('shareCopy', 'Copia link')) + '</button>' +
+         '<button class="shr-btn" type="button" onclick="hxShareSend()"' + (working ? ' disabled' : '') + '>\uD83D\uDCE4 ' + esc(T('shareSend', 'Condividi')) + '</button>' +
+         (copied ? '<span class="shr-ok">\u2713 ' + esc(T('shareCopied', 'Copiato')) + '</span>' : '') + '</div>' + syncH + errH +
+         (err && !working ? '<div class="shr-btns"><button class="shr-btn" type="button" onclick="hxShareRetry()">' + esc(T('shareRetry', 'Riprova')) + '</button></div>' : '') + '</div>';
+    var kind = c.pin ? (c.kind === 'pwd' ? 'pwd' : 'pin') : '';
+    h += '<div class="shr-block"><div class="shr-row"><div><div class="shr-lbl">\uD83D\uDD12 ' + esc(T('shareProtTitle', 'Protezione')) + '</div>' +
+         '<div class="shr-hint xt">' + esc(T('shareProtHint', 'Chiesta solo la prima volta su ogni telefono. Dilla a voce o mandala in un messaggio a parte, non insieme al link.')) + '</div></div>' +
+         toggleHtml(!!c.pin, 'hxSharePinToggle', working) + '</div>';
     if (c.pin) {
-      if (editPin) {
-        h += '<div class="shr-pin"><input id="hx-pin-edit" type="tel" inputmode="numeric" maxlength="4" pattern="[0-9]*" value="' + esc(c.pin) + '" aria-label="Nuovo PIN">' +
-             '<button class="shr-btn pri" type="button" onclick="hxSharePinSave()">' + esc(T('save', 'Salva')) + '</button>' +
-             '<button class="shr-btn" type="button" onclick="hxSharePinEdit(false)">' + esc(T('cancel', 'Annulla')) + '</button></div>';
+      var selKind = editPin ? editKind : kind;
+      h += '<div class="shr-mini" role="group" aria-label="' + esc(T('shareProtType', 'Tipo di protezione')) + '">' +
+           '<button type="button" class="' + (selKind === 'pin' ? 'on' : '') + '" onmousedown="event.preventDefault()" onclick="hxShareKind(\'pin\')"' + (working ? ' disabled' : '') + '>PIN</button>' +
+           '<button type="button" class="' + (selKind === 'pwd' ? 'on' : '') + '" onmousedown="event.preventDefault()" onclick="hxShareKind(\'pwd\')"' + (working ? ' disabled' : '') + '>Password</button></div>';
+      if (editPin && editKind === 'pwd') {
+        var okLen = String(pinDraft).replace(/^\s+|\s+$/g, '').length >= 6;
+        h += '<div class="shr-pwd"><input id="hx-pin-edit" class="shr-pwdin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="' + esc(T('sharePwdNew', 'Nuova password')) + '" value="' + esc(pinDraft) + '" aria-label="' + esc(T('sharePwdNew', 'Nuova password')) + '"' +
+             ' oninput="hxSharePinInput(this)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();hxSharePinSave();}" onblur="hxSharePinBlur()">' +
+             '<button class="shr-btn pri" id="hx-pin-save" type="button" onmousedown="event.preventDefault()" onclick="hxSharePinSave()"' + (okLen ? '' : ' disabled') + '>' + esc(T('save', 'Salva')) + '</button>' +
+             '<button class="shr-btn" type="button" onmousedown="event.preventDefault()" onclick="hxSharePinEdit(false)">' + esc(T('cancel', 'Annulla')) + '</button></div>' +
+             '<div class="shr-note">' + esc(T('sharePwdRule1', 'Almeno 6 caratteri.')) + ' <b>' + esc(T('sharePwdRule2', 'Maiuscole e minuscole contano')) + '</b>: ' + esc(T('sharePwdRule3', '\u201cVersilia24\u201d e \u201cversilia24\u201d sono password diverse.')) + '</div>' +
+             (pinErr ? '<div class="shr-err">' + esc(pinErr) + '</div>' : '');
+      } else if (editPin) {
+        h += '<div class="shr-pin"><input id="hx-pin-edit" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" placeholder="\u2022\u2022\u2022\u2022" value="' + esc(pinDraft) + '" aria-label="Nuovo PIN"' +
+             ' oninput="hxSharePinInput(this)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();hxSharePinSave();}" onblur="hxSharePinBlur()">' +
+             '<button class="shr-btn pri" type="button" onmousedown="event.preventDefault()" onclick="hxSharePinSave()">' + esc(T('save', 'Salva')) + '</button>' +
+             '<button class="shr-btn" type="button" onmousedown="event.preventDefault()" onclick="hxSharePinEdit(false)">' + esc(T('cancel', 'Annulla')) + '</button></div>' +
+             (pinErr ? '<div class="shr-err">' + esc(pinErr) + '</div>' : '');
+      } else if (kind === 'pwd') {
+        h += '<div class="shr-pwd"><div class="shr-pwdbox"><span class="' + (showPwd ? '' : 'dots') + '">' + (showPwd ? esc(c.pin) : new Array(Math.min(c.pin.length, 12) + 1).join('\u2022')) + '</span>' +
+             '<button class="shr-eye" type="button" onclick="hxSharePwdEye()" aria-label="' + esc(showPwd ? T('sharePwdHide', 'Nascondi password') : T('sharePwdShow', 'Mostra password')) + '">' + (showPwd ? '\uD83D\uDE48' : '\uD83D\uDC41') + '</button></div>' +
+             '<button class="shr-btn" type="button" onclick="hxSharePinEdit(true)"' + (working ? ' disabled' : '') + '>' + esc(T('sharePwdChange', 'Cambia')) + '</button></div>';
       } else {
         h += '<div class="shr-pin">' + c.pin.split('').map(function(x){ return '<i>' + esc(x) + '</i>'; }).join('') +
-             '<button class="shr-btn" type="button" style="margin-left:4px" onclick="hxSharePinEdit(true)"' + (busy ? ' disabled' : '') + '>' + esc(T('sharePinChange', 'Cambia PIN')) + '</button></div>';
+             '<button class="shr-btn" type="button" style="margin-left:4px" onclick="hxSharePinEdit(true)"' + (working ? ' disabled' : '') + '>' + esc(T('sharePinChange', 'Cambia PIN')) + '</button></div>';
       }
     }
     h += '</div>';
@@ -14785,8 +14917,8 @@ document.addEventListener("DOMContentLoaded", function() {
     h += '<div class="shr-block"><div class="shr-desk"><div class="shr-lbl">\uD83D\uDC41 ' + esc(T('shareSeeTitle', 'Cosa vede chi apre il link')) + '</div>' + checks + '</div>' +
          '<div class="shr-mob"><button type="button" class="shr-more' + (showInfo ? ' open' : '') + '" onclick="hxShareInfo()"><span class="ar">\u25B6</span>\uD83D\uDC41 ' + esc(T('shareSeeTitle', 'Cosa vede chi apre il link')) + '</button>' + (showInfo ? checks : '') + '</div>' +
          (lastTxt ? '<div class="shr-upd xt">' + esc(lastTxt) + '</div>' : '') + '</div>';
-    h += '<div class="shr-block"><div class="shr-btns" style="margin-top:0"><button class="shr-btn" type="button" onclick="hxShareRegen()"' + (busy ? ' disabled' : '') + '>\u21BB ' + esc(T('shareRegen', 'Rigenera link')) + '</button>' +
-         '<button class="shr-btn red" type="button" onclick="hxShareToggle(false)"' + (busy ? ' disabled' : '') + '>' + esc(T('shareOff', 'Disattiva')) + '</button></div>' +
+    h += '<div class="shr-block"><div class="shr-btns" style="margin-top:0"><button class="shr-btn" type="button" onclick="hxShareRegen()"' + (working ? ' disabled' : '') + '>\u21BB ' + esc(T('shareRegen', 'Rigenera link')) + '</button>' +
+         '<button class="shr-btn red" type="button" onclick="hxShareToggle(false)"' + (working ? ' disabled' : '') + '>' + esc(T('shareOff', 'Disattiva')) + '</button></div>' +
          '<div class="shr-upd xt">' + esc(T('shareRegenHint', 'Rigenera: il link vecchio smette di funzionare e devi mandare quello nuovo. Disattiva: nessuno può più aprirlo, finché non lo riattivi.')) + '</div></div>';
     box.innerHTML = h;
   }
@@ -14797,54 +14929,121 @@ document.addEventListener("DOMContentLoaded", function() {
     window.syncSettingsUI = syncSettingsUI;
   }
   function ask(msg){ return (typeof appConfirm === 'function') ? appConfirm(msg) : Promise.resolve(window.confirm(msg)); }
-  function run(p){ busy = true; err = ''; renderShareUI(); return p.then(function(r){ busy = false; renderShareUI(); return r; }, function(e){ busy = false; err = errText(e); renderShareUI(); }); }
 
   window.hxShareCreate = function(){
-    if (busy) return;
-    var u = user(); if (!u) return;
-    var c = { token: randToken(12), pin: randPin(), on: true, owner: u.uid };
+    var u = user(); if (!u || uiOps) return;
+    var c = { token: randToken(12), pin: randPin(), kind: 'pin', on: true, owner: u.uid };
     setCfg(c); lastDataSig = lastGateSig = null;
-    run(loadPlan(true).then(function(){ return publish(true); }));
+    track(T('shareCreating', 'Creazione del link\u2026'), loadPlan(true).then(function(){ return publish(true); }));
   };
   window.hxShareToggle = function(on){
     var c = cfg();
     if (on) {
       if (!c) { window.hxShareCreate(); return; }
       c.on = true; setCfg(c); lastDataSig = lastGateSig = null;
-      run(publish(true));
+      track(T('shareSyncing', 'Aggiornamento del link\u2026'), publish(true));
       return;
     }
     if (!c) return;
     ask(T('shareOffAsk', 'Disattivare il link? Nessuno potrà più aprirlo finché non lo riattivi.')).then(function(ok){
       if (!ok) { renderShareUI(); return; }
-      run(takeDown(c).then(function(){ c.on = false; setCfg(c); lastDataSig = lastGateSig = null; err = ''; }));
+      var snap = { token: c.token, pin: c.pin };
+      c.on = false; setCfg(c); lastDataSig = lastGateSig = null; editPin = false;
+      track(T('shareTurningOff', 'Disattivazione del link\u2026'), enqueue(function(){ return takeDown(snap); }));
     });
   };
   window.hxShareRegen = function(){
-    var c = cfg(); if (!c || busy) return;
+    var c = cfg(); if (!c || uiOps) return;
     ask(T('shareRegenAsk', 'Creare un link nuovo? Quello attuale smetterà di funzionare e dovrai mandare quello nuovo a tutti.')).then(function(ok){
       if (!ok) return;
       var old = { token: c.token, pin: c.pin };
-      run(takeDown(old).then(function(){ c.token = randToken(12); setCfg(c); lastDataSig = lastGateSig = null; return publish(true); }));
+      c.token = randToken(12); setCfg(c); lastDataSig = lastGateSig = null; editPin = false;
+      // prima nasce il link nuovo, poi il vecchio viene cancellato (in fila, senza farti aspettare)
+      track(T('shareSyncing', 'Aggiornamento del link\u2026'), publish(true));
+      enqueue(function(){ return takeDown(old); });
     });
   };
   window.hxSharePinToggle = function(on){
     var c = cfg(); if (!c) return;
     var old = { token: c.token, pin: c.pin };
-    editPin = false;
-    run(removeDataDoc(old).then(function(){ c.pin = on ? randPin() : ''; setCfg(c); lastDataSig = lastGateSig = null; return publish(true); }));
+    editPin = false; pinErr = ''; showPwd = false;
+    c.pin = on ? randPin() : ''; c.kind = 'pin'; setCfg(c); lastDataSig = lastGateSig = null;
+    track(T('shareSyncing', 'Aggiornamento del link\u2026'), publish(false));
+    enqueue(function(){ return removeDataDoc(old); });
   };
-  window.hxSharePinEdit = function(on){ editPin = !!on; renderShareUI(); if (on) { var i = document.getElementById('hx-pin-edit'); if (i) { try { i.focus(); i.select(); } catch (e) {} } } };
+  // Scelta PIN / Password
+  window.hxShareKind = function(k){
+    var c = cfg(); if (!c || !c.pin || uiOps) return;
+    var cur = c.kind === 'pwd' ? 'pwd' : 'pin';
+    if (k === 'pwd') {
+      if (editPin && editKind === 'pwd') return;
+      editPin = true; editKind = 'pwd'; pinDraft = ''; pinErr = '';
+      renderShareUI();
+      var i = document.getElementById('hx-pin-edit'); if (i) { try { i.focus(); } catch (e) {} }
+      return;
+    }
+    // k === 'pin'
+    if (editPin && editKind === 'pwd' && cur === 'pin') { window.hxSharePinEdit(false); return; }
+    if (cur === 'pin') { if (editPin) window.hxSharePinEdit(false); return; }
+    ask(T('shareToPinAsk', 'Passare al PIN? La password attuale smetterà di funzionare e ne verrà creato un PIN nuovo.')).then(function(ok){
+      if (!ok) { renderShareUI(); return; }
+      var old = { token: c.token, pin: c.pin };
+      editPin = false; pinErr = ''; showPwd = false;
+      c.pin = randPin(); c.kind = 'pin'; setCfg(c); lastDataSig = lastGateSig = null;
+      track(T('shareSyncing', 'Aggiornamento del link\u2026'), publish(false));
+      enqueue(function(){ return removeDataDoc(old); });
+    });
+  };
+  window.hxSharePwdEye = function(){ showPwd = !showPwd; renderShareUI(); };
+  window.hxSharePinEdit = function(on){
+    var c = cfg();
+    editPin = !!on; editKind = (c && c.kind === 'pwd') ? 'pwd' : 'pin'; pinDraft = ''; pinErr = '';
+    var a = document.activeElement; if (a && a.id === 'hx-pin-edit') { try { a.blur(); } catch (e) {} }
+    renderShareUI();
+    if (on) { var i = document.getElementById('hx-pin-edit'); if (i) { try { i.focus(); } catch (e) {} } }
+  };
+  window.hxSharePinInput = function(el){
+    var v;
+    if (editKind === 'pwd') {
+      v = String(el.value || '').slice(0, 40);
+      if (el.value !== v) el.value = v;
+      pinDraft = v;
+      var sb = document.getElementById('hx-pin-save'); if (sb) sb.disabled = v.replace(/^\s+|\s+$/g, '').length < 6;
+      return;
+    }
+    v = String(el.value || '').replace(/\D/g, '').slice(0, 4);
+    if (el.value !== v) el.value = v;
+    pinDraft = v; if (pinErr && v.length === 4) pinErr = '';
+  };
+  window.hxSharePinBlur = function(){ setTimeout(function(){ if (pendingRender) renderShareUI(); }, 300); };
   window.hxSharePinSave = function(){
-    var c = cfg(); var i = document.getElementById('hx-pin-edit'); if (!c || !i) return;
-    var v = String(i.value || '').replace(/\D/g, '');
-    if (v.length !== 4) { if (typeof appAlert === 'function') appAlert(T('sharePinBad', 'Il PIN deve avere 4 cifre.')); return; }
-    editPin = false;
-    if (v === c.pin) { renderShareUI(); return; }
+    var c = cfg(); if (!c) return;
+    var i = document.getElementById('hx-pin-edit');
+    var raw = (i && i.value != null) ? String(i.value) : String(pinDraft || '');
+    var v, kind = editKind === 'pwd' ? 'pwd' : 'pin';
+    if (kind === 'pwd') {
+      v = raw.replace(/^\s+|\s+$/g, '');   // tolti solo gli spazi all'inizio e alla fine; maiuscole e minuscole restano
+      if (v.length < 6) { pinErr = T('sharePwdBad', 'La password deve avere almeno 6 caratteri.'); pinDraft = raw; if (i) { try { i.blur(); } catch (e) {} } renderShareUI(); return; }
+    } else {
+      v = raw.replace(/\D/g, '');
+      if (v.length !== 4) {
+        pinErr = T('sharePinBad', 'Il PIN deve avere 4 cifre.');
+        pinDraft = v; if (i) { try { i.blur(); } catch (e) {} } renderShareUI();
+        var j = document.getElementById('hx-pin-edit'); if (j) { try { j.focus(); } catch (e) {} }
+        return;
+      }
+    }
+    editPin = false; pinErr = ''; showPwd = false;
+    if (i) { try { i.blur(); } catch (e) {} }
+    if (v === c.pin && kind === (c.kind === 'pwd' ? 'pwd' : 'pin')) { renderShareUI(); return; }
     var old = { token: c.token, pin: c.pin };
-    run(removeDataDoc(old).then(function(){ c.pin = v; setCfg(c); lastDataSig = lastGateSig = null; return publish(true); }));
+    var kindChanged = kind !== (c.kind === 'pwd' ? 'pwd' : 'pin');
+    c.pin = v; c.kind = kind; setCfg(c); lastDataSig = null; if (kindChanged) lastGateSig = null;
+    // prima la copia con la protezione nuova, poi si cancella quella vecchia
+    track(T('shareSyncing', 'Aggiornamento del link\u2026'), publish(false));
+    enqueue(function(){ return removeDataDoc(old); });
   };
-  window.hxShareRetry = function(){ lastDataSig = lastGateSig = null; run(loadPlan(true).then(function(){ return publish(true); })); };
+  window.hxShareRetry = function(){ lastDataSig = lastGateSig = null; track(T('shareSyncing', 'Aggiornamento del link\u2026'), loadPlan(true).then(function(){ return publish(true); })); };
   window.hxShareInfo = function(){ showInfo = !showInfo; renderShareUI(); };
   function flashCopied(){ copied = true; renderShareUI(); setTimeout(function(){ copied = false; renderShareUI(); }, 2200); }
   window.hxShareCopy = function(){
