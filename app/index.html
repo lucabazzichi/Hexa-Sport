@@ -3170,8 +3170,8 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
       <span class="auth-brand">HEXA <b>SPORT</b></span>
     </div>
     <div class="auth-head">
-      <span class="auth-eyebrow" id="auth-eyebrow">Bentornato</span>
-      <h1 class="auth-title" id="auth-title">Bentornato in pista.</h1>
+      <span class="auth-eyebrow" id="auth-eyebrow" data-i18n="authEyebrowLogin">Bentornato</span>
+      <h1 class="auth-title" id="auth-title" data-i18n="authTitleLogin">Bentornato in pista.</h1>
       <div class="auth-subtitle" id="auth-subtitle" data-i18n="authSubtitleLogin">Accedi per gestire le statistiche della tua squadra</div>
     </div>
 
@@ -3292,7 +3292,7 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
       <span class="ss-arrow" aria-hidden="true">▾</span>
       <select id="season-select" onchange="changeSeason(this.value)" aria-label="Stagione"></select>
     </div>
-    <button class="profile-btn" id="profile-btn" onclick="toggleProfileMenu(event)" title="Profilo">
+    <button class="profile-btn" id="profile-btn" onclick="toggleProfileMenu(event)" title="Profilo" data-i18n-title="profileTitle">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
         <circle cx="12" cy="7" r="4"/>
@@ -3306,7 +3306,7 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
       </button>
       <button class="profile-menu-item" onclick="openGuide()">
         <span class="pm-icon">❓</span>
-        <span class="pm-label">Come funziona</span>
+        <span class="pm-label" data-i18n="menuGuide">Come funziona</span>
       </button>
       <button class="profile-menu-item" onclick="openSettings()">
         <span class="pm-icon">⚙️</span>
@@ -3450,7 +3450,7 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
     <div class="swipe-view" id="swipe-view">
       <div class="swipe-header">
         <div class="swipe-header-mini-score" id="swipe-mini-score"></div>
-        <button class="swipe-info-btn" onclick="editCurrentMatchInfo()" title="Info partita">ℹ️</button>
+        <button class="swipe-info-btn" onclick="editCurrentMatchInfo()" title="Info partita" data-i18n-title="matchInfoTitle">ℹ️</button>
       </div>
 
       <!-- SEZIONE GIOCATORI -->
@@ -3550,12 +3550,12 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
           <div class="settings-item-hint" data-i18n="settingsAccentHint">Personalizza il colore principale dell'app</div>
         </div>
         <div class="accent-swatches" id="settings-accent-swatches">
-          <div class="accent-swatch" data-color="orange" onclick="setAccentColor('orange')" title="Arancione"></div>
-          <div class="accent-swatch" data-color="red"    onclick="setAccentColor('red')"    title="Rosso"></div>
-          <div class="accent-swatch" data-color="green"  onclick="setAccentColor('green')"  title="Verde"></div>
-          <div class="accent-swatch" data-color="blue"   onclick="setAccentColor('blue')"   title="Blu"></div>
-          <div class="accent-swatch" data-color="purple" onclick="setAccentColor('purple')" title="Viola"></div>
-          <div class="accent-swatch" data-color="pink"   onclick="setAccentColor('pink')"   title="Rosa"></div>
+          <div class="accent-swatch" data-color="orange" onclick="setAccentColor('orange')" title="Arancione" data-i18n-title="colorOrange"></div>
+          <div class="accent-swatch" data-color="red"    onclick="setAccentColor('red')"    title="Rosso" data-i18n-title="colorRed"></div>
+          <div class="accent-swatch" data-color="green"  onclick="setAccentColor('green')"  title="Verde" data-i18n-title="colorGreen"></div>
+          <div class="accent-swatch" data-color="blue"   onclick="setAccentColor('blue')"   title="Blu" data-i18n-title="colorBlue"></div>
+          <div class="accent-swatch" data-color="purple" onclick="setAccentColor('purple')" title="Viola" data-i18n-title="colorPurple"></div>
+          <div class="accent-swatch" data-color="pink"   onclick="setAccentColor('pink')"   title="Rosa" data-i18n-title="colorPink"></div>
         </div>
       </div>
 
@@ -3672,7 +3672,7 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
       <div class="settings-item">
         <div class="settings-item-info">
           <div class="settings-item-label" data-i18n="settingsVersion">Versione</div>
-          <div class="settings-item-hint">1.0.0 · Hockey Tracker</div>
+          <div class="settings-item-hint">1.0.0 · Hexa Sport</div>
         </div>
       </div>
     </div>
@@ -3704,7 +3704,7 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
     </div>
 
       <div class="settings-page-section" id="acc-section-plan">
-      <div class="settings-page-section-title">💳 <span>Il tuo piano</span></div>
+      <div class="settings-page-section-title">💳 <span data-i18n="planTitle">Il tuo piano</span></div>
       <div id="acc-plan-body"></div>
     </div>
     </div>
@@ -3996,7 +3996,7 @@ body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
         <div class="live-pick-list" id="live-start-goalies"></div>
       </div>
       <div class="live-start-section">
-        <div class="live-start-section-title">⏱ <span>Durata tempo</span></div>
+        <div class="live-start-section-title">⏱ <span data-i18n="liveDuration">Durata tempo</span></div>
         <select id="live-start-duration" class="live-duration-select">
           <option value="10">10 minuti</option>
           <option value="12">12 minuti</option>
@@ -4165,7 +4165,7 @@ var I18N = {
     settingsCompact: 'Modalità compatta', settingsCompactHint: 'Riduce gli spazi per vedere più informazioni (solo desktop)',
     settingsTemplate: 'Scarica template partita', settingsTemplateHint: 'Foglio cartaceo da portare al palazzetto in caso non si possa usare l'+String.fromCharCode(8217)+'app live', templateDownloadTitle: 'Scarica template partita', templateDownloadHint: 'Scegli il formato', templateFormatPdf: '📄 PDF (stampabile A4)', templateFormatXlsx: '📊 Excel (.xlsx)', templateInfoHeader: 'INFO PARTITA', templateDate: 'Data', templateOpponent: 'Avversario', templateVenue: 'Sede', templateHome: 'Casa', templateAway: 'Trasferta', templateCompetition: 'Competizione', templateResult: 'Risultato finale', templateShots: 'Tiri totali', templateUs: 'Noi', templateThem: 'Loro', templatePpRow: 'Powerplay (PP gol / PP totali)', templatePkRow: 'Penalty Kill (PK gol subiti / PK totali)', templatePkGolFatti: 'Gol fatti in PK', templatePpGolSubiti: 'Gol subiti in PP', templateNotes: 'Note', templatePlayersHeader: 'GIOCATORI', templateGoaliesHeader: 'PORTIERI', templateColName: 'Nome', settingsExport: 'Esporta dati', settingsExportHint: 'Scarica un backup di tutte le tue partite e giocatori',
     settingsImport: 'Importa dati', settingsImportHint: 'Ripristina da un file di backup',
-    exportFailed: 'Esportazione fallita.', exportNeedInternet: 'Esportazione non riuscita: per creare PDF ed Excel serve la connessione a internet. Controllala e riprova.', importInvalidJson: 'Il file non è un JSON valido.', importInvalidBackup: 'Il file non è un backup valido di Hockey Tracker.', importConfirmTitle: 'Conferma importazione', importBackupDate: 'Data backup', importMatches: 'partite', importPlayers: 'giocatori', importGoalies: 'portieri', importConfirmBody: 'I dati attuali verranno sostituiti. Vuoi continuare?', importSuccess: 'Importazione completata. La pagina verrà ricaricata.', importFailed: 'Importazione fallita.', importReadError: 'Impossibile leggere il file.', clearStep1Title: 'Cancella tutti i dati', clearStep1Body: 'Stai per cancellare definitivamente partite, giocatori e statistiche.\n\nTi consigliamo di scaricare prima un backup. Vuoi farlo ora?', clearBackupFailedContinue: 'Il backup non è riuscito. Vuoi comunque procedere con la cancellazione?', clearKeyword: 'CANCELLA', clearStep2Body: 'Per confermare, scrivi la parola {KEY} (in maiuscolo):', clearKeywordMismatch: 'La parola digitata non corrisponde a {KEY}. Cancellazione annullata.', clearSuccess: 'Dati cancellati. La pagina verrà ricaricata.', clearFailed: 'Cancellazione fallita.', clearStep2Title: 'Conferma cancellazione', clearSkipBackup: 'Salta backup', clearDoBackup: 'Scarica backup', clearConfirmFinal: 'Cancella definitivamente', clearDoneTitle: 'Fatto', ok: 'OK', dialogNotice: 'Avviso', dialogConfirm: 'Conferma', authSubtitleLogin: 'Accedi per gestire le statistiche della tua squadra', authSubtitleRegister: 'Crea un account per iniziare', authEmail: 'Email', authPassword: 'Password', authNome: 'Nome', authCognome: 'Cognome', authErrEmptyNome: 'Inserisci il tuo nome.', authErrEmptyCognome: 'Inserisci il tuo cognome.', authLoginBtn: 'Accedi', authRegisterBtn: 'Registrati', authOr: 'oppure', authGoogleBtn: 'Continua con Google', authNoAccount: 'Non hai un account?', authGoRegister: 'Registrati', authHaveAccount: 'Hai già un account?', authGoLogin: 'Accedi', authForgot: 'Password dimenticata?', authResetEyebrow: 'Recupero password', authResetTitle: 'Hai dimenticato la password?', authResetSub: 'Inserisci la tua email: ti inviamo un link per reimpostarla.', authResetBtn: 'Invia link di reset', authResetSentBtn: 'Email inviata ✓', authBackToLogin: '← Torna all’accesso', verifyBannerText: 'Ti abbiamo inviato un’email di verifica. Controlla la casella (anche lo spam).', verifyResend: 'Reinvia email', cloudMigrateAsk: 'Vuoi caricare nel tuo account i dati presenti su questo dispositivo? Premi "Annulla" se questo non è l’account giusto.', accountTitle: 'Account', accountName: 'Nome', accountEmailLabel: 'Email', accountTeam: 'Squadra', accountTeamSoon: 'Selezione tra più squadre: in arrivo (per i piani Pro e Società).', accountChangeEmail: 'Cambia email', accountChangePass: 'Cambia password', accountCurrentPass: 'Password attuale', accountNewEmail: 'Nuova email', accountNewEmailConfirm: 'Ripeti nuova email', accountCurrentEmail: 'Email attuale', accountPassWhyEmail: 'Serve solo a confermare che sei tu (per sicurezza). Non è la nuova email.', accountNewPass: 'Nuova password', accountNewPassConfirm: 'Ripeti nuova password', accountUpdateEmailBtn: 'Aggiorna email', accountUpdatePassBtn: 'Aggiorna password', accountGoogleNote: 'Accedi con Google: gestisci email e password dal tuo account Google.', accEmailUpdated: 'Email aggiornata ✓', accPassUpdated: 'Password aggiornata ✓', accEmailVerifySent: 'Ti abbiamo inviato un link di conferma al nuovo indirizzo email. Apri quel messaggio (controlla anche lo spam) e clicca il link: il cambio sarà attivo solo dopo la conferma.', accErrNeedPass: 'Inserisci la password attuale.', accErrNeedEmail: 'Inserisci la nuova email.', accErrEmailMismatch: 'Le due email non coincidono.', accErrPassShort: 'La nuova password deve avere almeno 6 caratteri.', accErrPassMismatch: 'Le due password non coincidono.', accErrWrongPass: 'Password attuale errata.', accErrEmailInUse: 'Questa email è già in uso.', accErrInvalidEmail: 'Email non valida.', accErrRecentLogin: 'Per sicurezza, esci e rientra, poi riprova.', accErrTooMany: 'Troppi tentativi. Riprova più tardi.', accErrGeneric: 'Si è verificato un errore. Riprova.', cloudSaving: 'Salvataggio…', cloudSaved: 'Salvato nel cloud', cloudError: 'Non salvato online', cloudOffline: 'Offline · salvato sul dispositivo', verifyResent: 'Email inviata ✓', verifyRecheck: 'Ho verificato', verifyDone: 'Email verificata. Grazie!', verifyNotYet: 'Non risulta ancora verificata. Clicca il link nell’email (controlla anche lo spam).', authWorking: 'Attendi...', authResetSent: 'Ti abbiamo inviato un’email per reimpostare la password. Controlla la posta (anche lo spam).', authErrInvalidEmail: 'Indirizzo email non valido.', authErrNoUser: 'Nessun account trovato con questa email.', authErrWrongPass: 'Email o password errate.', authErrInUse: 'Esiste già un account con questa email.', authErrWeakPass: 'La password deve avere almeno 6 caratteri.', authErrEmptyEmail: 'Inserisci la tua email.', authErrEmptyPass: 'Inserisci la password.', authErrEmptyEmailReset: 'Scrivi la tua email qui sopra, poi premi di nuovo Password dimenticata.', authErrTooMany: 'Troppi tentativi. Riprova tra poco.', authErrNetwork: 'Problema di connessione. Controlla internet.', authErrGeneric: 'Si è verificato un errore. Riprova.',
+    exportFailed: 'Esportazione fallita.', exportNeedInternet: 'Esportazione non riuscita: per creare PDF ed Excel serve la connessione a internet. Controllala e riprova.', importInvalidJson: 'Il file non è un JSON valido.', importInvalidBackup: 'Il file non è un backup valido di Hexa Sport.', importConfirmTitle: 'Conferma importazione', importBackupDate: 'Data backup', importMatches: 'partite', importPlayers: 'giocatori', importGoalies: 'portieri', importConfirmBody: 'I dati attuali verranno sostituiti. Vuoi continuare?', importSuccess: 'Importazione completata. La pagina verrà ricaricata.', importFailed: 'Importazione fallita.', importReadError: 'Impossibile leggere il file.', clearStep1Title: 'Cancella tutti i dati', clearStep1Body: 'Stai per cancellare definitivamente partite, giocatori e statistiche.\n\nTi consigliamo di scaricare prima un backup. Vuoi farlo ora?', clearBackupFailedContinue: 'Il backup non è riuscito. Vuoi comunque procedere con la cancellazione?', clearKeyword: 'CANCELLA', clearStep2Body: 'Per confermare, scrivi la parola {KEY} (in maiuscolo):', clearKeywordMismatch: 'La parola digitata non corrisponde a {KEY}. Cancellazione annullata.', clearSuccess: 'Dati cancellati. La pagina verrà ricaricata.', clearFailed: 'Cancellazione fallita.', clearStep2Title: 'Conferma cancellazione', clearSkipBackup: 'Salta backup', clearDoBackup: 'Scarica backup', clearConfirmFinal: 'Cancella definitivamente', clearDoneTitle: 'Fatto', ok: 'OK', dialogNotice: 'Avviso', dialogConfirm: 'Conferma', authSubtitleLogin: 'Accedi per gestire le statistiche della tua squadra', authSubtitleRegister: 'Crea un account per iniziare', authEmail: 'Email', authPassword: 'Password', authNome: 'Nome', authCognome: 'Cognome', authErrEmptyNome: 'Inserisci il tuo nome.', authErrEmptyCognome: 'Inserisci il tuo cognome.', authLoginBtn: 'Accedi', authRegisterBtn: 'Registrati', authOr: 'oppure', authGoogleBtn: 'Continua con Google', authNoAccount: 'Non hai un account?', authGoRegister: 'Registrati', authHaveAccount: 'Hai già un account?', authGoLogin: 'Accedi', authForgot: 'Password dimenticata?', authResetEyebrow: 'Recupero password', authResetTitle: 'Hai dimenticato la password?', authResetSub: 'Inserisci la tua email: ti inviamo un link per reimpostarla.', authResetBtn: 'Invia link di reset', authResetSentBtn: 'Email inviata ✓', authBackToLogin: '← Torna all’accesso', verifyBannerText: 'Ti abbiamo inviato un’email di verifica. Controlla la casella (anche lo spam).', verifyResend: 'Reinvia email', cloudMigrateAsk: 'Vuoi caricare nel tuo account i dati presenti su questo dispositivo? Premi "Annulla" se questo non è l’account giusto.', accountTitle: 'Account', accountName: 'Nome', accountEmailLabel: 'Email', accountTeam: 'Squadra', accountTeamSoon: 'Selezione tra più squadre: in arrivo (per i piani Pro e Società).', accountChangeEmail: 'Cambia email', accountChangePass: 'Cambia password', accountCurrentPass: 'Password attuale', accountNewEmail: 'Nuova email', accountNewEmailConfirm: 'Ripeti nuova email', accountCurrentEmail: 'Email attuale', accountPassWhyEmail: 'Serve solo a confermare che sei tu (per sicurezza). Non è la nuova email.', accountNewPass: 'Nuova password', accountNewPassConfirm: 'Ripeti nuova password', accountUpdateEmailBtn: 'Aggiorna email', accountUpdatePassBtn: 'Aggiorna password', accountGoogleNote: 'Accedi con Google: gestisci email e password dal tuo account Google.', accEmailUpdated: 'Email aggiornata ✓', accPassUpdated: 'Password aggiornata ✓', accEmailVerifySent: 'Ti abbiamo inviato un link di conferma al nuovo indirizzo email. Apri quel messaggio (controlla anche lo spam) e clicca il link: il cambio sarà attivo solo dopo la conferma.', accErrNeedPass: 'Inserisci la password attuale.', accErrNeedEmail: 'Inserisci la nuova email.', accErrEmailMismatch: 'Le due email non coincidono.', accErrPassShort: 'La nuova password deve avere almeno 6 caratteri.', accErrPassMismatch: 'Le due password non coincidono.', accErrWrongPass: 'Password attuale errata.', accErrEmailInUse: 'Questa email è già in uso.', accErrInvalidEmail: 'Email non valida.', accErrRecentLogin: 'Per sicurezza, esci e rientra, poi riprova.', accErrTooMany: 'Troppi tentativi. Riprova più tardi.', accErrGeneric: 'Si è verificato un errore. Riprova.', cloudSaving: 'Salvataggio…', cloudSaved: 'Salvato nel cloud', cloudError: 'Non salvato online', cloudOffline: 'Offline · salvato sul dispositivo', verifyResent: 'Email inviata ✓', verifyRecheck: 'Ho verificato', verifyDone: 'Email verificata. Grazie!', verifyNotYet: 'Non risulta ancora verificata. Clicca il link nell’email (controlla anche lo spam).', authWorking: 'Attendi...', authResetSent: 'Ti abbiamo inviato un’email per reimpostare la password. Controlla la posta (anche lo spam).', authErrInvalidEmail: 'Indirizzo email non valido.', authErrNoUser: 'Nessun account trovato con questa email.', authErrWrongPass: 'Email o password errate.', authErrInUse: 'Esiste già un account con questa email.', authErrWeakPass: 'La password deve avere almeno 6 caratteri.', authErrEmptyEmail: 'Inserisci la tua email.', authErrEmptyPass: 'Inserisci la password.', authErrEmptyEmailReset: 'Scrivi la tua email qui sopra, poi premi di nuovo Password dimenticata.', authErrTooMany: 'Troppi tentativi. Riprova tra poco.', authErrNetwork: 'Problema di connessione. Controlla internet.', authErrGeneric: 'Si è verificato un errore. Riprova.',
     settingsReset: 'Cancella tutti i dati', settingsResetHint: 'Rimuove definitivamente partite, giocatori e statistiche',
     settingsTeamName: 'Nome squadra', settingsTeamNameHint: 'Personalizza il nome che appare nello scoreboard',
     settingsTeamLogo: 'Logo squadra', settingsTeamLogoHint: 'Carica il logo della tua squadra',
@@ -4365,7 +4365,7 @@ var I18N = {
     settingsCompact: 'Compact mode', settingsCompactHint: 'Reduces spacing to fit more info (desktop only)',
     settingsTemplate: 'Download match template', settingsTemplateHint: 'Paper sheet to take to the rink when live mode is not available', templateDownloadTitle: 'Download match template', templateDownloadHint: 'Choose the format', templateFormatPdf: '📄 PDF (printable A4)', templateFormatXlsx: '📊 Excel (.xlsx)', templateInfoHeader: 'MATCH INFO', templateDate: 'Date', templateOpponent: 'Opponent', templateVenue: 'Venue', templateHome: 'Home', templateAway: 'Away', templateCompetition: 'Competition', templateResult: 'Final result', templateShots: 'Shots total', templateUs: 'Us', templateThem: 'Them', templatePpRow: 'Powerplay (PP goals / PP total)', templatePkRow: 'Penalty Kill (PK goals conceded / PK total)', templatePkGolFatti: 'Goals scored in PK', templatePpGolSubiti: 'Goals conceded in PP', templateNotes: 'Notes', templatePlayersHeader: 'PLAYERS', templateGoaliesHeader: 'GOALIES', templateColName: 'Name', settingsExport: 'Export data', settingsExportHint: 'Download a backup of your matches and players',
     settingsImport: 'Import data', settingsImportHint: 'Restore from a backup file',
-    exportFailed: 'Export failed.', importInvalidJson: 'The file is not valid JSON.', importInvalidBackup: 'The file is not a valid Hockey Tracker backup.', importConfirmTitle: 'Confirm import', importBackupDate: 'Backup date', importMatches: 'matches', importPlayers: 'players', importGoalies: 'goalies', importConfirmBody: 'Your current data will be replaced. Continue?', importSuccess: 'Import completed. The page will reload.', importFailed: 'Import failed.', importReadError: 'Could not read the file.', clearStep1Title: 'Clear all data', clearStep1Body: 'You are about to permanently delete matches, players and statistics.\n\nWe recommend downloading a backup first. Do it now?', clearBackupFailedContinue: 'Backup failed. Do you want to delete anyway?', clearKeyword: 'DELETE', clearStep2Body: 'To confirm, type the word {KEY} (uppercase):', clearKeywordMismatch: 'The word you typed does not match {KEY}. Deletion cancelled.', clearSuccess: 'Data cleared. The page will reload.', clearFailed: 'Deletion failed.', clearStep2Title: 'Confirm deletion', clearSkipBackup: 'Skip backup', clearDoBackup: 'Download backup', clearConfirmFinal: 'Delete permanently', clearDoneTitle: 'Done', ok: 'OK', dialogNotice: 'Notice', dialogConfirm: 'Confirm', authSubtitleLogin: 'Sign in to manage your team statistics', authSubtitleRegister: 'Create an account to get started', authEmail: 'Email', authPassword: 'Password', authNome: 'First name', authCognome: 'Last name', authErrEmptyNome: 'Enter your first name.', authErrEmptyCognome: 'Enter your last name.', authLoginBtn: 'Sign in', authRegisterBtn: 'Sign up', authOr: 'or', authGoogleBtn: 'Continue with Google', authNoAccount: 'No account yet?', authGoRegister: 'Sign up', authHaveAccount: 'Already have an account?', authGoLogin: 'Sign in', authForgot: 'Forgot password?', authResetEyebrow: 'Password recovery', authResetTitle: 'Forgot your password?', authResetSub: 'Enter your email and we’ll send you a link to reset it.', authResetBtn: 'Send reset link', authResetSentBtn: 'Email sent ✓', authBackToLogin: '← Back to sign in', verifyBannerText: 'We sent you a verification email. Check your inbox (and spam).', verifyResend: 'Resend email', cloudMigrateAsk: 'Do you want to upload the data on this device to your account? Press "Cancel" if this isn’t the right account.', verifyResent: 'Email sent ✓', verifyRecheck: 'I’ve verified', verifyDone: 'Email verified. Thanks!', verifyNotYet: 'Not verified yet. Click the link in the email (check spam too).', authWorking: 'Please wait...', authResetSent: 'We sent you a password reset email. Check your inbox (and spam).', authErrInvalidEmail: 'Invalid email address.', authErrNoUser: 'No account found with this email.', authErrWrongPass: 'Wrong email or password.', authErrInUse: 'An account with this email already exists.', authErrWeakPass: 'Password must be at least 6 characters.', authErrEmptyEmail: 'Enter your email.', authErrEmptyPass: 'Enter your password.', authErrEmptyEmailReset: 'Type your email above, then tap Forgot password again.', authErrTooMany: 'Too many attempts. Try again shortly.', authErrNetwork: 'Connection problem. Check your internet.', authErrGeneric: 'Something went wrong. Please try again.',
+    exportFailed: 'Export failed.', importInvalidJson: 'The file is not valid JSON.', importInvalidBackup: 'The file is not a valid Hexa Sport backup.', importConfirmTitle: 'Confirm import', importBackupDate: 'Backup date', importMatches: 'matches', importPlayers: 'players', importGoalies: 'goalies', importConfirmBody: 'Your current data will be replaced. Continue?', importSuccess: 'Import completed. The page will reload.', importFailed: 'Import failed.', importReadError: 'Could not read the file.', clearStep1Title: 'Clear all data', clearStep1Body: 'You are about to permanently delete matches, players and statistics.\n\nWe recommend downloading a backup first. Do it now?', clearBackupFailedContinue: 'Backup failed. Do you want to delete anyway?', clearKeyword: 'DELETE', clearStep2Body: 'To confirm, type the word {KEY} (uppercase):', clearKeywordMismatch: 'The word you typed does not match {KEY}. Deletion cancelled.', clearSuccess: 'Data cleared. The page will reload.', clearFailed: 'Deletion failed.', clearStep2Title: 'Confirm deletion', clearSkipBackup: 'Skip backup', clearDoBackup: 'Download backup', clearConfirmFinal: 'Delete permanently', clearDoneTitle: 'Done', ok: 'OK', dialogNotice: 'Notice', dialogConfirm: 'Confirm', authSubtitleLogin: 'Sign in to manage your team statistics', authSubtitleRegister: 'Create an account to get started', authEmail: 'Email', authPassword: 'Password', authNome: 'First name', authCognome: 'Last name', authErrEmptyNome: 'Enter your first name.', authErrEmptyCognome: 'Enter your last name.', authLoginBtn: 'Sign in', authRegisterBtn: 'Sign up', authOr: 'or', authGoogleBtn: 'Continue with Google', authNoAccount: 'No account yet?', authGoRegister: 'Sign up', authHaveAccount: 'Already have an account?', authGoLogin: 'Sign in', authForgot: 'Forgot password?', authResetEyebrow: 'Password recovery', authResetTitle: 'Forgot your password?', authResetSub: 'Enter your email and we’ll send you a link to reset it.', authResetBtn: 'Send reset link', authResetSentBtn: 'Email sent ✓', authBackToLogin: '← Back to sign in', verifyBannerText: 'We sent you a verification email. Check your inbox (and spam).', verifyResend: 'Resend email', cloudMigrateAsk: 'Do you want to upload the data on this device to your account? Press "Cancel" if this isn’t the right account.', verifyResent: 'Email sent ✓', verifyRecheck: 'I’ve verified', verifyDone: 'Email verified. Thanks!', verifyNotYet: 'Not verified yet. Click the link in the email (check spam too).', authWorking: 'Please wait...', authResetSent: 'We sent you a password reset email. Check your inbox (and spam).', authErrInvalidEmail: 'Invalid email address.', authErrNoUser: 'No account found with this email.', authErrWrongPass: 'Wrong email or password.', authErrInUse: 'An account with this email already exists.', authErrWeakPass: 'Password must be at least 6 characters.', authErrEmptyEmail: 'Enter your email.', authErrEmptyPass: 'Enter your password.', authErrEmptyEmailReset: 'Type your email above, then tap Forgot password again.', authErrTooMany: 'Too many attempts. Try again shortly.', authErrNetwork: 'Connection problem. Check your internet.', authErrGeneric: 'Something went wrong. Please try again.',
     settingsReset: 'Erase all data', settingsResetHint: 'Permanently removes matches, players and stats',
     settingsTeamName: 'Team name', settingsTeamNameHint: 'Customize the name shown in the scoreboard',
     settingsTeamLogo: 'Team logo', settingsTeamLogoHint: 'Upload your team logo',
@@ -4558,7 +4558,7 @@ var I18N = {
     settingsCompact: 'Modo compacto', settingsCompactHint: 'Reduce los espacios para ver más información (solo escritorio)',
     settingsTemplate: 'Descargar plantilla partido', settingsTemplateHint: 'Hoja en papel para llevar al pabellón cuando no se pueda usar el live', templateDownloadTitle: 'Descargar plantilla partido', templateDownloadHint: 'Elige el formato', templateFormatPdf: '📄 PDF (imprimible A4)', templateFormatXlsx: '📊 Excel (.xlsx)', templateInfoHeader: 'INFO PARTIDO', templateDate: 'Fecha', templateOpponent: 'Rival', templateVenue: 'Sede', templateHome: 'Casa', templateAway: 'Visitante', templateCompetition: 'Competición', templateResult: 'Resultado final', templateShots: 'Tiros totales', templateUs: 'Nosotros', templateThem: 'Ellos', templatePpRow: 'Powerplay (PP goles / PP total)', templatePkRow: 'Penalty Kill (PK goles recibidos / PK total)', templatePkGolFatti: 'Goles en PK', templatePpGolSubiti: 'Goles recibidos en PP', templateNotes: 'Notas', templatePlayersHeader: 'JUGADORES', templateGoaliesHeader: 'PORTEROS', templateColName: 'Nombre', settingsExport: 'Exportar datos', settingsExportHint: 'Descarga una copia de seguridad de partidos y jugadores',
     settingsImport: 'Importar datos', settingsImportHint: 'Restaurar desde un archivo de copia',
-    exportFailed: 'Exportación fallida.', importInvalidJson: 'El archivo no es JSON válido.', importInvalidBackup: 'El archivo no es una copia de seguridad válida de Hockey Tracker.', importConfirmTitle: 'Confirmar importación', importBackupDate: 'Fecha copia', importMatches: 'partidos', importPlayers: 'jugadores', importGoalies: 'porteros', importConfirmBody: 'Los datos actuales serán reemplazados. ¿Continuar?', importSuccess: 'Importación completada. La página se recargará.', importFailed: 'Importación fallida.', importReadError: 'No se pudo leer el archivo.', clearStep1Title: 'Borrar todos los datos', clearStep1Body: 'Vas a borrar definitivamente partidos, jugadores y estadísticas.\n\nRecomendamos descargar primero una copia. ¿Hacerlo ahora?', clearBackupFailedContinue: 'La copia ha fallado. ¿Quieres borrar de todas formas?', clearKeyword: 'BORRAR', clearStep2Body: 'Para confirmar, escribe la palabra {KEY} (mayúsculas):', clearKeywordMismatch: 'La palabra no coincide con {KEY}. Borrado cancelado.', clearSuccess: 'Datos borrados. La página se recargará.', clearFailed: 'Borrado fallido.', clearStep2Title: 'Confirmar borrado', clearSkipBackup: 'Saltar copia', clearDoBackup: 'Descargar copia', clearConfirmFinal: 'Borrar definitivamente', clearDoneTitle: 'Hecho', ok: 'OK', dialogNotice: 'Aviso', dialogConfirm: 'Confirmar', authSubtitleLogin: 'Inicia sesión para gestionar las estadísticas de tu equipo', authSubtitleRegister: 'Crea una cuenta para empezar', authEmail: 'Email', authPassword: 'Contraseña', authNome: 'Nombre', authCognome: 'Apellido', authErrEmptyNome: 'Introduce tu nombre.', authErrEmptyCognome: 'Introduce tu apellido.', authLoginBtn: 'Iniciar sesión', authRegisterBtn: 'Registrarse', authOr: 'o', authGoogleBtn: 'Continuar con Google', authNoAccount: '¿No tienes cuenta?', authGoRegister: 'Registrarse', authHaveAccount: '¿Ya tienes cuenta?', authGoLogin: 'Iniciar sesión', authForgot: '¿Olvidaste la contraseña?', authResetEyebrow: 'Recuperar contraseña', authResetTitle: '¿Olvidaste la contraseña?', authResetSub: 'Introduce tu email y te enviaremos un enlace para restablecerla.', authResetBtn: 'Enviar enlace', authResetSentBtn: 'Email enviado ✓', authBackToLogin: '← Volver a iniciar sesión', verifyBannerText: 'Te enviamos un email de verificación. Revisa tu bandeja (y el spam).', verifyResend: 'Reenviar email', cloudMigrateAsk: '¿Quieres subir a tu cuenta los datos de este dispositivo? Pulsa "Cancelar" si no es la cuenta correcta.', verifyResent: 'Email enviado ✓', verifyRecheck: 'Ya verifiqué', verifyDone: 'Email verificado. ¡Gracias!', verifyNotYet: 'Aún no está verificada. Haz clic en el enlace del email (revisa el spam).', authWorking: 'Espera...', authResetSent: 'Te hemos enviado un correo para restablecer la contraseña. Revisa tu bandeja (y el spam).', authErrInvalidEmail: 'Correo no válido.', authErrNoUser: 'No hay cuenta con este correo.', authErrWrongPass: 'Correo o contraseña incorrectos.', authErrInUse: 'Ya existe una cuenta con este correo.', authErrWeakPass: 'La contraseña debe tener al menos 6 caracteres.', authErrEmptyEmail: 'Introduce tu correo.', authErrEmptyPass: 'Introduce tu contraseña.', authErrEmptyEmailReset: 'Escribe tu correo arriba y pulsa de nuevo ¿Olvidaste la contraseña?', authErrTooMany: 'Demasiados intentos. Inténtalo más tarde.', authErrNetwork: 'Problema de conexión. Revisa tu internet.', authErrGeneric: 'Ha ocurrido un error. Inténtalo de nuevo.',
+    exportFailed: 'Exportación fallida.', importInvalidJson: 'El archivo no es JSON válido.', importInvalidBackup: 'El archivo no es una copia de seguridad válida de Hexa Sport.', importConfirmTitle: 'Confirmar importación', importBackupDate: 'Fecha copia', importMatches: 'partidos', importPlayers: 'jugadores', importGoalies: 'porteros', importConfirmBody: 'Los datos actuales serán reemplazados. ¿Continuar?', importSuccess: 'Importación completada. La página se recargará.', importFailed: 'Importación fallida.', importReadError: 'No se pudo leer el archivo.', clearStep1Title: 'Borrar todos los datos', clearStep1Body: 'Vas a borrar definitivamente partidos, jugadores y estadísticas.\n\nRecomendamos descargar primero una copia. ¿Hacerlo ahora?', clearBackupFailedContinue: 'La copia ha fallado. ¿Quieres borrar de todas formas?', clearKeyword: 'BORRAR', clearStep2Body: 'Para confirmar, escribe la palabra {KEY} (mayúsculas):', clearKeywordMismatch: 'La palabra no coincide con {KEY}. Borrado cancelado.', clearSuccess: 'Datos borrados. La página se recargará.', clearFailed: 'Borrado fallido.', clearStep2Title: 'Confirmar borrado', clearSkipBackup: 'Saltar copia', clearDoBackup: 'Descargar copia', clearConfirmFinal: 'Borrar definitivamente', clearDoneTitle: 'Hecho', ok: 'OK', dialogNotice: 'Aviso', dialogConfirm: 'Confirmar', authSubtitleLogin: 'Inicia sesión para gestionar las estadísticas de tu equipo', authSubtitleRegister: 'Crea una cuenta para empezar', authEmail: 'Email', authPassword: 'Contraseña', authNome: 'Nombre', authCognome: 'Apellido', authErrEmptyNome: 'Introduce tu nombre.', authErrEmptyCognome: 'Introduce tu apellido.', authLoginBtn: 'Iniciar sesión', authRegisterBtn: 'Registrarse', authOr: 'o', authGoogleBtn: 'Continuar con Google', authNoAccount: '¿No tienes cuenta?', authGoRegister: 'Registrarse', authHaveAccount: '¿Ya tienes cuenta?', authGoLogin: 'Iniciar sesión', authForgot: '¿Olvidaste la contraseña?', authResetEyebrow: 'Recuperar contraseña', authResetTitle: '¿Olvidaste la contraseña?', authResetSub: 'Introduce tu email y te enviaremos un enlace para restablecerla.', authResetBtn: 'Enviar enlace', authResetSentBtn: 'Email enviado ✓', authBackToLogin: '← Volver a iniciar sesión', verifyBannerText: 'Te enviamos un email de verificación. Revisa tu bandeja (y el spam).', verifyResend: 'Reenviar email', cloudMigrateAsk: '¿Quieres subir a tu cuenta los datos de este dispositivo? Pulsa "Cancelar" si no es la cuenta correcta.', verifyResent: 'Email enviado ✓', verifyRecheck: 'Ya verifiqué', verifyDone: 'Email verificado. ¡Gracias!', verifyNotYet: 'Aún no está verificada. Haz clic en el enlace del email (revisa el spam).', authWorking: 'Espera...', authResetSent: 'Te hemos enviado un correo para restablecer la contraseña. Revisa tu bandeja (y el spam).', authErrInvalidEmail: 'Correo no válido.', authErrNoUser: 'No hay cuenta con este correo.', authErrWrongPass: 'Correo o contraseña incorrectos.', authErrInUse: 'Ya existe una cuenta con este correo.', authErrWeakPass: 'La contraseña debe tener al menos 6 caracteres.', authErrEmptyEmail: 'Introduce tu correo.', authErrEmptyPass: 'Introduce tu contraseña.', authErrEmptyEmailReset: 'Escribe tu correo arriba y pulsa de nuevo ¿Olvidaste la contraseña?', authErrTooMany: 'Demasiados intentos. Inténtalo más tarde.', authErrNetwork: 'Problema de conexión. Revisa tu internet.', authErrGeneric: 'Ha ocurrido un error. Inténtalo de nuevo.',
     settingsReset: 'Borrar todos los datos', settingsResetHint: 'Elimina permanentemente partidos, jugadores y estadísticas',
     settingsTeamName: 'Nombre del equipo', settingsTeamNameHint: 'Personaliza el nombre que aparece en el marcador',
     settingsTeamLogo: 'Escudo del equipo', settingsTeamLogoHint: 'Sube el escudo de tu equipo',
@@ -4751,7 +4751,7 @@ var I18N = {
     settingsCompact: 'Modo compacto', settingsCompactHint: 'Reduz os espaços para ver mais informação (apenas desktop)',
     settingsTemplate: 'Descarregar modelo partida', settingsTemplateHint: 'Folha em papel para levar ao pavilhão quando não se possa usar o live', templateDownloadTitle: 'Descarregar modelo partida', templateDownloadHint: 'Escolhe o formato', templateFormatPdf: '📄 PDF (imprimível A4)', templateFormatXlsx: '📊 Excel (.xlsx)', templateInfoHeader: 'INFO PARTIDA', templateDate: 'Data', templateOpponent: 'Adversário', templateVenue: 'Local', templateHome: 'Casa', templateAway: 'Fora', templateCompetition: 'Competição', templateResult: 'Resultado final', templateShots: 'Remates totais', templateUs: 'Nós', templateThem: 'Eles', templatePpRow: 'Powerplay (PP golos / PP total)', templatePkRow: 'Penalty Kill (PK golos sofridos / PK total)', templatePkGolFatti: 'Golos em PK', templatePpGolSubiti: 'Golos sofridos em PP', templateNotes: 'Notas', templatePlayersHeader: 'JOGADORES', templateGoaliesHeader: 'GUARDA-REDES', templateColName: 'Nome', settingsExport: 'Exportar dados', settingsExportHint: 'Descarrega uma cópia de segurança dos jogos e jogadores',
     settingsImport: 'Importar dados', settingsImportHint: 'Restaurar de um ficheiro de cópia',
-    exportFailed: 'Exportação falhou.', importInvalidJson: 'O ficheiro não é um JSON válido.', importInvalidBackup: 'O ficheiro não é uma cópia de segurança válida do Hockey Tracker.', importConfirmTitle: 'Confirmar importação', importBackupDate: 'Data cópia', importMatches: 'jogos', importPlayers: 'jogadores', importGoalies: 'guarda-redes', importConfirmBody: 'Os dados atuais serão substituídos. Continuar?', importSuccess: 'Importação concluída. A página será recarregada.', importFailed: 'Importação falhou.', importReadError: 'Não foi possível ler o ficheiro.', clearStep1Title: 'Apagar todos os dados', clearStep1Body: 'Estás prestes a apagar definitivamente jogos, jogadores e estatísticas.\n\nRecomendamos descarregar primeiro uma cópia. Fazer agora?', clearBackupFailedContinue: 'A cópia falhou. Queres apagar mesmo assim?', clearKeyword: 'APAGAR', clearStep2Body: 'Para confirmar, escreve a palavra {KEY} (em maiúsculas):', clearKeywordMismatch: 'A palavra não corresponde a {KEY}. Eliminação cancelada.', clearSuccess: 'Dados apagados. A página será recarregada.', clearFailed: 'Eliminação falhou.', clearStep2Title: 'Confirmar eliminação', clearSkipBackup: 'Saltar cópia', clearDoBackup: 'Descarregar cópia', clearConfirmFinal: 'Apagar definitivamente', clearDoneTitle: 'Feito', ok: 'OK', dialogNotice: 'Aviso', dialogConfirm: 'Confirmar', authSubtitleLogin: 'Inicia sessão para gerir as estatísticas da tua equipa', authSubtitleRegister: 'Cria uma conta para começar', authEmail: 'Email', authPassword: 'Palavra-passe', authNome: 'Nome', authCognome: 'Apelido', authErrEmptyNome: 'Introduz o teu nome.', authErrEmptyCognome: 'Introduz o teu apelido.', authLoginBtn: 'Entrar', authRegisterBtn: 'Registar', authOr: 'ou', authGoogleBtn: 'Continuar com Google', authNoAccount: 'Ainda não tens conta?', authGoRegister: 'Registar', authHaveAccount: 'Já tens conta?', authGoLogin: 'Entrar', authForgot: 'Esqueceste a palavra-passe?', authResetEyebrow: 'Recuperar palavra-passe', authResetTitle: 'Esqueceste a palavra-passe?', authResetSub: 'Introduz o teu email e enviamos-te um link para a repor.', authResetBtn: 'Enviar link', authResetSentBtn: 'Email enviado ✓', authBackToLogin: '← Voltar ao acesso', verifyBannerText: 'Enviámos-te um email de verificação. Verifica a caixa (e o spam).', verifyResend: 'Reenviar email', verifyResent: 'Email enviado ✓', verifyRecheck: 'Já verifiquei', cloudMigrateAsk: 'Queres carregar na tua conta os dados deste dispositivo? Carrega em "Cancelar" se esta não for a conta certa.', verifyDone: 'Email verificado. Obrigado!', verifyNotYet: 'Ainda não está verificada. Clica no link do email (verifica o spam).', authWorking: 'Aguarda...', authResetSent: 'Enviamos-te um email para repor a palavra-passe. Verifica a caixa (e o spam).', authErrInvalidEmail: 'Email inválido.', authErrNoUser: 'Nenhuma conta encontrada com este email.', authErrWrongPass: 'Email ou palavra-passe errados.', authErrInUse: 'Já existe uma conta com este email.', authErrWeakPass: 'A palavra-passe deve ter pelo menos 6 caracteres.', authErrEmptyEmail: 'Introduz o teu email.', authErrEmptyPass: 'Introduz a palavra-passe.', authErrEmptyEmailReset: 'Escreve o teu email acima e toca novamente em Esqueceste a palavra-passe.', authErrTooMany: 'Demasiadas tentativas. Tenta mais tarde.', authErrNetwork: 'Problema de ligação. Verifica a internet.', authErrGeneric: 'Ocorreu um erro. Tenta novamente.',
+    exportFailed: 'Exportação falhou.', importInvalidJson: 'O ficheiro não é um JSON válido.', importInvalidBackup: 'O ficheiro não é uma cópia de segurança válida do Hexa Sport.', importConfirmTitle: 'Confirmar importação', importBackupDate: 'Data cópia', importMatches: 'jogos', importPlayers: 'jogadores', importGoalies: 'guarda-redes', importConfirmBody: 'Os dados atuais serão substituídos. Continuar?', importSuccess: 'Importação concluída. A página será recarregada.', importFailed: 'Importação falhou.', importReadError: 'Não foi possível ler o ficheiro.', clearStep1Title: 'Apagar todos os dados', clearStep1Body: 'Estás prestes a apagar definitivamente jogos, jogadores e estatísticas.\n\nRecomendamos descarregar primeiro uma cópia. Fazer agora?', clearBackupFailedContinue: 'A cópia falhou. Queres apagar mesmo assim?', clearKeyword: 'APAGAR', clearStep2Body: 'Para confirmar, escreve a palavra {KEY} (em maiúsculas):', clearKeywordMismatch: 'A palavra não corresponde a {KEY}. Eliminação cancelada.', clearSuccess: 'Dados apagados. A página será recarregada.', clearFailed: 'Eliminação falhou.', clearStep2Title: 'Confirmar eliminação', clearSkipBackup: 'Saltar cópia', clearDoBackup: 'Descarregar cópia', clearConfirmFinal: 'Apagar definitivamente', clearDoneTitle: 'Feito', ok: 'OK', dialogNotice: 'Aviso', dialogConfirm: 'Confirmar', authSubtitleLogin: 'Inicia sessão para gerir as estatísticas da tua equipa', authSubtitleRegister: 'Cria uma conta para começar', authEmail: 'Email', authPassword: 'Palavra-passe', authNome: 'Nome', authCognome: 'Apelido', authErrEmptyNome: 'Introduz o teu nome.', authErrEmptyCognome: 'Introduz o teu apelido.', authLoginBtn: 'Entrar', authRegisterBtn: 'Registar', authOr: 'ou', authGoogleBtn: 'Continuar com Google', authNoAccount: 'Ainda não tens conta?', authGoRegister: 'Registar', authHaveAccount: 'Já tens conta?', authGoLogin: 'Entrar', authForgot: 'Esqueceste a palavra-passe?', authResetEyebrow: 'Recuperar palavra-passe', authResetTitle: 'Esqueceste a palavra-passe?', authResetSub: 'Introduz o teu email e enviamos-te um link para a repor.', authResetBtn: 'Enviar link', authResetSentBtn: 'Email enviado ✓', authBackToLogin: '← Voltar ao acesso', verifyBannerText: 'Enviámos-te um email de verificação. Verifica a caixa (e o spam).', verifyResend: 'Reenviar email', verifyResent: 'Email enviado ✓', verifyRecheck: 'Já verifiquei', cloudMigrateAsk: 'Queres carregar na tua conta os dados deste dispositivo? Carrega em "Cancelar" se esta não for a conta certa.', verifyDone: 'Email verificado. Obrigado!', verifyNotYet: 'Ainda não está verificada. Clica no link do email (verifica o spam).', authWorking: 'Aguarda...', authResetSent: 'Enviamos-te um email para repor a palavra-passe. Verifica a caixa (e o spam).', authErrInvalidEmail: 'Email inválido.', authErrNoUser: 'Nenhuma conta encontrada com este email.', authErrWrongPass: 'Email ou palavra-passe errados.', authErrInUse: 'Já existe uma conta com este email.', authErrWeakPass: 'A palavra-passe deve ter pelo menos 6 caracteres.', authErrEmptyEmail: 'Introduz o teu email.', authErrEmptyPass: 'Introduz a palavra-passe.', authErrEmptyEmailReset: 'Escreve o teu email acima e toca novamente em Esqueceste a palavra-passe.', authErrTooMany: 'Demasiadas tentativas. Tenta mais tarde.', authErrNetwork: 'Problema de ligação. Verifica a internet.', authErrGeneric: 'Ocorreu um erro. Tenta novamente.',
     settingsReset: 'Apagar todos os dados', settingsResetHint: 'Remove permanentemente jogos, jogadores e estatísticas',
     settingsTeamName: 'Nome da equipa', settingsTeamNameHint: 'Personaliza o nome que aparece no marcador',
     settingsTeamLogo: 'Logótipo da equipa', settingsTeamLogoHint: 'Carrega o logótipo da tua equipa',
@@ -5317,6 +5317,1359 @@ var I18N = {
   }
 };
 
+// ===== Traduzioni aggiunte (dic 2026): scritte che prima erano solo in italiano =====
+(function(){
+  var X = {
+ "it": {
+  "authEyebrowRegister": "Crea il tuo account",
+  "authTitleRegister": "Sei a un passo dal campo.",
+  "authEyebrowLogin": "Bentornato",
+  "authTitleLogin": "Bentornato in pista.",
+  "menuGuide": "Come funziona",
+  "profileTitle": "Profilo",
+  "matchInfoTitle": "Info partita",
+  "colorOrange": "Arancione",
+  "colorRed": "Rosso",
+  "colorGreen": "Verde",
+  "colorBlue": "Blu",
+  "colorPurple": "Viola",
+  "colorPink": "Rosa",
+  "liveDuration": "Durata tempo",
+  "minutesWord": "minuti",
+  "planTitle": "Il tuo piano",
+  "guideEyebrow": "Benvenuto",
+  "guideTitle": "Hexa Sport, in 3 passi",
+  "guideSub": "Ecco come tieni le statistiche della tua squadra.",
+  "guideS1T": "Aggiungi la squadra",
+  "guideS1D": "In <b>Giocatori</b> e <b>Portieri</b> inserisci i tuoi atleti.",
+  "guideS2T": "Registra le partite",
+  "guideS2D": "In <b>Partite</b> crei una gara e segni gol, assist e altro.",
+  "guideS3T": "Guarda i numeri",
+  "guideS3D": "Nel <b>Riepilogo</b> trovi classifiche e statistiche aggiornate.",
+  "guideNote": "I dati si salvano da soli nel cloud. Puoi riaprire questa guida da <b>Menù → Come funziona</b>.",
+  "guideBtn": "Iniziamo",
+  "planExpires": "Scade il",
+  "planInDays": "tra {n} giorni",
+  "planNoExpiry": "Senza scadenza",
+  "planCurrent": "Attuale",
+  "planPerMonth": "/mese",
+  "planChange": "Cambia piano",
+  "planWithPayments": "coi pagamenti",
+  "planPromoQ": "Hai un codice promo?",
+  "planPromoPh": "Inserisci codice",
+  "planRedeem": "Riscatta",
+  "planNoRenew": "Non rinnovare",
+  "planLoginNeeded": "Accedi per vedere il tuo piano.",
+  "planLoadErr": "Impossibile caricare il piano.",
+  "promoEnterCode": "Inserisci un codice.",
+  "promoAuthErr": "Errore di accesso.",
+  "promoChecking": "Verifica…",
+  "promoInvalid": "Codice non valido.",
+  "promoInactive": "Questo codice non è attivo.",
+  "promoExpired": "Questo codice è scaduto.",
+  "promoUsed": "Hai già usato questo codice.",
+  "promoHigher": "Hai già il piano {cur} attivo: questo codice è per il piano {new}.",
+  "promoNoExpiry": "Hai già il piano {cur} senza scadenza.",
+  "promoApplied": "Codice applicato! Piano {plan} attivo",
+  "promoUntil": "fino al",
+  "promoErr": "Errore:",
+  "promoNotApplied": "non applicato",
+  "promoReadErr": "Errore di lettura.",
+  "promoCodesReadErr": "Errore di lettura codici.",
+  "hxPanelTitle": "Condividi risultato",
+  "hxStyle": "Stile",
+  "hxFormat": "Formato",
+  "hxPhoto": "Foto",
+  "hxUploadPhoto": "Carica foto",
+  "hxFraming": "Inquadratura",
+  "hxFillOpt": "Riempi",
+  "hxWhole": "Intera",
+  "hxTeamColor": "Colore squadra",
+  "hxTexts": "Testi",
+  "hxResult": "Risultato",
+  "hxLabel": "Etichetta",
+  "hxHome": "Casa",
+  "hxAway": "Ospite",
+  "hxPosition": "Posizione",
+  "hxTop": "In alto",
+  "hxBottom": "In basso",
+  "hxWriting": "Scritte",
+  "hxCompLogo": "Logo camp.",
+  "hxComp": "Campionato",
+  "hxRound": "Giornata",
+  "hxScorers": "Marcatori",
+  "hxUploadLogo": "Carica logo",
+  "hxDownload": "Scarica immagine",
+  "hxNote": "La foto resta solo sul telefono e non va sul cloud. I marcatori compaiono solo nel formato Storia.",
+  "hxFmtStory": "Storia",
+  "hxFmtPost": "Post",
+  "hxFmtSquare": "Quadrato",
+  "hxFmtWide": "Orizz.",
+  "hxWithPhoto": "foto",
+  "hxNoPhoto": "no foto",
+  "hxSt1": "Prima Pagina",
+  "hxSt2": "Essenziale",
+  "hxSt3": "Corsivo",
+  "hxSt4": "Cartellone",
+  "hxSt5": "Maglia",
+  "hxSt6": "Brand",
+  "hxSt7": "Riflettore",
+  "hxSt8": "Tabellone",
+  "hxImgFinal": "Finale partita",
+  "hxImgFinalShort": "Finale",
+  "hxImgFinalResult": "Risultato finale",
+  "hxImgMatch": "PARTITA",
+  "hxImgYourPhoto": "la tua foto",
+  "hxForza": "#Forza",
+  "hxImgFail": "Creazione immagine non riuscita.",
+  "hxImgOffline": "Immagine non creata. Se sei offline riprova quando torni connesso: la prima volta servono i caratteri da internet.",
+  "hxPhotoReadErr": "Non riesco a leggere questa foto. Prova con un’altra immagine dalla galleria.",
+  "monthsShort": "gen,feb,mar,apr,mag,giu,lug,ago,set,ott,nov,dic"
+ },
+ "en": {
+  "shareTitle": "Sharing",
+  "noConvocati": "No players called up",
+  "exportNeedInternet": "Export failed: creating PDF and Excel files needs an internet connection. Check it and try again.",
+  "accountTitle": "Account",
+  "accountName": "Name",
+  "accountEmailLabel": "Email",
+  "accountTeam": "Team",
+  "accountTeamSoon": "Switching between multiple teams: coming soon (Pro and Società plans).",
+  "accountChangeEmail": "Change email",
+  "accountChangePass": "Change password",
+  "accountCurrentPass": "Current password",
+  "accountNewEmail": "New email",
+  "accountNewEmailConfirm": "Repeat new email",
+  "accountCurrentEmail": "Current email",
+  "accountPassWhyEmail": "Only needed to confirm it’s you (for security). It’s not the new email.",
+  "accountNewPass": "New password",
+  "accountNewPassConfirm": "Repeat new password",
+  "accountUpdateEmailBtn": "Update email",
+  "accountUpdatePassBtn": "Update password",
+  "accountGoogleNote": "Signed in with Google: manage email and password from your Google account.",
+  "accEmailUpdated": "Email updated ✓",
+  "accPassUpdated": "Password updated ✓",
+  "accEmailVerifySent": "We’ve sent a confirmation link to the new email address. Open that message (check spam too) and click the link: the change only takes effect after you confirm.",
+  "accErrNeedPass": "Enter your current password.",
+  "accErrNeedEmail": "Enter the new email.",
+  "accErrEmailMismatch": "The two emails don’t match.",
+  "accErrPassShort": "The new password must have at least 6 characters.",
+  "accErrPassMismatch": "The two passwords don’t match.",
+  "accErrWrongPass": "Wrong current password.",
+  "accErrEmailInUse": "This email is already in use.",
+  "accErrInvalidEmail": "Invalid email.",
+  "accErrRecentLogin": "For security, sign out and back in, then try again.",
+  "accErrTooMany": "Too many attempts. Try again later.",
+  "accErrGeneric": "Something went wrong. Try again.",
+  "cloudSaving": "Saving…",
+  "cloudSaved": "Saved to the cloud",
+  "cloudError": "Not saved online",
+  "cloudOffline": "Offline · saved on device",
+  "liveUndoCard": "Undo card",
+  "liveUndoCardConfirm": "Undo this card? The stat will be corrected and, if there’s room, the player goes back on the rink.",
+  "trendPpSeason": "Season PP%",
+  "trendPkSeason": "Season PK%",
+  "trendSeasonShort": "season",
+  "trendNoPp": "no power play in this match",
+  "trendNoPk": "no penalty kill in this match",
+  "trendGoalsOnPp": "goals on",
+  "trendConcOnPk": "conceded on",
+  "compAll": "All",
+  "compNone": "No competition",
+  "compMore": "More",
+  "compSeasonSummary": "Season overview",
+  "authEyebrowRegister": "Create your account",
+  "authTitleRegister": "You’re one step from the rink.",
+  "authEyebrowLogin": "Welcome back",
+  "authTitleLogin": "Back on the rink.",
+  "cloudFullMsg": "Cloud space is full: your latest changes are saved only on this device. Remove or replace some team logos (images take up the most space) and try again.",
+  "cloudNearFullMsg": "Cloud space is almost full (",
+  "cloudNearFullMsg2": "Team logos take up the most space: use lighter ones if you can.",
+  "cloudConflictAsk": "This device has changes made while offline, but the cloud has a newer version saved from another device. Press OK to keep this device’s changes, Cancel to use the cloud version.",
+  "liveInProgress": "LIVE",
+  "liveBannerTitle": "Match in progress",
+  "liveBannerPartial": "partial score",
+  "liveBoxTitle": "MATCH IN PROGRESS",
+  "liveBoxNote": "Partial score · tap for details",
+  "shareViewAt": "at",
+  "shareViewYesterday": "yesterday",
+  "lookTitle": "Appearance",
+  "close": "Close",
+  "lookTheme": "Theme",
+  "lookAuto": "Automatic",
+  "lookColor": "Color",
+  "lookReset": "Back to the team color",
+  "lookTeamColor": "You’re using the team color",
+  "lookNote": "Only applies on this device. Nothing changes for the coach or anyone else.",
+  "shareViewRetry": "Try again",
+  "shareViewInvalid": "Link no longer valid",
+  "shareViewInvalidHint": "Ask the coach for the new one.",
+  "shareViewOffline": "No connection",
+  "shareViewOfflineHint": "Check your internet and try again.",
+  "shareViewTeam": "Team stats",
+  "shareViewSeason": "Season stats",
+  "shareViewReadOnly": "read-only",
+  "shareViewEnter": "Enter",
+  "shareViewPinHint": "The coach gives you the PIN. On this device we only ask for it the first time.",
+  "shareViewPwdHint1": "The coach gives you the password.",
+  "shareViewPwdHint2": "Mind upper and lower case.",
+  "shareViewPwdHint3": "On this device we only ask for it the first time.",
+  "shareViewOldBrowser": "Browser not supported",
+  "shareViewOldBrowserHint": "Open the link with an up-to-date Safari or Chrome.",
+  "shareViewWrongPwd": "Wrong password. Check upper and lower case.",
+  "shareViewWrongPin": "Wrong PIN. Try again.",
+  "shareViewBar": "Read-only",
+  "shareViewUpdated": "updated",
+  "shareViewUpdShort": "upd.",
+  "shareViewMadeWith": "Stats made with",
+  "shareErrRules": "The link can’t be saved: the Firebase sharing rules are missing.",
+  "shareErrNet": "Can’t update the link. Check your connection and try again.",
+  "shareErrSize": "Too much data for the link (very large images?).",
+  "shareLogin": "Sign in to use the share link.",
+  "loading": "Loading…",
+  "sharePlanErr": "Couldn’t check your plan. Check your connection.",
+  "shareLinkTitle": "Read-only link",
+  "shareLockText": "Let players, parents and staff see the season stats, without being able to change anything.",
+  "shareLockBtn": "Available with Pro and Società · See plans",
+  "shareSyncing": "Updating the link…",
+  "shareOffHint": "Anyone who opens it sees the stats of season",
+  "shareOffHint2": "without being able to change anything. No sign-up needed.",
+  "shareReactivate": "Turn link back on",
+  "shareCreate": "＋ Create link",
+  "shareReactHint": "The same link as before comes back, with the same protection.",
+  "shareCreateHint": "The link comes with a PIN, which you can remove whenever you like.",
+  "shareOnHint": "Active · updates by itself every time you save.",
+  "shareCopy": "Copy link",
+  "shareSend": "Share",
+  "shareCopied": "Copied",
+  "shareRetry": "Try again",
+  "shareProtTitle": "Protection",
+  "shareProtHint": "Asked only the first time on each phone. Tell people in person or send it in a separate message, not together with the link.",
+  "shareProtType": "Protection type",
+  "sharePwdNew": "New password",
+  "save": "Save",
+  "sharePwdRule1": "At least 6 characters.",
+  "sharePwdRule2": "Upper and lower case matter",
+  "sharePwdRule3": "“Versilia24” and “versilia24” are different passwords.",
+  "sharePwdHide": "Hide password",
+  "sharePwdShow": "Show password",
+  "sharePwdChange": "Change",
+  "sharePinChange": "Change PIN",
+  "shareSee1": "Overview, Matches, Players, Goalies, Opponents and charts",
+  "shareSee2": "Competition filter and download of PDF, Excel and result image",
+  "shareSee3a": "Only the most recent season",
+  "shareSee3b": "When you start a new one, it switches to it automatically",
+  "shareSee4": "Adding, editing or deleting · Settings · Account",
+  "shareLast": "Last link update:",
+  "shareSeeTitle": "What people who open the link see",
+  "shareRegen": "Regenerate link",
+  "shareOff": "Turn off",
+  "shareRegenHint": "Regenerate: the old link stops working and you need to send the new one. Turn off: no one can open it until you turn it back on.",
+  "shareCreating": "Creating the link…",
+  "shareOffAsk": "Turn off the link? No one will be able to open it until you turn it back on.",
+  "shareTurningOff": "Turning off the link…",
+  "shareRegenAsk": "Create a new link? The current one will stop working and you’ll need to send the new one to everyone.",
+  "shareToPinAsk": "Switch to a PIN? The current password will stop working and a new PIN will be created.",
+  "sharePwdBad": "The password must have at least 6 characters.",
+  "sharePinBad": "The PIN must have 4 digits.",
+  "shareMsg": "Stats",
+  "menuGuide": "How it works",
+  "profileTitle": "Profile",
+  "matchInfoTitle": "Match info",
+  "colorOrange": "Orange",
+  "colorRed": "Red",
+  "colorGreen": "Green",
+  "colorBlue": "Blue",
+  "colorPurple": "Purple",
+  "colorPink": "Pink",
+  "liveDuration": "Half length",
+  "minutesWord": "minutes",
+  "planTitle": "Your plan",
+  "guideEyebrow": "Welcome",
+  "guideTitle": "Hexa Sport in 3 steps",
+  "guideSub": "Here’s how you keep your team’s stats.",
+  "guideS1T": "Add your team",
+  "guideS1D": "In <b>Players</b> and <b>Goalies</b>, add your athletes.",
+  "guideS2T": "Record your matches",
+  "guideS2D": "In <b>Matches</b> you create a game and record goals, assists and more.",
+  "guideS3T": "Check the numbers",
+  "guideS3D": "In <b>Overview</b> you’ll find up-to-date rankings and stats.",
+  "guideNote": "Your data is saved to the cloud automatically. You can reopen this guide from <b>Menu → How it works</b>.",
+  "guideBtn": "Let’s start",
+  "planExpires": "Expires on",
+  "planInDays": "in {n} days",
+  "planNoExpiry": "No expiry",
+  "planCurrent": "Current",
+  "planPerMonth": "/month",
+  "planChange": "Change plan",
+  "planWithPayments": "with payments",
+  "planPromoQ": "Got a promo code?",
+  "planPromoPh": "Enter code",
+  "planRedeem": "Redeem",
+  "planNoRenew": "Don’t renew",
+  "planLoginNeeded": "Sign in to see your plan.",
+  "planLoadErr": "Couldn’t load your plan.",
+  "promoEnterCode": "Enter a code.",
+  "promoAuthErr": "Sign-in error.",
+  "promoChecking": "Checking…",
+  "promoInvalid": "Invalid code.",
+  "promoInactive": "This code isn’t active.",
+  "promoExpired": "This code has expired.",
+  "promoUsed": "You’ve already used this code.",
+  "promoHigher": "You already have the {cur} plan active: this code is for the {new} plan.",
+  "promoNoExpiry": "You already have the {cur} plan with no expiry.",
+  "promoApplied": "Code applied! {plan} plan active",
+  "promoUntil": "until",
+  "promoErr": "Error:",
+  "promoNotApplied": "not applied",
+  "promoReadErr": "Read error.",
+  "promoCodesReadErr": "Error reading codes.",
+  "hxPanelTitle": "Share result",
+  "hxStyle": "Style",
+  "hxFormat": "Format",
+  "hxPhoto": "Photo",
+  "hxUploadPhoto": "Upload photo",
+  "hxFraming": "Framing",
+  "hxFillOpt": "Fill",
+  "hxWhole": "Whole",
+  "hxTeamColor": "Team color",
+  "hxTexts": "Texts",
+  "hxResult": "Score",
+  "hxLabel": "Label",
+  "hxHome": "Home",
+  "hxAway": "Away",
+  "hxPosition": "Position",
+  "hxTop": "Top",
+  "hxBottom": "Bottom",
+  "hxWriting": "Extras",
+  "hxCompLogo": "League logo",
+  "hxComp": "Competition",
+  "hxRound": "Matchday",
+  "hxScorers": "Scorers",
+  "hxUploadLogo": "Upload logo",
+  "hxDownload": "Download image",
+  "hxNote": "The photo stays on your phone only and doesn’t go to the cloud. Scorers only appear in the Story format.",
+  "hxFmtStory": "Story",
+  "hxFmtPost": "Post",
+  "hxFmtSquare": "Square",
+  "hxFmtWide": "Wide",
+  "hxWithPhoto": "photo",
+  "hxNoPhoto": "no photo",
+  "hxSt1": "Front Page",
+  "hxSt2": "Essential",
+  "hxSt3": "Script",
+  "hxSt4": "Billboard",
+  "hxSt5": "Jersey",
+  "hxSt6": "Brand",
+  "hxSt7": "Spotlight",
+  "hxSt8": "Scoreboard",
+  "hxImgFinal": "Full time",
+  "hxImgFinalShort": "Final",
+  "hxImgFinalResult": "Final score",
+  "hxImgMatch": "MATCH",
+  "hxImgYourPhoto": "your photo",
+  "hxForza": "#Go",
+  "hxImgFail": "Couldn’t create the image.",
+  "hxImgOffline": "Image not created. If you’re offline, try again when you’re back online: the first time, the fonts have to come from the internet.",
+  "hxPhotoReadErr": "Can’t read this photo. Try another image from your gallery.",
+  "monthsShort": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec"
+ },
+ "es": {
+  "shareTitle": "Compartir",
+  "noConvocati": "Ningún convocado",
+  "exportNeedInternet": "Exportación fallida: para crear PDF y Excel se necesita conexión a internet. Compruébala e inténtalo de nuevo.",
+  "accountTitle": "Cuenta",
+  "accountName": "Nombre",
+  "accountEmailLabel": "Correo",
+  "accountTeam": "Equipo",
+  "accountTeamSoon": "Selección entre varios equipos: próximamente (planes Pro y Società).",
+  "accountChangeEmail": "Cambiar correo",
+  "accountChangePass": "Cambiar contraseña",
+  "accountCurrentPass": "Contraseña actual",
+  "accountNewEmail": "Nuevo correo",
+  "accountNewEmailConfirm": "Repite el nuevo correo",
+  "accountCurrentEmail": "Correo actual",
+  "accountPassWhyEmail": "Solo sirve para confirmar que eres tú (por seguridad). No es el nuevo correo.",
+  "accountNewPass": "Nueva contraseña",
+  "accountNewPassConfirm": "Repite la nueva contraseña",
+  "accountUpdateEmailBtn": "Actualizar correo",
+  "accountUpdatePassBtn": "Actualizar contraseña",
+  "accountGoogleNote": "Has entrado con Google: gestiona correo y contraseña desde tu cuenta de Google.",
+  "accEmailUpdated": "Correo actualizado ✓",
+  "accPassUpdated": "Contraseña actualizada ✓",
+  "accEmailVerifySent": "Te hemos enviado un enlace de confirmación a la nueva dirección de correo. Abre ese mensaje (revisa también el spam) y pulsa el enlace: el cambio solo se activará después de confirmarlo.",
+  "accErrNeedPass": "Introduce la contraseña actual.",
+  "accErrNeedEmail": "Introduce el nuevo correo.",
+  "accErrEmailMismatch": "Los dos correos no coinciden.",
+  "accErrPassShort": "La nueva contraseña debe tener al menos 6 caracteres.",
+  "accErrPassMismatch": "Las dos contraseñas no coinciden.",
+  "accErrWrongPass": "Contraseña actual incorrecta.",
+  "accErrEmailInUse": "Este correo ya está en uso.",
+  "accErrInvalidEmail": "Correo no válido.",
+  "accErrRecentLogin": "Por seguridad, cierra sesión y vuelve a entrar; luego inténtalo de nuevo.",
+  "accErrTooMany": "Demasiados intentos. Inténtalo más tarde.",
+  "accErrGeneric": "Se ha producido un error. Inténtalo de nuevo.",
+  "cloudSaving": "Guardando…",
+  "cloudSaved": "Guardado en la nube",
+  "cloudError": "No guardado en línea",
+  "cloudOffline": "Sin conexión · guardado en el dispositivo",
+  "liveUndoCard": "Anular tarjeta",
+  "liveUndoCardConfirm": "¿Anular esta tarjeta? La estadística se corregirá y, si hay sitio, el jugador vuelve a la pista.",
+  "trendPpSeason": "PP% temporada",
+  "trendPkSeason": "PK% temporada",
+  "trendSeasonShort": "temporada",
+  "trendNoPp": "ninguna superioridad en este partido",
+  "trendNoPk": "ninguna inferioridad en este partido",
+  "trendGoalsOnPp": "goles en",
+  "trendConcOnPk": "encajados en",
+  "compAll": "Todas",
+  "compNone": "Sin competición",
+  "compMore": "Más",
+  "compSeasonSummary": "Resumen de temporada",
+  "authEyebrowRegister": "Crea tu cuenta",
+  "authTitleRegister": "Estás a un paso de la pista.",
+  "authEyebrowLogin": "Bienvenido de nuevo",
+  "authTitleLogin": "De vuelta a la pista.",
+  "cloudFullMsg": "Espacio en la nube agotado: los últimos cambios solo están guardados en este dispositivo. Quita o cambia algún escudo (las imágenes son lo que más ocupa) e inténtalo de nuevo.",
+  "cloudNearFullMsg": "El espacio en la nube casi se ha agotado (",
+  "cloudNearFullMsg2": "Los escudos son lo que más ocupa: si puedes, usa otros más ligeros.",
+  "cloudConflictAsk": "En este dispositivo hay cambios hechos sin conexión, pero en la nube hay una versión más reciente guardada desde otro dispositivo. Pulsa OK para conservar los cambios de este dispositivo, Cancelar para usar los de la nube.",
+  "liveInProgress": "EN JUEGO",
+  "liveBannerTitle": "Partido en juego",
+  "liveBannerPartial": "resultado parcial",
+  "liveBoxTitle": "PARTIDO EN JUEGO",
+  "liveBoxNote": "Resultado parcial · toca para ver los detalles",
+  "shareViewAt": "a las",
+  "shareViewYesterday": "ayer",
+  "lookTitle": "Apariencia",
+  "close": "Cerrar",
+  "lookTheme": "Tema",
+  "lookAuto": "Automático",
+  "lookColor": "Color",
+  "lookReset": "Volver al color del equipo",
+  "lookTeamColor": "Estás usando el color del equipo",
+  "lookNote": "Solo se aplica en este dispositivo. No cambia nada para el entrenador ni para los demás.",
+  "shareViewRetry": "Reintentar",
+  "shareViewInvalid": "El enlace ya no es válido",
+  "shareViewInvalidHint": "Pide el nuevo al entrenador.",
+  "shareViewOffline": "Sin conexión",
+  "shareViewOfflineHint": "Comprueba internet e inténtalo de nuevo.",
+  "shareViewTeam": "Estadísticas del equipo",
+  "shareViewSeason": "Estadísticas de la temporada",
+  "shareViewReadOnly": "solo lectura",
+  "shareViewEnter": "Entrar",
+  "shareViewPinHint": "El PIN te lo da el entrenador. En este dispositivo solo te lo pedimos la primera vez.",
+  "shareViewPwdHint1": "La contraseña te la da el entrenador.",
+  "shareViewPwdHint2": "Ojo con mayúsculas y minúsculas.",
+  "shareViewPwdHint3": "En este dispositivo solo te la pedimos la primera vez.",
+  "shareViewOldBrowser": "Navegador no compatible",
+  "shareViewOldBrowserHint": "Abre el enlace con Safari o Chrome actualizados.",
+  "shareViewWrongPwd": "Contraseña incorrecta. Revisa mayúsculas y minúsculas.",
+  "shareViewWrongPin": "PIN incorrecto. Inténtalo de nuevo.",
+  "shareViewBar": "Solo lectura",
+  "shareViewUpdated": "actualizado",
+  "shareViewUpdShort": "act.",
+  "shareViewMadeWith": "Estadísticas creadas con",
+  "shareErrRules": "No se puede guardar el enlace: faltan las reglas de Firebase para compartir.",
+  "shareErrNet": "No se puede actualizar el enlace. Comprueba la conexión e inténtalo de nuevo.",
+  "shareErrSize": "Demasiados datos para el enlace (¿imágenes muy pesadas?).",
+  "shareLogin": "Inicia sesión para usar el enlace para compartir.",
+  "loading": "Cargando…",
+  "sharePlanErr": "No se pudo verificar el plan. Comprueba la conexión.",
+  "shareLinkTitle": "Enlace de solo lectura",
+  "shareLockText": "Muestra las estadísticas de la temporada a jugadores, padres y staff, sin que puedan modificar nada.",
+  "shareLockBtn": "Disponible con Pro y Società · Ver planes",
+  "shareSyncing": "Actualizando el enlace…",
+  "shareOffHint": "Quien lo abre ve las estadísticas de la temporada",
+  "shareOffHint2": "sin poder modificar nada. No hace falta registrarse.",
+  "shareReactivate": "Reactivar enlace",
+  "shareCreate": "＋ Crear enlace",
+  "shareReactHint": "Vuelve a activarse el mismo enlace de antes, con la misma protección.",
+  "shareCreateHint": "El enlace se crea ya con un PIN, que puedes quitar cuando quieras.",
+  "shareOnHint": "Activo · se actualiza solo cada vez que guardas.",
+  "shareCopy": "Copiar enlace",
+  "shareSend": "Compartir",
+  "shareCopied": "Copiado",
+  "shareRetry": "Reintentar",
+  "shareProtTitle": "Protección",
+  "shareProtHint": "Se pide solo la primera vez en cada teléfono. Dila de palabra o envíala en un mensaje aparte, no junto al enlace.",
+  "shareProtType": "Tipo de protección",
+  "sharePwdNew": "Nueva contraseña",
+  "save": "Guardar",
+  "sharePwdRule1": "Al menos 6 caracteres.",
+  "sharePwdRule2": "Mayúsculas y minúsculas cuentan",
+  "sharePwdRule3": "“Versilia24” y “versilia24” son contraseñas distintas.",
+  "sharePwdHide": "Ocultar contraseña",
+  "sharePwdShow": "Mostrar contraseña",
+  "sharePwdChange": "Cambiar",
+  "sharePinChange": "Cambiar PIN",
+  "shareSee1": "Resumen, Partidos, Jugadores, Porteros, Rivales y gráficos",
+  "shareSee2": "Filtro de competición y descarga de PDF, Excel e imagen del resultado",
+  "shareSee3a": "Solo la temporada más reciente",
+  "shareSee3b": "Cuando empiezas una nueva, pasa a esa automáticamente",
+  "shareSee4": "Añadir, modificar o eliminar · Ajustes · Cuenta",
+  "shareLast": "Última actualización del enlace:",
+  "shareSeeTitle": "Qué ve quien abre el enlace",
+  "shareRegen": "Regenerar enlace",
+  "shareOff": "Desactivar",
+  "shareRegenHint": "Regenerar: el enlace antiguo deja de funcionar y tienes que enviar el nuevo. Desactivar: nadie puede abrirlo hasta que lo reactives.",
+  "shareCreating": "Creando el enlace…",
+  "shareOffAsk": "¿Desactivar el enlace? Nadie podrá abrirlo hasta que lo reactives.",
+  "shareTurningOff": "Desactivando el enlace…",
+  "shareRegenAsk": "¿Crear un enlace nuevo? El actual dejará de funcionar y tendrás que enviar el nuevo a todos.",
+  "shareToPinAsk": "¿Pasar al PIN? La contraseña actual dejará de funcionar y se creará un PIN nuevo.",
+  "sharePwdBad": "La contraseña debe tener al menos 6 caracteres.",
+  "sharePinBad": "El PIN debe tener 4 cifras.",
+  "shareMsg": "Estadísticas",
+  "menuGuide": "Cómo funciona",
+  "profileTitle": "Perfil",
+  "matchInfoTitle": "Información del partido",
+  "colorOrange": "Naranja",
+  "colorRed": "Rojo",
+  "colorGreen": "Verde",
+  "colorBlue": "Azul",
+  "colorPurple": "Morado",
+  "colorPink": "Rosa",
+  "liveDuration": "Duración de cada tiempo",
+  "minutesWord": "minutos",
+  "planTitle": "Tu plan",
+  "guideEyebrow": "Bienvenido",
+  "guideTitle": "Hexa Sport en 3 pasos",
+  "guideSub": "Así llevas las estadísticas de tu equipo.",
+  "guideS1T": "Añade tu equipo",
+  "guideS1D": "En <b>Jugadores</b> y <b>Porteros</b> añade a tus deportistas.",
+  "guideS2T": "Registra los partidos",
+  "guideS2D": "En <b>Partidos</b> creas un partido y anotas goles, asistencias y más.",
+  "guideS3T": "Mira los números",
+  "guideS3D": "En <b>Resumen</b> encuentras clasificaciones y estadísticas actualizadas.",
+  "guideNote": "Los datos se guardan solos en la nube. Puedes volver a abrir esta guía desde <b>Menú → Cómo funciona</b>.",
+  "guideBtn": "Empecemos",
+  "planExpires": "Vence el",
+  "planInDays": "dentro de {n} días",
+  "planNoExpiry": "Sin vencimiento",
+  "planCurrent": "Actual",
+  "planPerMonth": "/mes",
+  "planChange": "Cambiar plan",
+  "planWithPayments": "con los pagos",
+  "planPromoQ": "¿Tienes un código promocional?",
+  "planPromoPh": "Introduce el código",
+  "planRedeem": "Canjear",
+  "planNoRenew": "No renovar",
+  "planLoginNeeded": "Inicia sesión para ver tu plan.",
+  "planLoadErr": "No se pudo cargar el plan.",
+  "promoEnterCode": "Introduce un código.",
+  "promoAuthErr": "Error de acceso.",
+  "promoChecking": "Comprobando…",
+  "promoInvalid": "Código no válido.",
+  "promoInactive": "Este código no está activo.",
+  "promoExpired": "Este código ha caducado.",
+  "promoUsed": "Ya has usado este código.",
+  "promoHigher": "Ya tienes activo el plan {cur}: este código es para el plan {new}.",
+  "promoNoExpiry": "Ya tienes el plan {cur} sin vencimiento.",
+  "promoApplied": "¡Código aplicado! Plan {plan} activo",
+  "promoUntil": "hasta el",
+  "promoErr": "Error:",
+  "promoNotApplied": "no aplicado",
+  "promoReadErr": "Error de lectura.",
+  "promoCodesReadErr": "Error al leer los códigos.",
+  "hxPanelTitle": "Compartir resultado",
+  "hxStyle": "Estilo",
+  "hxFormat": "Formato",
+  "hxPhoto": "Foto",
+  "hxUploadPhoto": "Subir foto",
+  "hxFraming": "Encuadre",
+  "hxFillOpt": "Rellenar",
+  "hxWhole": "Completa",
+  "hxTeamColor": "Color del equipo",
+  "hxTexts": "Textos",
+  "hxResult": "Resultado",
+  "hxLabel": "Etiqueta",
+  "hxHome": "Local",
+  "hxAway": "Visitante",
+  "hxPosition": "Posición",
+  "hxTop": "Arriba",
+  "hxBottom": "Abajo",
+  "hxWriting": "Textos extra",
+  "hxCompLogo": "Logo liga",
+  "hxComp": "Competición",
+  "hxRound": "Jornada",
+  "hxScorers": "Goleadores",
+  "hxUploadLogo": "Subir logo",
+  "hxDownload": "Descargar imagen",
+  "hxNote": "La foto se queda solo en el teléfono y no va a la nube. Los goleadores solo aparecen en el formato Historia.",
+  "hxFmtStory": "Historia",
+  "hxFmtPost": "Post",
+  "hxFmtSquare": "Cuadrado",
+  "hxFmtWide": "Horiz.",
+  "hxWithPhoto": "foto",
+  "hxNoPhoto": "sin foto",
+  "hxSt1": "Portada",
+  "hxSt2": "Esencial",
+  "hxSt3": "Cursiva",
+  "hxSt4": "Cartel",
+  "hxSt5": "Camiseta",
+  "hxSt6": "Marca",
+  "hxSt7": "Foco",
+  "hxSt8": "Marcador",
+  "hxImgFinal": "Final del partido",
+  "hxImgFinalShort": "Final",
+  "hxImgFinalResult": "Resultado final",
+  "hxImgMatch": "PARTIDO",
+  "hxImgYourPhoto": "tu foto",
+  "hxForza": "#Vamos",
+  "hxImgFail": "No se pudo crear la imagen.",
+  "hxImgOffline": "Imagen no creada. Si no tienes conexión, inténtalo cuando vuelvas a estar conectado: la primera vez las fuentes tienen que llegar de internet.",
+  "hxPhotoReadErr": "No puedo leer esta foto. Prueba con otra imagen de la galería.",
+  "monthsShort": "ene,feb,mar,abr,may,jun,jul,ago,sept,oct,nov,dic"
+ },
+ "pt": {
+  "shareTitle": "Partilha",
+  "noConvocati": "Nenhum convocado",
+  "exportNeedInternet": "Exportação falhou: para criar PDF e Excel é necessária ligação à internet. Verifica e tenta novamente.",
+  "accountTitle": "Conta",
+  "accountName": "Nome",
+  "accountEmailLabel": "Email",
+  "accountTeam": "Equipa",
+  "accountTeamSoon": "Seleção entre várias equipas: em breve (planos Pro e Società).",
+  "accountChangeEmail": "Alterar email",
+  "accountChangePass": "Alterar palavra-passe",
+  "accountCurrentPass": "Palavra-passe atual",
+  "accountNewEmail": "Novo email",
+  "accountNewEmailConfirm": "Repete o novo email",
+  "accountCurrentEmail": "Email atual",
+  "accountPassWhyEmail": "Serve apenas para confirmar que és tu (por segurança). Não é o novo email.",
+  "accountNewPass": "Nova palavra-passe",
+  "accountNewPassConfirm": "Repete a nova palavra-passe",
+  "accountUpdateEmailBtn": "Atualizar email",
+  "accountUpdatePassBtn": "Atualizar palavra-passe",
+  "accountGoogleNote": "Sessão iniciada com o Google: gere email e palavra-passe na tua conta Google.",
+  "accEmailUpdated": "Email atualizado ✓",
+  "accPassUpdated": "Palavra-passe atualizada ✓",
+  "accEmailVerifySent": "Enviámos um link de confirmação para o novo endereço de email. Abre essa mensagem (vê também o spam) e clica no link: a alteração só fica ativa depois da confirmação.",
+  "accErrNeedPass": "Introduz a palavra-passe atual.",
+  "accErrNeedEmail": "Introduz o novo email.",
+  "accErrEmailMismatch": "Os dois emails não coincidem.",
+  "accErrPassShort": "A nova palavra-passe deve ter pelo menos 6 caracteres.",
+  "accErrPassMismatch": "As duas palavras-passe não coincidem.",
+  "accErrWrongPass": "Palavra-passe atual errada.",
+  "accErrEmailInUse": "Este email já está em uso.",
+  "accErrInvalidEmail": "Email inválido.",
+  "accErrRecentLogin": "Por segurança, termina a sessão e volta a entrar; depois tenta novamente.",
+  "accErrTooMany": "Demasiadas tentativas. Tenta mais tarde.",
+  "accErrGeneric": "Ocorreu um erro. Tenta novamente.",
+  "cloudSaving": "A guardar…",
+  "cloudSaved": "Guardado na nuvem",
+  "cloudError": "Não guardado online",
+  "cloudOffline": "Offline · guardado no dispositivo",
+  "liveUndoCard": "Anular cartão",
+  "liveUndoCardConfirm": "Anular este cartão? A estatística será corrigida e, se houver lugar, o jogador volta à pista.",
+  "trendPpSeason": "PP% época",
+  "trendPkSeason": "PK% época",
+  "trendSeasonShort": "época",
+  "trendNoPp": "nenhuma superioridade neste jogo",
+  "trendNoPk": "nenhuma inferioridade neste jogo",
+  "trendGoalsOnPp": "golos em",
+  "trendConcOnPk": "sofridos em",
+  "compAll": "Todas",
+  "compNone": "Sem competição",
+  "compMore": "Mais",
+  "compSeasonSummary": "Resumo da época",
+  "authEyebrowRegister": "Cria a tua conta",
+  "authTitleRegister": "Estás a um passo da pista.",
+  "authEyebrowLogin": "Bem-vindo de volta",
+  "authTitleLogin": "De volta à pista.",
+  "cloudFullMsg": "Espaço na nuvem esgotado: as últimas alterações estão guardadas apenas neste dispositivo. Remove ou substitui alguns emblemas (as imagens são o que ocupa mais espaço) e tenta novamente.",
+  "cloudNearFullMsg": "O espaço na nuvem está quase esgotado (",
+  "cloudNearFullMsg2": "Os emblemas são o que ocupa mais: se possível usa outros mais leves.",
+  "cloudConflictAsk": "Neste dispositivo há alterações feitas sem ligação, mas na nuvem há uma versão mais recente guardada noutro dispositivo. Carrega em OK para manter as alterações deste dispositivo, Cancelar para usar as da nuvem.",
+  "liveInProgress": "A DECORRER",
+  "liveBannerTitle": "Jogo a decorrer",
+  "liveBannerPartial": "resultado parcial",
+  "liveBoxTitle": "JOGO A DECORRER",
+  "liveBoxNote": "Resultado parcial · toca para ver os detalhes",
+  "shareViewAt": "às",
+  "shareViewYesterday": "ontem",
+  "lookTitle": "Aspeto",
+  "close": "Fechar",
+  "lookTheme": "Tema",
+  "lookAuto": "Automático",
+  "lookColor": "Cor",
+  "lookReset": "Voltar à cor da equipa",
+  "lookTeamColor": "Estás a usar a cor da equipa",
+  "lookNote": "Aplica-se só neste dispositivo. Não muda nada para o treinador nem para os outros.",
+  "shareViewRetry": "Tentar novamente",
+  "shareViewInvalid": "O link já não é válido",
+  "shareViewInvalidHint": "Pede o novo ao treinador.",
+  "shareViewOffline": "Sem ligação",
+  "shareViewOfflineHint": "Verifica a internet e tenta novamente.",
+  "shareViewTeam": "Estatísticas da equipa",
+  "shareViewSeason": "Estatísticas da época",
+  "shareViewReadOnly": "só leitura",
+  "shareViewEnter": "Entrar",
+  "shareViewPinHint": "O PIN é-te dado pelo treinador. Neste dispositivo só to pedimos da primeira vez.",
+  "shareViewPwdHint1": "A palavra-passe é-te dada pelo treinador.",
+  "shareViewPwdHint2": "Atenção a maiúsculas e minúsculas.",
+  "shareViewPwdHint3": "Neste dispositivo só ta pedimos da primeira vez.",
+  "shareViewOldBrowser": "Navegador não suportado",
+  "shareViewOldBrowserHint": "Abre o link com o Safari ou o Chrome atualizados.",
+  "shareViewWrongPwd": "Palavra-passe errada. Verifica maiúsculas e minúsculas.",
+  "shareViewWrongPin": "PIN errado. Tenta novamente.",
+  "shareViewBar": "Só leitura",
+  "shareViewUpdated": "atualizado",
+  "shareViewUpdShort": "atual.",
+  "shareViewMadeWith": "Estatísticas criadas com",
+  "shareErrRules": "Não é possível guardar o link: faltam as regras do Firebase para a partilha.",
+  "shareErrNet": "Não consigo atualizar o link. Verifica a ligação e tenta novamente.",
+  "shareErrSize": "Demasiados dados para o link (imagens muito pesadas?).",
+  "shareLogin": "Inicia sessão para usar o link de partilha.",
+  "loading": "A carregar…",
+  "sharePlanErr": "Não foi possível verificar o plano. Verifica a ligação.",
+  "shareLinkTitle": "Link só de leitura",
+  "shareLockText": "Mostra as estatísticas da época a jogadores, pais e staff, sem que possam alterar nada.",
+  "shareLockBtn": "Disponível com Pro e Società · Ver planos",
+  "shareSyncing": "A atualizar o link…",
+  "shareOffHint": "Quem o abre vê as estatísticas da época",
+  "shareOffHint2": "sem poder alterar nada. Não é preciso registar-se.",
+  "shareReactivate": "Reativar link",
+  "shareCreate": "＋ Criar link",
+  "shareReactHint": "Volta a ficar ativo o mesmo link de antes, com a mesma proteção.",
+  "shareCreateHint": "O link já é criado com um PIN, que podes remover quando quiseres.",
+  "shareOnHint": "Ativo · atualiza-se sozinho sempre que guardas.",
+  "shareCopy": "Copiar link",
+  "shareSend": "Partilhar",
+  "shareCopied": "Copiado",
+  "shareRetry": "Tentar novamente",
+  "shareProtTitle": "Proteção",
+  "shareProtHint": "Pedida só da primeira vez em cada telemóvel. Diz em voz alta ou envia numa mensagem à parte, não junto com o link.",
+  "shareProtType": "Tipo de proteção",
+  "sharePwdNew": "Nova palavra-passe",
+  "save": "Guardar",
+  "sharePwdRule1": "Pelo menos 6 caracteres.",
+  "sharePwdRule2": "Maiúsculas e minúsculas contam",
+  "sharePwdRule3": "“Versilia24” e “versilia24” são palavras-passe diferentes.",
+  "sharePwdHide": "Ocultar palavra-passe",
+  "sharePwdShow": "Mostrar palavra-passe",
+  "sharePwdChange": "Alterar",
+  "sharePinChange": "Alterar PIN",
+  "shareSee1": "Resumo, Jogos, Jogadores, Guarda-redes, Adversários e gráficos",
+  "shareSee2": "Filtro de competição e download de PDF, Excel e imagem do resultado",
+  "shareSee3a": "Só a época mais recente",
+  "shareSee3b": "Quando começas uma nova, passa automaticamente para essa",
+  "shareSee4": "Adicionar, alterar ou eliminar · Definições · Conta",
+  "shareLast": "Última atualização do link:",
+  "shareSeeTitle": "O que vê quem abre o link",
+  "shareRegen": "Gerar novo link",
+  "shareOff": "Desativar",
+  "shareRegenHint": "Gerar novo: o link antigo deixa de funcionar e tens de enviar o novo. Desativar: ninguém o pode abrir até o reativares.",
+  "shareCreating": "A criar o link…",
+  "shareOffAsk": "Desativar o link? Ninguém o poderá abrir até o reativares.",
+  "shareTurningOff": "A desativar o link…",
+  "shareRegenAsk": "Criar um link novo? O atual deixará de funcionar e terás de enviar o novo a todos.",
+  "shareToPinAsk": "Passar para PIN? A palavra-passe atual deixará de funcionar e será criado um PIN novo.",
+  "sharePwdBad": "A palavra-passe deve ter pelo menos 6 caracteres.",
+  "sharePinBad": "O PIN deve ter 4 algarismos.",
+  "shareMsg": "Estatísticas",
+  "menuGuide": "Como funciona",
+  "profileTitle": "Perfil",
+  "matchInfoTitle": "Informação do jogo",
+  "colorOrange": "Laranja",
+  "colorRed": "Vermelho",
+  "colorGreen": "Verde",
+  "colorBlue": "Azul",
+  "colorPurple": "Roxo",
+  "colorPink": "Rosa",
+  "liveDuration": "Duração de cada parte",
+  "minutesWord": "minutos",
+  "planTitle": "O teu plano",
+  "guideEyebrow": "Bem-vindo",
+  "guideTitle": "Hexa Sport em 3 passos",
+  "guideSub": "É assim que registas as estatísticas da tua equipa.",
+  "guideS1T": "Adiciona a tua equipa",
+  "guideS1D": "Em <b>Jogadores</b> e <b>Guarda-redes</b> adiciona os teus atletas.",
+  "guideS2T": "Regista os jogos",
+  "guideS2D": "Em <b>Jogos</b> crias um jogo e registas golos, assistências e mais.",
+  "guideS3T": "Vê os números",
+  "guideS3D": "No <b>Resumo</b> encontras classificações e estatísticas atualizadas.",
+  "guideNote": "Os dados guardam-se sozinhos na nuvem. Podes voltar a abrir este guia em <b>Menu → Como funciona</b>.",
+  "guideBtn": "Vamos começar",
+  "planExpires": "Expira a",
+  "planInDays": "daqui a {n} dias",
+  "planNoExpiry": "Sem data de fim",
+  "planCurrent": "Atual",
+  "planPerMonth": "/mês",
+  "planChange": "Mudar de plano",
+  "planWithPayments": "com os pagamentos",
+  "planPromoQ": "Tens um código promocional?",
+  "planPromoPh": "Introduz o código",
+  "planRedeem": "Resgatar",
+  "planNoRenew": "Não renovar",
+  "planLoginNeeded": "Inicia sessão para ver o teu plano.",
+  "planLoadErr": "Não foi possível carregar o plano.",
+  "promoEnterCode": "Introduz um código.",
+  "promoAuthErr": "Erro de acesso.",
+  "promoChecking": "A verificar…",
+  "promoInvalid": "Código inválido.",
+  "promoInactive": "Este código não está ativo.",
+  "promoExpired": "Este código expirou.",
+  "promoUsed": "Já usaste este código.",
+  "promoHigher": "Já tens o plano {cur} ativo: este código é para o plano {new}.",
+  "promoNoExpiry": "Já tens o plano {cur} sem data de fim.",
+  "promoApplied": "Código aplicado! Plano {plan} ativo",
+  "promoUntil": "até",
+  "promoErr": "Erro:",
+  "promoNotApplied": "não aplicado",
+  "promoReadErr": "Erro de leitura.",
+  "promoCodesReadErr": "Erro ao ler os códigos.",
+  "hxPanelTitle": "Partilhar resultado",
+  "hxStyle": "Estilo",
+  "hxFormat": "Formato",
+  "hxPhoto": "Foto",
+  "hxUploadPhoto": "Carregar foto",
+  "hxFraming": "Enquadramento",
+  "hxFillOpt": "Preencher",
+  "hxWhole": "Inteira",
+  "hxTeamColor": "Cor da equipa",
+  "hxTexts": "Textos",
+  "hxResult": "Resultado",
+  "hxLabel": "Etiqueta",
+  "hxHome": "Casa",
+  "hxAway": "Fora",
+  "hxPosition": "Posição",
+  "hxTop": "Em cima",
+  "hxBottom": "Em baixo",
+  "hxWriting": "Textos extra",
+  "hxCompLogo": "Logo liga",
+  "hxComp": "Competição",
+  "hxRound": "Jornada",
+  "hxScorers": "Marcadores",
+  "hxUploadLogo": "Carregar logótipo",
+  "hxDownload": "Descarregar imagem",
+  "hxNote": "A foto fica só no telemóvel e não vai para a nuvem. Os marcadores só aparecem no formato História.",
+  "hxFmtStory": "História",
+  "hxFmtPost": "Post",
+  "hxFmtSquare": "Quadrado",
+  "hxFmtWide": "Horiz.",
+  "hxWithPhoto": "foto",
+  "hxNoPhoto": "sem foto",
+  "hxSt1": "Primeira Página",
+  "hxSt2": "Essencial",
+  "hxSt3": "Cursivo",
+  "hxSt4": "Cartaz",
+  "hxSt5": "Camisola",
+  "hxSt6": "Marca",
+  "hxSt7": "Holofote",
+  "hxSt8": "Placar",
+  "hxImgFinal": "Final do jogo",
+  "hxImgFinalShort": "Final",
+  "hxImgFinalResult": "Resultado final",
+  "hxImgMatch": "JOGO",
+  "hxImgYourPhoto": "a tua foto",
+  "hxForza": "#Força",
+  "hxImgFail": "Não foi possível criar a imagem.",
+  "hxImgOffline": "Imagem não criada. Se estiveres offline, tenta quando voltares a ter ligação: da primeira vez as fontes têm de vir da internet.",
+  "hxPhotoReadErr": "Não consigo ler esta foto. Experimenta outra imagem da galeria.",
+  "monthsShort": "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez"
+ },
+ "fr": {
+  "shareTitle": "Partage",
+  "noConvocati": "Aucun joueur convoqué",
+  "exportNeedInternet": "Échec de l’export : pour créer les PDF et Excel, il faut une connexion internet. Vérifie-la et réessaie.",
+  "accountTitle": "Compte",
+  "accountName": "Nom",
+  "accountEmailLabel": "Email",
+  "accountTeam": "Équipe",
+  "accountTeamSoon": "Choix entre plusieurs équipes : bientôt disponible (formules Pro et Società).",
+  "accountChangeEmail": "Modifier l’email",
+  "accountChangePass": "Modifier le mot de passe",
+  "accountCurrentPass": "Mot de passe actuel",
+  "accountNewEmail": "Nouvel email",
+  "accountNewEmailConfirm": "Répète le nouvel email",
+  "accountCurrentEmail": "Email actuel",
+  "accountPassWhyEmail": "Sert uniquement à confirmer que c’est bien toi (par sécurité). Ce n’est pas le nouvel email.",
+  "accountNewPass": "Nouveau mot de passe",
+  "accountNewPassConfirm": "Répète le nouveau mot de passe",
+  "accountUpdateEmailBtn": "Mettre à jour l’email",
+  "accountUpdatePassBtn": "Mettre à jour le mot de passe",
+  "accountGoogleNote": "Connecté avec Google : gère l’email et le mot de passe depuis ton compte Google.",
+  "accEmailUpdated": "Email mis à jour ✓",
+  "accPassUpdated": "Mot de passe mis à jour ✓",
+  "accEmailVerifySent": "Nous t’avons envoyé un lien de confirmation à la nouvelle adresse email. Ouvre ce message (vérifie aussi les spams) et clique sur le lien : le changement ne sera actif qu’après confirmation.",
+  "accErrNeedPass": "Saisis ton mot de passe actuel.",
+  "accErrNeedEmail": "Saisis le nouvel email.",
+  "accErrEmailMismatch": "Les deux emails ne correspondent pas.",
+  "accErrPassShort": "Le nouveau mot de passe doit contenir au moins 6 caractères.",
+  "accErrPassMismatch": "Les deux mots de passe ne correspondent pas.",
+  "accErrWrongPass": "Mot de passe actuel incorrect.",
+  "accErrEmailInUse": "Cet email est déjà utilisé.",
+  "accErrInvalidEmail": "Email non valide.",
+  "accErrRecentLogin": "Par sécurité, déconnecte-toi puis reconnecte-toi, et réessaie.",
+  "accErrTooMany": "Trop de tentatives. Réessaie plus tard.",
+  "accErrGeneric": "Une erreur s’est produite. Réessaie.",
+  "cloudSaving": "Enregistrement…",
+  "cloudSaved": "Enregistré dans le cloud",
+  "cloudError": "Non enregistré en ligne",
+  "cloudOffline": "Hors ligne · enregistré sur l’appareil",
+  "liveUndoCard": "Annuler le carton",
+  "liveUndoCardConfirm": "Annuler ce carton ? La statistique sera corrigée et, s’il y a de la place, le joueur revient sur la piste.",
+  "trendPpSeason": "PP% saison",
+  "trendPkSeason": "PK% saison",
+  "trendSeasonShort": "saison",
+  "trendNoPp": "aucune supériorité dans ce match",
+  "trendNoPk": "aucune infériorité dans ce match",
+  "trendGoalsOnPp": "buts sur",
+  "trendConcOnPk": "encaissés sur",
+  "compAll": "Toutes",
+  "compNone": "Sans compétition",
+  "compMore": "Autres",
+  "compSeasonSummary": "Résumé de la saison",
+  "authEyebrowRegister": "Crée ton compte",
+  "authTitleRegister": "Tu es à un pas de la piste.",
+  "authEyebrowLogin": "Bon retour",
+  "authTitleLogin": "De retour sur la piste.",
+  "cloudFullMsg": "Espace cloud plein : tes dernières modifications sont enregistrées uniquement sur cet appareil. Supprime ou remplace quelques logos (ce sont les images qui prennent le plus de place) et réessaie.",
+  "cloudNearFullMsg": "L’espace cloud est presque plein (",
+  "cloudNearFullMsg2": "Les logos prennent le plus de place : si possible, utilise des images plus légères.",
+  "cloudConflictAsk": "Cet appareil a des modifications faites hors connexion, mais le cloud contient une version plus récente enregistrée depuis un autre appareil. Appuie sur OK pour garder les modifications de cet appareil, Annuler pour utiliser celles du cloud.",
+  "liveInProgress": "EN COURS",
+  "liveBannerTitle": "Match en cours",
+  "liveBannerPartial": "score provisoire",
+  "liveBoxTitle": "MATCH EN COURS",
+  "liveBoxNote": "Score provisoire · touche pour les détails",
+  "shareViewAt": "à",
+  "shareViewYesterday": "hier",
+  "lookTitle": "Apparence",
+  "close": "Fermer",
+  "lookTheme": "Thème",
+  "lookAuto": "Automatique",
+  "lookColor": "Couleur",
+  "lookReset": "Revenir à la couleur de l’équipe",
+  "lookTeamColor": "Tu utilises la couleur de l’équipe",
+  "lookNote": "S’applique uniquement sur cet appareil. Rien ne change pour l’entraîneur ni pour les autres.",
+  "shareViewRetry": "Réessayer",
+  "shareViewInvalid": "Lien plus valide",
+  "shareViewInvalidHint": "Demande le nouveau à l’entraîneur.",
+  "shareViewOffline": "Pas de connexion",
+  "shareViewOfflineHint": "Vérifie ta connexion et réessaie.",
+  "shareViewTeam": "Statistiques de l’équipe",
+  "shareViewSeason": "Statistiques de la saison",
+  "shareViewReadOnly": "lecture seule",
+  "shareViewEnter": "Entrer",
+  "shareViewPinHint": "C’est l’entraîneur qui te donne le PIN. Sur cet appareil, on te le demande seulement la première fois.",
+  "shareViewPwdHint1": "C’est l’entraîneur qui te donne le mot de passe.",
+  "shareViewPwdHint2": "Attention aux majuscules et minuscules.",
+  "shareViewPwdHint3": "Sur cet appareil, on te le demande seulement la première fois.",
+  "shareViewOldBrowser": "Navigateur non pris en charge",
+  "shareViewOldBrowserHint": "Ouvre le lien avec Safari ou Chrome à jour.",
+  "shareViewWrongPwd": "Mot de passe incorrect. Vérifie les majuscules et minuscules.",
+  "shareViewWrongPin": "PIN incorrect. Réessaie.",
+  "shareViewBar": "Lecture seule",
+  "shareViewUpdated": "mis à jour",
+  "shareViewUpdShort": "màj",
+  "shareViewMadeWith": "Statistiques créées avec",
+  "shareErrRules": "Impossible d’enregistrer le lien : les règles Firebase de partage sont manquantes.",
+  "shareErrNet": "Impossible de mettre à jour le lien. Vérifie ta connexion et réessaie.",
+  "shareErrSize": "Trop de données pour le lien (images très lourdes ?).",
+  "shareLogin": "Connecte-toi pour utiliser le lien de partage.",
+  "loading": "Chargement…",
+  "sharePlanErr": "Impossible de vérifier la formule. Vérifie ta connexion.",
+  "shareLinkTitle": "Lien en lecture seule",
+  "shareLockText": "Montre les statistiques de la saison aux joueurs, parents et staff, sans qu’ils puissent rien modifier.",
+  "shareLockBtn": "Disponible avec Pro et Società · Voir les formules",
+  "shareSyncing": "Mise à jour du lien…",
+  "shareOffHint": "Qui l’ouvre voit les statistiques de la saison",
+  "shareOffHint2": "sans pouvoir rien modifier. Pas besoin de s’inscrire.",
+  "shareReactivate": "Réactiver le lien",
+  "shareCreate": "＋ Créer le lien",
+  "shareReactHint": "Le même lien qu’avant redevient actif, avec la même protection.",
+  "shareCreateHint": "Le lien est créé avec un PIN, que tu peux retirer quand tu veux.",
+  "shareOnHint": "Actif · se met à jour tout seul à chaque enregistrement.",
+  "shareCopy": "Copier le lien",
+  "shareSend": "Partager",
+  "shareCopied": "Copié",
+  "shareRetry": "Réessayer",
+  "shareProtTitle": "Protection",
+  "shareProtHint": "Demandée seulement la première fois sur chaque téléphone. Dis-la de vive voix ou envoie-la dans un message séparé, pas avec le lien.",
+  "shareProtType": "Type de protection",
+  "sharePwdNew": "Nouveau mot de passe",
+  "save": "Enregistrer",
+  "sharePwdRule1": "Au moins 6 caractères.",
+  "sharePwdRule2": "Majuscules et minuscules comptent",
+  "sharePwdRule3": "« Versilia24 » et « versilia24 » sont des mots de passe différents.",
+  "sharePwdHide": "Masquer le mot de passe",
+  "sharePwdShow": "Afficher le mot de passe",
+  "sharePwdChange": "Modifier",
+  "sharePinChange": "Modifier le PIN",
+  "shareSee1": "Résumé, Matchs, Joueurs, Gardiens, Adversaires et graphiques",
+  "shareSee2": "Filtre de compétition et téléchargement des PDF, Excel et image du résultat",
+  "shareSee3a": "Seulement la saison la plus récente",
+  "shareSee3b": "Quand tu en commences une nouvelle, il passe automatiquement à celle-ci",
+  "shareSee4": "Ajouter, modifier ou supprimer · Paramètres · Compte",
+  "shareLast": "Dernière mise à jour du lien :",
+  "shareSeeTitle": "Ce que voit qui ouvre le lien",
+  "shareRegen": "Régénérer le lien",
+  "shareOff": "Désactiver",
+  "shareRegenHint": "Régénérer : l’ancien lien ne fonctionne plus et tu dois envoyer le nouveau. Désactiver : personne ne peut l’ouvrir tant que tu ne le réactives pas.",
+  "shareCreating": "Création du lien…",
+  "shareOffAsk": "Désactiver le lien ? Personne ne pourra l’ouvrir tant que tu ne le réactives pas.",
+  "shareTurningOff": "Désactivation du lien…",
+  "shareRegenAsk": "Créer un nouveau lien ? L’actuel ne fonctionnera plus et tu devras envoyer le nouveau à tout le monde.",
+  "shareToPinAsk": "Passer au PIN ? Le mot de passe actuel ne fonctionnera plus et un nouveau PIN sera créé.",
+  "sharePwdBad": "Le mot de passe doit contenir au moins 6 caractères.",
+  "sharePinBad": "Le PIN doit comporter 4 chiffres.",
+  "shareMsg": "Statistiques",
+  "menuGuide": "Comment ça marche",
+  "profileTitle": "Profil",
+  "matchInfoTitle": "Infos du match",
+  "colorOrange": "Orange",
+  "colorRed": "Rouge",
+  "colorGreen": "Vert",
+  "colorBlue": "Bleu",
+  "colorPurple": "Violet",
+  "colorPink": "Rose",
+  "liveDuration": "Durée d’une mi-temps",
+  "minutesWord": "minutes",
+  "planTitle": "Ta formule",
+  "guideEyebrow": "Bienvenue",
+  "guideTitle": "Hexa Sport en 3 étapes",
+  "guideSub": "Voici comment tenir les statistiques de ton équipe.",
+  "guideS1T": "Ajoute ton équipe",
+  "guideS1D": "Dans <b>Joueurs</b> et <b>Gardiens</b>, ajoute tes athlètes.",
+  "guideS2T": "Enregistre les matchs",
+  "guideS2D": "Dans <b>Matchs</b>, tu crées un match et notes buts, passes décisives et plus.",
+  "guideS3T": "Regarde les chiffres",
+  "guideS3D": "Dans <b>Résumé</b>, tu trouves classements et statistiques à jour.",
+  "guideNote": "Les données s’enregistrent toutes seules dans le cloud. Tu peux rouvrir ce guide depuis <b>Menu → Comment ça marche</b>.",
+  "guideBtn": "C’est parti",
+  "planExpires": "Expire le",
+  "planInDays": "dans {n} jours",
+  "planNoExpiry": "Sans échéance",
+  "planCurrent": "Actuel",
+  "planPerMonth": "/mois",
+  "planChange": "Changer de formule",
+  "planWithPayments": "avec les paiements",
+  "planPromoQ": "Tu as un code promo ?",
+  "planPromoPh": "Saisis le code",
+  "planRedeem": "Utiliser",
+  "planNoRenew": "Ne pas renouveler",
+  "planLoginNeeded": "Connecte-toi pour voir ta formule.",
+  "planLoadErr": "Impossible de charger la formule.",
+  "promoEnterCode": "Saisis un code.",
+  "promoAuthErr": "Erreur de connexion.",
+  "promoChecking": "Vérification…",
+  "promoInvalid": "Code non valide.",
+  "promoInactive": "Ce code n’est pas actif.",
+  "promoExpired": "Ce code a expiré.",
+  "promoUsed": "Tu as déjà utilisé ce code.",
+  "promoHigher": "Tu as déjà la formule {cur} active : ce code est pour la formule {new}.",
+  "promoNoExpiry": "Tu as déjà la formule {cur} sans échéance.",
+  "promoApplied": "Code appliqué ! Formule {plan} active",
+  "promoUntil": "jusqu’au",
+  "promoErr": "Erreur :",
+  "promoNotApplied": "non appliqué",
+  "promoReadErr": "Erreur de lecture.",
+  "promoCodesReadErr": "Erreur de lecture des codes.",
+  "hxPanelTitle": "Partager le résultat",
+  "hxStyle": "Style",
+  "hxFormat": "Format",
+  "hxPhoto": "Photo",
+  "hxUploadPhoto": "Ajouter une photo",
+  "hxFraming": "Cadrage",
+  "hxFillOpt": "Remplir",
+  "hxWhole": "Entière",
+  "hxTeamColor": "Couleur de l’équipe",
+  "hxTexts": "Textes",
+  "hxResult": "Score",
+  "hxLabel": "Étiquette",
+  "hxHome": "Domicile",
+  "hxAway": "Extérieur",
+  "hxPosition": "Position",
+  "hxTop": "En haut",
+  "hxBottom": "En bas",
+  "hxWriting": "Mentions",
+  "hxCompLogo": "Logo ligue",
+  "hxComp": "Compétition",
+  "hxRound": "Journée",
+  "hxScorers": "Buteurs",
+  "hxUploadLogo": "Ajouter le logo",
+  "hxDownload": "Télécharger l’image",
+  "hxNote": "La photo reste uniquement sur ton téléphone et ne va pas dans le cloud. Les buteurs n’apparaissent que dans le format Story.",
+  "hxFmtStory": "Story",
+  "hxFmtPost": "Post",
+  "hxFmtSquare": "Carré",
+  "hxFmtWide": "Horiz.",
+  "hxWithPhoto": "photo",
+  "hxNoPhoto": "sans photo",
+  "hxSt1": "La Une",
+  "hxSt2": "Essentiel",
+  "hxSt3": "Cursive",
+  "hxSt4": "Affiche",
+  "hxSt5": "Maillot",
+  "hxSt6": "Marque",
+  "hxSt7": "Projecteur",
+  "hxSt8": "Tableau",
+  "hxImgFinal": "Fin du match",
+  "hxImgFinalShort": "Final",
+  "hxImgFinalResult": "Score final",
+  "hxImgMatch": "MATCH",
+  "hxImgYourPhoto": "ta photo",
+  "hxForza": "#Allez",
+  "hxImgFail": "Impossible de créer l’image.",
+  "hxImgOffline": "Image non créée. Si tu es hors ligne, réessaie une fois reconnecté : la première fois, les polices doivent venir d’internet.",
+  "hxPhotoReadErr": "Impossible de lire cette photo. Essaie une autre image de ta galerie.",
+  "monthsShort": "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc."
+ },
+ "de": {
+  "shareTitle": "Teilen",
+  "noConvocati": "Keine Spieler nominiert",
+  "exportNeedInternet": "Export fehlgeschlagen: Für PDF und Excel wird eine Internetverbindung benötigt. Prüfe sie und versuche es erneut.",
+  "accountTitle": "Konto",
+  "accountName": "Name",
+  "accountEmailLabel": "E-Mail",
+  "accountTeam": "Team",
+  "accountTeamSoon": "Auswahl zwischen mehreren Teams: demnächst (Tarife Pro und Società).",
+  "accountChangeEmail": "E-Mail ändern",
+  "accountChangePass": "Passwort ändern",
+  "accountCurrentPass": "Aktuelles Passwort",
+  "accountNewEmail": "Neue E-Mail",
+  "accountNewEmailConfirm": "Neue E-Mail wiederholen",
+  "accountCurrentEmail": "Aktuelle E-Mail",
+  "accountPassWhyEmail": "Dient nur zur Bestätigung, dass du es bist (Sicherheit). Es ist nicht die neue E-Mail.",
+  "accountNewPass": "Neues Passwort",
+  "accountNewPassConfirm": "Neues Passwort wiederholen",
+  "accountUpdateEmailBtn": "E-Mail aktualisieren",
+  "accountUpdatePassBtn": "Passwort aktualisieren",
+  "accountGoogleNote": "Mit Google angemeldet: Verwalte E-Mail und Passwort in deinem Google-Konto.",
+  "accEmailUpdated": "E-Mail aktualisiert ✓",
+  "accPassUpdated": "Passwort aktualisiert ✓",
+  "accEmailVerifySent": "Wir haben dir einen Bestätigungslink an die neue E-Mail-Adresse geschickt. Öffne die Nachricht (schau auch im Spam nach) und tippe auf den Link: Die Änderung gilt erst nach der Bestätigung.",
+  "accErrNeedPass": "Gib dein aktuelles Passwort ein.",
+  "accErrNeedEmail": "Gib die neue E-Mail ein.",
+  "accErrEmailMismatch": "Die beiden E-Mails stimmen nicht überein.",
+  "accErrPassShort": "Das neue Passwort muss mindestens 6 Zeichen haben.",
+  "accErrPassMismatch": "Die beiden Passwörter stimmen nicht überein.",
+  "accErrWrongPass": "Aktuelles Passwort falsch.",
+  "accErrEmailInUse": "Diese E-Mail wird bereits verwendet.",
+  "accErrInvalidEmail": "Ungültige E-Mail.",
+  "accErrRecentLogin": "Melde dich aus Sicherheitsgründen ab und wieder an und versuche es dann erneut.",
+  "accErrTooMany": "Zu viele Versuche. Versuche es später erneut.",
+  "accErrGeneric": "Es ist ein Fehler aufgetreten. Versuche es erneut.",
+  "cloudSaving": "Wird gespeichert…",
+  "cloudSaved": "In der Cloud gespeichert",
+  "cloudError": "Nicht online gespeichert",
+  "cloudOffline": "Offline · auf dem Gerät gespeichert",
+  "liveUndoCard": "Karte zurücknehmen",
+  "liveUndoCardConfirm": "Diese Karte zurücknehmen? Die Statistik wird korrigiert und, wenn Platz ist, kehrt der Spieler aufs Feld zurück.",
+  "trendPpSeason": "PP% Saison",
+  "trendPkSeason": "PK% Saison",
+  "trendSeasonShort": "Saison",
+  "trendNoPp": "keine Überzahl in diesem Spiel",
+  "trendNoPk": "keine Unterzahl in diesem Spiel",
+  "trendGoalsOnPp": "Tore in",
+  "trendConcOnPk": "Gegentore in",
+  "compAll": "Alle",
+  "compNone": "Ohne Wettbewerb",
+  "compMore": "Weitere",
+  "compSeasonSummary": "Saisonübersicht",
+  "authEyebrowRegister": "Erstelle dein Konto",
+  "authTitleRegister": "Nur noch ein Schritt bis aufs Feld.",
+  "authEyebrowLogin": "Willkommen zurück",
+  "authTitleLogin": "Zurück auf dem Feld.",
+  "cloudFullMsg": "Cloud-Speicher voll: Deine letzten Änderungen sind nur auf diesem Gerät gespeichert. Entferne oder ersetze ein paar Wappen (Bilder brauchen am meisten Platz) und versuche es erneut.",
+  "cloudNearFullMsg": "Der Cloud-Speicher ist fast voll (",
+  "cloudNearFullMsg2": "Wappen brauchen am meisten Platz: Verwende wenn möglich kleinere Bilder.",
+  "cloudConflictAsk": "Auf diesem Gerät gibt es offline gemachte Änderungen, aber in der Cloud liegt eine neuere Version von einem anderen Gerät. Tippe auf OK, um die Änderungen dieses Geräts zu behalten, oder auf Abbrechen, um die Cloud-Version zu verwenden.",
+  "liveInProgress": "LÄUFT",
+  "liveBannerTitle": "Spiel läuft",
+  "liveBannerPartial": "Zwischenstand",
+  "liveBoxTitle": "SPIEL LÄUFT",
+  "liveBoxNote": "Zwischenstand · tippen für Details",
+  "shareViewAt": "um",
+  "shareViewYesterday": "gestern",
+  "lookTitle": "Darstellung",
+  "close": "Schließen",
+  "lookTheme": "Design",
+  "lookAuto": "Automatisch",
+  "lookColor": "Farbe",
+  "lookReset": "Zurück zur Teamfarbe",
+  "lookTeamColor": "Du verwendest die Teamfarbe",
+  "lookNote": "Gilt nur auf diesem Gerät. Für den Trainer und alle anderen ändert sich nichts.",
+  "shareViewRetry": "Erneut versuchen",
+  "shareViewInvalid": "Link nicht mehr gültig",
+  "shareViewInvalidHint": "Frag den Trainer nach dem neuen Link.",
+  "shareViewOffline": "Keine Verbindung",
+  "shareViewOfflineHint": "Prüfe deine Internetverbindung und versuche es erneut.",
+  "shareViewTeam": "Teamstatistiken",
+  "shareViewSeason": "Saisonstatistiken",
+  "shareViewReadOnly": "nur Ansicht",
+  "shareViewEnter": "Öffnen",
+  "shareViewPinHint": "Den PIN bekommst du vom Trainer. Auf diesem Gerät fragen wir nur beim ersten Mal danach.",
+  "shareViewPwdHint1": "Das Passwort bekommst du vom Trainer.",
+  "shareViewPwdHint2": "Achte auf Groß- und Kleinschreibung.",
+  "shareViewPwdHint3": "Auf diesem Gerät fragen wir nur beim ersten Mal danach.",
+  "shareViewOldBrowser": "Browser nicht unterstützt",
+  "shareViewOldBrowserHint": "Öffne den Link mit einem aktuellen Safari oder Chrome.",
+  "shareViewWrongPwd": "Falsches Passwort. Achte auf Groß- und Kleinschreibung.",
+  "shareViewWrongPin": "Falscher PIN. Versuche es erneut.",
+  "shareViewBar": "Nur Ansicht",
+  "shareViewUpdated": "aktualisiert",
+  "shareViewUpdShort": "akt.",
+  "shareViewMadeWith": "Statistiken erstellt mit",
+  "shareErrRules": "Der Link kann nicht gespeichert werden: Die Firebase-Regeln zum Teilen fehlen.",
+  "shareErrNet": "Der Link kann nicht aktualisiert werden. Prüfe deine Verbindung und versuche es erneut.",
+  "shareErrSize": "Zu viele Daten für den Link (sehr große Bilder?).",
+  "shareLogin": "Melde dich an, um den Freigabe-Link zu verwenden.",
+  "loading": "Wird geladen…",
+  "sharePlanErr": "Tarif konnte nicht geprüft werden. Prüfe deine Verbindung.",
+  "shareLinkTitle": "Link nur zum Ansehen",
+  "shareLockText": "Zeig Spielern, Eltern und Staff die Saisonstatistiken, ohne dass sie etwas ändern können.",
+  "shareLockBtn": "Verfügbar mit Pro und Società · Tarife ansehen",
+  "shareSyncing": "Link wird aktualisiert…",
+  "shareOffHint": "Wer ihn öffnet, sieht die Statistiken der Saison",
+  "shareOffHint2": "ohne etwas ändern zu können. Keine Registrierung nötig.",
+  "shareReactivate": "Link wieder aktivieren",
+  "shareCreate": "＋ Link erstellen",
+  "shareReactHint": "Derselbe Link wie vorher wird wieder aktiv, mit demselben Schutz.",
+  "shareCreateHint": "Der Link wird mit einem PIN erstellt, den du jederzeit entfernen kannst.",
+  "shareOnHint": "Aktiv · aktualisiert sich bei jedem Speichern von selbst.",
+  "shareCopy": "Link kopieren",
+  "shareSend": "Teilen",
+  "shareCopied": "Kopiert",
+  "shareRetry": "Erneut versuchen",
+  "shareProtTitle": "Schutz",
+  "shareProtHint": "Wird auf jedem Handy nur beim ersten Mal abgefragt. Sag sie persönlich oder schick sie in einer eigenen Nachricht, nicht zusammen mit dem Link.",
+  "shareProtType": "Schutzart",
+  "sharePwdNew": "Neues Passwort",
+  "save": "Speichern",
+  "sharePwdRule1": "Mindestens 6 Zeichen.",
+  "sharePwdRule2": "Groß- und Kleinschreibung zählt",
+  "sharePwdRule3": "„Versilia24“ und „versilia24“ sind verschiedene Passwörter.",
+  "sharePwdHide": "Passwort ausblenden",
+  "sharePwdShow": "Passwort anzeigen",
+  "sharePwdChange": "Ändern",
+  "sharePinChange": "PIN ändern",
+  "shareSee1": "Übersicht, Spiele, Spieler, Torhüter, Gegner und Diagramme",
+  "shareSee2": "Wettbewerbsfilter und Download von PDF, Excel und Ergebnisbild",
+  "shareSee3a": "Nur die aktuellste Saison",
+  "shareSee3b": "Wenn du eine neue beginnst, wechselt er automatisch dorthin",
+  "shareSee4": "Hinzufügen, Bearbeiten oder Löschen · Einstellungen · Konto",
+  "shareLast": "Letzte Aktualisierung des Links:",
+  "shareSeeTitle": "Was sieht, wer den Link öffnet",
+  "shareRegen": "Link neu erstellen",
+  "shareOff": "Deaktivieren",
+  "shareRegenHint": "Neu erstellen: Der alte Link funktioniert nicht mehr und du musst den neuen schicken. Deaktivieren: Niemand kann ihn öffnen, bis du ihn wieder aktivierst.",
+  "shareCreating": "Link wird erstellt…",
+  "shareOffAsk": "Link deaktivieren? Niemand kann ihn öffnen, bis du ihn wieder aktivierst.",
+  "shareTurningOff": "Link wird deaktiviert…",
+  "shareRegenAsk": "Neuen Link erstellen? Der aktuelle funktioniert dann nicht mehr und du musst allen den neuen schicken.",
+  "shareToPinAsk": "Zum PIN wechseln? Das aktuelle Passwort funktioniert dann nicht mehr und ein neuer PIN wird erstellt.",
+  "sharePwdBad": "Das Passwort muss mindestens 6 Zeichen haben.",
+  "sharePinBad": "Der PIN muss 4 Ziffern haben.",
+  "shareMsg": "Statistiken",
+  "menuGuide": "So funktioniert’s",
+  "profileTitle": "Profil",
+  "matchInfoTitle": "Spielinfo",
+  "colorOrange": "Orange",
+  "colorRed": "Rot",
+  "colorGreen": "Grün",
+  "colorBlue": "Blau",
+  "colorPurple": "Lila",
+  "colorPink": "Rosa",
+  "liveDuration": "Dauer einer Halbzeit",
+  "minutesWord": "Minuten",
+  "planTitle": "Dein Tarif",
+  "guideEyebrow": "Willkommen",
+  "guideTitle": "Hexa Sport in 3 Schritten",
+  "guideSub": "So führst du die Statistiken deines Teams.",
+  "guideS1T": "Füge dein Team hinzu",
+  "guideS1D": "Unter <b>Spieler</b> und <b>Torhüter</b> trägst du deine Sportler ein.",
+  "guideS2T": "Erfasse die Spiele",
+  "guideS2D": "Unter <b>Spiele</b> legst du ein Spiel an und erfasst Tore, Vorlagen und mehr.",
+  "guideS3T": "Sieh dir die Zahlen an",
+  "guideS3D": "In der <b>Übersicht</b> findest du aktuelle Ranglisten und Statistiken.",
+  "guideNote": "Die Daten werden automatisch in der Cloud gespeichert. Du kannst diese Anleitung über <b>Menü → So funktioniert’s</b> erneut öffnen.",
+  "guideBtn": "Los geht’s",
+  "planExpires": "Läuft ab am",
+  "planInDays": "in {n} Tagen",
+  "planNoExpiry": "Ohne Ablauf",
+  "planCurrent": "Aktuell",
+  "planPerMonth": "/Monat",
+  "planChange": "Tarif wechseln",
+  "planWithPayments": "mit Zahlungen",
+  "planPromoQ": "Hast du einen Promo-Code?",
+  "planPromoPh": "Code eingeben",
+  "planRedeem": "Einlösen",
+  "planNoRenew": "Nicht verlängern",
+  "planLoginNeeded": "Melde dich an, um deinen Tarif zu sehen.",
+  "planLoadErr": "Tarif konnte nicht geladen werden.",
+  "promoEnterCode": "Gib einen Code ein.",
+  "promoAuthErr": "Anmeldefehler.",
+  "promoChecking": "Wird geprüft…",
+  "promoInvalid": "Ungültiger Code.",
+  "promoInactive": "Dieser Code ist nicht aktiv.",
+  "promoExpired": "Dieser Code ist abgelaufen.",
+  "promoUsed": "Du hast diesen Code bereits verwendet.",
+  "promoHigher": "Du hast bereits den Tarif {cur} aktiv: Dieser Code gilt für den Tarif {new}.",
+  "promoNoExpiry": "Du hast bereits den Tarif {cur} ohne Ablauf.",
+  "promoApplied": "Code eingelöst! Tarif {plan} aktiv",
+  "promoUntil": "bis",
+  "promoErr": "Fehler:",
+  "promoNotApplied": "nicht angewendet",
+  "promoReadErr": "Lesefehler.",
+  "promoCodesReadErr": "Fehler beim Lesen der Codes.",
+  "hxPanelTitle": "Ergebnis teilen",
+  "hxStyle": "Stil",
+  "hxFormat": "Format",
+  "hxPhoto": "Foto",
+  "hxUploadPhoto": "Foto hochladen",
+  "hxFraming": "Ausschnitt",
+  "hxFillOpt": "Füllen",
+  "hxWhole": "Ganz",
+  "hxTeamColor": "Teamfarbe",
+  "hxTexts": "Texte",
+  "hxResult": "Ergebnis",
+  "hxLabel": "Beschriftung",
+  "hxHome": "Heim",
+  "hxAway": "Gast",
+  "hxPosition": "Position",
+  "hxTop": "Oben",
+  "hxBottom": "Unten",
+  "hxWriting": "Zusätze",
+  "hxCompLogo": "Liga-Logo",
+  "hxComp": "Wettbewerb",
+  "hxRound": "Spieltag",
+  "hxScorers": "Torschützen",
+  "hxUploadLogo": "Logo hochladen",
+  "hxDownload": "Bild herunterladen",
+  "hxNote": "Das Foto bleibt nur auf dem Handy und geht nicht in die Cloud. Die Torschützen erscheinen nur im Format Story.",
+  "hxFmtStory": "Story",
+  "hxFmtPost": "Post",
+  "hxFmtSquare": "Quadrat",
+  "hxFmtWide": "Quer",
+  "hxWithPhoto": "Foto",
+  "hxNoPhoto": "ohne Foto",
+  "hxSt1": "Titelseite",
+  "hxSt2": "Essenziell",
+  "hxSt3": "Schreibschrift",
+  "hxSt4": "Plakat",
+  "hxSt5": "Trikot",
+  "hxSt6": "Marke",
+  "hxSt7": "Scheinwerfer",
+  "hxSt8": "Anzeigetafel",
+  "hxImgFinal": "Spielende",
+  "hxImgFinalShort": "Endstand",
+  "hxImgFinalResult": "Endergebnis",
+  "hxImgMatch": "SPIEL",
+  "hxImgYourPhoto": "dein Foto",
+  "hxForza": "#Hopp",
+  "hxImgFail": "Bild konnte nicht erstellt werden.",
+  "hxImgOffline": "Bild nicht erstellt. Wenn du offline bist, versuche es erneut, sobald du wieder online bist: Beim ersten Mal müssen die Schriften aus dem Internet geladen werden.",
+  "hxPhotoReadErr": "Dieses Foto kann nicht gelesen werden. Versuche ein anderes Bild aus der Galerie.",
+  "monthsShort": "Jan.,Feb.,März,Apr.,Mai,Juni,Juli,Aug.,Sept.,Okt.,Nov.,Dez."
+ }
+};
+  Object.keys(X).forEach(function(l){ if (!I18N[l]) return; Object.keys(X[l]).forEach(function(k){ I18N[l][k] = X[l][k]; }); });
+})();
+
 var currentLang = 'it';
 try {
   if (typeof window.localStorage !== 'undefined') {
@@ -5329,6 +6682,13 @@ function t(key) {
   var dict = I18N[currentLang] || I18N.it;
   return dict[key] !== undefined ? dict[key] : (I18N.it[key] || key);
 }
+// t() con testo di riserva (se la chiave non esiste) e segnaposto {nome}
+function tx(key, fb, vars) {
+  var v = t(key); if (!v || v === key) v = fb;
+  if (vars) Object.keys(vars).forEach(function(k){ v = String(v).split('{' + k + '}').join(vars[k]); });
+  return v;
+}
+function hxLocale() { return ({ it: 'it-IT', en: 'en-GB', es: 'es-ES', pt: 'pt-PT', fr: 'fr-FR', de: 'de-DE' })[currentLang] || 'it-IT'; }
 
 function applyTranslations() {
   var els = document.querySelectorAll('[data-i18n]');
@@ -5336,6 +6696,12 @@ function applyTranslations() {
     var key = els[i].getAttribute('data-i18n');
     els[i].textContent = t(key);
   }
+  var htEls = document.querySelectorAll('[data-i18n-html]');
+  for (var h = 0; h < htEls.length; h++) htEls[h].innerHTML = t(htEls[h].getAttribute('data-i18n-html'));
+  var tiEls = document.querySelectorAll('[data-i18n-title]');
+  for (var q = 0; q < tiEls.length; q++) tiEls[q].setAttribute('title', t(tiEls[q].getAttribute('data-i18n-title')));
+  var durOpts = document.querySelectorAll('#live-start-duration option');
+  for (var o = 0; o < durOpts.length; o++) durOpts[o].textContent = durOpts[o].value + ' ' + t('minutesWord');
   var phEls = document.querySelectorAll('[data-i18n-ph]');
   for (var j = 0; j < phEls.length; j++) {
     var phKey = phEls[j].getAttribute('data-i18n-ph');
@@ -11321,9 +12687,10 @@ function openConvocaModal(type) {
 }
 
 function translateRole(ruolo) {
-  if (ruolo === 'Attaccante') return t('roleForward');
-  if (ruolo === 'Difensore') return t('roleDefender');
-  if (ruolo === 'Ala') return t('roleWing');
+  var r = String(ruolo || '').trim().toLowerCase();
+  if (r === 'attaccante') return t('roleForward');
+  if (r === 'difensore') return t('roleDefender');
+  if (r === 'ala') return t('roleWing');
   return ruolo;
 }
 
@@ -14036,6 +15403,8 @@ document.addEventListener("DOMContentLoaded", function() {
     // le traduzioni riapplicate dopo non devono rimettere le scritte di "Accedi"
     if (submitBtn) submitBtn.setAttribute('data-i18n', authMode === 'register' ? 'authRegisterBtn' : 'authLoginBtn');
     if (subtitle) subtitle.setAttribute('data-i18n', authMode === 'register' ? 'authSubtitleRegister' : 'authSubtitleLogin');
+    if (eyebrow) eyebrow.setAttribute('data-i18n', authMode === 'register' ? 'authEyebrowRegister' : 'authEyebrowLogin');
+    if (title) title.setAttribute('data-i18n', authMode === 'register' ? 'authTitleRegister' : 'authTitleLogin');
     if (authMode === 'register') {
       if (nameFields) nameFields.style.display = '';
       if (submitBtn) submitBtn.textContent = tt('authRegisterBtn', 'Registrati');
@@ -14749,12 +16118,12 @@ document.addEventListener("DOMContentLoaded", function() {
       var at = T('shareViewAt', 'alle');
       if (day(d) === day(now)) return at + ' ' + hm;
       if (day(d) === day(y)) return T('shareViewYesterday', 'ieri') + ' ' + at + ' ' + hm;
-      var M = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+      var M = String(T('monthsShort', 'gen,feb,mar,apr,mag,giu,lug,ago,set,ott,nov,dic')).split(',');
       return d.getDate() + ' ' + M[d.getMonth()] + ' ' + at + ' ' + hm;
     }
 
     // ----- Aspetto scelto da chi guarda: tema e colore, salvati solo su questo dispositivo -----
-    var LOOK_KEY = 'hexa_view_look', LOOK_COLORS = [['orange','#e8a020','Arancione'],['red','#ef4444','Rosso'],['green','#22c55e','Verde'],['blue','#3b82f6','Blu'],['purple','#a855f7','Viola'],['pink','#ec4899','Rosa']];
+    var LOOK_KEY = 'hexa_view_look', LOOK_COLORS = [['orange','#e8a020',T('colorOrange','Arancione')],['red','#ef4444',T('colorRed','Rosso')],['green','#22c55e',T('colorGreen','Verde')],['blue','#3b82f6',T('colorBlue','Blu')],['purple','#a855f7',T('colorPurple','Viola')],['pink','#ec4899',T('colorPink','Rosa')]];
     var look = { mode: 'auto', color: null }, ownerAccent = 'orange', lookEl = null;
     try {
       var lk = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null');
@@ -15353,7 +16722,7 @@ document.addEventListener("DOMContentLoaded", function() {
       '<div class="no"><b>\u2715</b>' + esc(T('shareSee4', 'Aggiungere, modificare o eliminare \u00b7 Impostazioni \u00b7 Account')) + '</div></div>';
     var lastAt = 0; try { lastAt = parseInt(localStorage.getItem('hexa_share_last_at') || '0', 10) || 0; } catch (e) {}
     var lastTxt = '';
-    if (lastAt) { var dt = new Date(lastAt); lastTxt = T('shareLast', 'Ultimo aggiornamento del link:') + ' ' + dt.toLocaleDateString('it-IT', { day: '2-digit', month: 'short' }) + ' ' + dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); }
+    if (lastAt) { var dt = new Date(lastAt); lastTxt = T('shareLast', 'Ultimo aggiornamento del link:') + ' ' + dt.toLocaleDateString(hxLocale(), { day: '2-digit', month: 'short' }) + ' ' + dt.toLocaleTimeString(hxLocale(), { hour: '2-digit', minute: '2-digit' }); }
     h += '<div class="shr-block"><div class="shr-desk"><div class="shr-lbl">\uD83D\uDC41 ' + esc(T('shareSeeTitle', 'Cosa vede chi apre il link')) + '</div>' + checks + '</div>' +
          '<div class="shr-mob"><button type="button" class="shr-more' + (showInfo ? ' open' : '') + '" onclick="hxShareInfo()"><span class="ar">\u25B6</span>\uD83D\uDC41 ' + esc(T('shareSeeTitle', 'Cosa vede chi apre il link')) + '</button>' + (showInfo ? checks : '') + '</div>' +
          (lastTxt ? '<div class="shr-upd xt">' + esc(lastTxt) + '</div>' : '') + '</div>';
@@ -15854,7 +17223,7 @@ document.addEventListener("DOMContentLoaded", function() {
 (function(){
   var __pu={pro:0,societa:0}, __puLoaded=false;
   function planName(p){ return p==='pro'?'Pro':(p==='societa'?'Societ\u00e0':'Free'); }
-  function fmtD(d){ try{ return d.toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'}); }catch(e){ return ''; } }
+  function fmtD(d){ try{ return d.toLocaleDateString(hxLocale(),{day:'2-digit',month:'short',year:'numeric'}); }catch(e){ return ''; } }
   function ensurePricing(cb){
     if(__puLoaded||!window.fbDB){ cb(); return; }
     window.fbDB.collection('config').doc('pricing').get().then(function(doc){
@@ -15864,8 +17233,8 @@ document.addEventListener("DOMContentLoaded", function() {
   window.renderUserPlan=function(){
     var box=document.getElementById('acc-plan-body'); if(!box) return;
     var u=window.fbAuth && window.fbAuth.currentUser;
-    if(!u||!window.fbDB){ box.innerHTML='<div class="acc-note">Accedi per vedere il tuo piano.</div>'; return; }
-    box.innerHTML='<div class="acc-note">Caricamento\u2026</div>';
+    if(!u||!window.fbDB){ box.innerHTML='<div class="acc-note">'+tx('planLoginNeeded','Accedi per vedere il tuo piano.')+'</div>'; return; }
+    box.innerHTML='<div class="acc-note">'+tx('loading','Caricamento\u2026')+'</div>';
     ensurePricing(function(){
       window.fbDB.collection('users').doc(u.uid).get().then(function(doc){
         var d=doc.exists?doc.data():{};
@@ -15876,19 +17245,19 @@ document.addEventListener("DOMContentLoaded", function() {
           try{ window.fbDB.collection('users').doc(u.uid).set({plan:'free',planExpiresAt:null},{merge:true}); }catch(e){}
         }
         drawPlan(box, plan, exp);
-      }).catch(function(){ box.innerHTML='<div class="acc-note">Impossibile caricare il piano.</div>'; });
+      }).catch(function(){ box.innerHTML='<div class="acc-note">'+tx('planLoadErr','Impossibile caricare il piano.')+'</div>'; });
     });
   };
   function drawPlan(box, plan, exp){
     var h='<div class="plan-current"><span class="plan-badge plan-'+plan+'">'+planName(plan)+'</span>';
-    if(exp){ var days=Math.max(0,Math.ceil((exp.getTime()-Date.now())/86400000)); h+='<span class="plan-renew">Scade il '+fmtD(exp)+' \u00b7 <b>tra '+days+' giorni</b></span>'; }
-    else if(plan!=='free'){ h+='<span class="plan-renew">Senza scadenza</span>'; }
+    if(exp){ var days=Math.max(0,Math.ceil((exp.getTime()-Date.now())/86400000)); h+='<span class="plan-renew">'+tx('planExpires','Scade il')+' '+fmtD(exp)+' \u00b7 <b>'+tx('planInDays','tra {n} giorni',{n:days})+'</b></span>'; }
+    else if(plan!=='free'){ h+='<span class="plan-renew">'+tx('planNoExpiry','Senza scadenza')+'</span>'; }
     h+='</div>';
-    function pc(k,l,p){ return '<div class="plan-opt'+(plan===k?' current':'')+'"><div class="plan-opt-n">'+l+'</div><div class="plan-opt-p">'+p+'</div>'+(plan===k?'<div class="plan-opt-cur">Attuale</div>':'')+'</div>'; }
-    h+='<div class="plan-opts">'+pc('free','Free','\u20ac0')+pc('pro','Pro','\u20ac'+(__pu.pro||0)+'/mese')+pc('societa','Societ\u00e0','\u20ac'+(__pu.societa||0)+'/mese')+'</div>';
-    h+='<button class="plan-change-btn" disabled>\U0001F512 Cambia piano <span>coi pagamenti</span></button>';
-    h+='<div class="plan-coupon"><label>Hai un codice promo?</label><div class="plan-coupon-row"><input type="text" id="plan-coupon-input" placeholder="Inserisci codice" style="text-transform:uppercase"><button class="plan-redeem-btn" onclick="redeemCoupon()">Riscatta</button></div><div id="plan-coupon-msg" class="plan-coupon-msg"></div></div>';
-    h+='<div class="plan-norenew">Non rinnovare \u00b7 coi pagamenti</div>';
+    function pc(k,l,p){ return '<div class="plan-opt'+(plan===k?' current':'')+'"><div class="plan-opt-n">'+l+'</div><div class="plan-opt-p">'+p+'</div>'+(plan===k?'<div class="plan-opt-cur">'+tx('planCurrent','Attuale')+'</div>':'')+'</div>'; }
+    h+='<div class="plan-opts">'+pc('free','Free','\u20ac0')+pc('pro','Pro','\u20ac'+(__pu.pro||0)+tx('planPerMonth','/mese'))+pc('societa','Societ\u00e0','\u20ac'+(__pu.societa||0)+tx('planPerMonth','/mese'))+'</div>';
+    h+='<button class="plan-change-btn" disabled>\uD83D\uDD12 '+tx('planChange','Cambia piano')+' <span>'+tx('planWithPayments','coi pagamenti')+'</span></button>';
+    h+='<div class="plan-coupon"><label>'+tx('planPromoQ','Hai un codice promo?')+'</label><div class="plan-coupon-row"><input type="text" id="plan-coupon-input" placeholder="'+tx('planPromoPh','Inserisci codice')+'" style="text-transform:uppercase"><button class="plan-redeem-btn" onclick="redeemCoupon()">'+tx('planRedeem','Riscatta')+'</button></div><div id="plan-coupon-msg" class="plan-coupon-msg"></div></div>';
+    h+='<div class="plan-norenew">'+tx('planNoRenew','Non rinnovare')+' \u00b7 '+tx('planWithPayments','coi pagamenti')+'</div>';
     box.innerHTML=h;
     if(window.__hxPlanOkMsg){ var pm=document.getElementById('plan-coupon-msg'); if(pm){ pm.textContent=window.__hxPlanOkMsg; pm.style.color='var(--green)'; } window.__hxPlanOkMsg=null; }
   }
@@ -15896,26 +17265,26 @@ document.addEventListener("DOMContentLoaded", function() {
     var inp=document.getElementById('plan-coupon-input'), msg=document.getElementById('plan-coupon-msg');
     function show(t,ok){ if(msg){ msg.textContent=t; msg.style.color=ok?'var(--green)':'var(--red)'; } }
     var code=((inp&&inp.value)||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-    if(!code){ show('Inserisci un codice.',false); return; }
-    var u=window.fbAuth && window.fbAuth.currentUser; if(!u||!window.fbDB){ show('Errore di accesso.',false); return; }
-    show('Verifica\u2026',true);
+    if(!code){ show(tx('promoEnterCode','Inserisci un codice.'),false); return; }
+    var u=window.fbAuth && window.fbAuth.currentUser; if(!u||!window.fbDB){ show(tx('promoAuthErr','Errore di accesso.'),false); return; }
+    show(tx('promoChecking','Verifica\u2026'),true);
     window.fbDB.collection('config').doc('promos').get().then(function(doc){
       var d=doc.exists?doc.data():{}; var codes=(d&&d.codes)?d.codes:[]; var promo=null;
       for(var i=0;i<codes.length;i++){ if((codes[i].code||'').toUpperCase()===code){ promo=codes[i]; break; } }
-      if(!promo){ show('Codice non valido.',false); return; }
-      if(!promo.active){ show('Questo codice non \u00e8 attivo.',false); return; }
+      if(!promo){ show(tx('promoInvalid','Codice non valido.'),false); return; }
+      if(!promo.active){ show(tx('promoInactive','Questo codice non \u00e8 attivo.'),false); return; }
       // "valido fino al 31/12" = fino a fine giornata (ora italiana), non fino all'1 di notte
       var pExp=promo.expiresAt? (/^\d{4}-\d{2}-\d{2}$/.test(promo.expiresAt) ? new Date(promo.expiresAt+'T23:59:59') : new Date(promo.expiresAt)) : null;
-      if(pExp && pExp.getTime()<Date.now()){ show('Questo codice \u00e8 scaduto.',false); return; }
+      if(pExp && pExp.getTime()<Date.now()){ show(tx('promoExpired','Questo codice \u00e8 scaduto.'),false); return; }
       window.fbDB.collection('users').doc(u.uid).get().then(function(ud){
         var udata=ud.exists?ud.data():{}; var red=udata.redeemedCodes||[];
-        if(red.indexOf(code)>=0){ show('Hai gi\u00e0 usato questo codice.',false); return; }
+        if(red.indexOf(code)>=0){ show(tx('promoUsed','Hai gi\u00e0 usato questo codice.'),false); return; }
         // Piano attuale ancora valido: un codice non deve mai peggiorarlo
         var RANK={free:0,pro:1,societa:2}, newPlan=promo.plan||'pro';
         var curPlan=udata.plan||'free', curExp=(typeof udata.planExpiresAt==='string')?new Date(udata.planExpiresAt):null;
         if(curExp && curExp.getTime()<Date.now()){ curPlan='free'; curExp=null; }
-        if((RANK[curPlan]||0)>(RANK[newPlan]||0)){ show('Hai gi\u00e0 il piano '+planName(curPlan)+' attivo: questo codice \u00e8 per il piano '+planName(newPlan)+'.',false); return; }
-        if(curPlan===newPlan && curPlan!=='free' && !curExp){ show('Hai gi\u00e0 il piano '+planName(curPlan)+' senza scadenza.',false); return; }
+        if((RANK[curPlan]||0)>(RANK[newPlan]||0)){ show(tx('promoHigher','Hai gi\u00e0 il piano {cur} attivo: questo codice \u00e8 per il piano {new}.',{cur:planName(curPlan),'new':planName(newPlan)}),false); return; }
+        if(curPlan===newPlan && curPlan!=='free' && !curExp){ show(tx('promoNoExpiry','Hai gi\u00e0 il piano {cur} senza scadenza.',{cur:planName(curPlan)}),false); return; }
         var exp=null;
         if(promo.days>0){
           // stesso piano gia' attivo: i giorni si aggiungono alla scadenza attuale
@@ -15924,27 +17293,27 @@ document.addEventListener("DOMContentLoaded", function() {
         }
         var upd={ plan:promo.plan||'pro', planExpiresAt:exp, redeemedCodes:firebase.firestore.FieldValue.arrayUnion(code) };
         window.fbDB.collection('users').doc(u.uid).set(upd,{merge:true}).then(function(){
-          var okMsg='Codice applicato! Piano '+planName(newPlan)+' attivo'+(exp?(' fino al '+new Date(exp).toLocaleDateString('it-IT')):'')+' \u2713';
+          var okMsg=tx('promoApplied','Codice applicato! Piano {plan} attivo',{plan:planName(newPlan)})+(exp?(' '+tx('promoUntil','fino al')+' '+new Date(exp).toLocaleDateString(hxLocale())):'')+' \u2713';
           show(okMsg,true);
           if(inp) inp.value=''; window.__hxPlanOkMsg=okMsg; window.renderUserPlan();
-        }).catch(function(err){ show('Errore: '+(err&&err.message?err.message:'non applicato'),false); });
-      }).catch(function(){ show('Errore di lettura.',false); });
-    }).catch(function(){ show('Errore di lettura codici.',false); });
+        }).catch(function(err){ show(tx('promoErr','Errore:')+' '+(err&&err.message?err.message:tx('promoNotApplied','non applicato')),false); });
+      }).catch(function(){ show(tx('promoReadErr','Errore di lettura.'),false); });
+    }).catch(function(){ show(tx('promoCodesReadErr','Errore di lettura codici.'),false); });
   };
 })();
 </script><div id="hexa-guide-overlay" class="hexa-guide-overlay" style="display:none" onclick="if(event.target===this)closeGuide()">
   <div class="hexa-guide-card">
     <div class="hexa-guide-logo">📊</div>
-    <div class="hexa-guide-eyebrow">Benvenuto</div>
-    <h2 class="hexa-guide-title">Hexa Sport, in 3 passi</h2>
-    <p class="hexa-guide-sub">Ecco come tieni le statistiche della tua squadra.</p>
+    <div class="hexa-guide-eyebrow" data-i18n="guideEyebrow">Benvenuto</div>
+    <h2 class="hexa-guide-title" data-i18n="guideTitle">Hexa Sport, in 3 passi</h2>
+    <p class="hexa-guide-sub" data-i18n="guideSub">Ecco come tieni le statistiche della tua squadra.</p>
     <div class="hexa-guide-steps">
-      <div class="hexa-guide-step"><span class="hgs-ico">👥</span><div><b>Aggiungi la squadra</b><span>In <b>Giocatori</b> e <b>Portieri</b> inserisci i tuoi atleti.</span></div></div>
-      <div class="hexa-guide-step"><span class="hgs-ico">🏑</span><div><b>Registra le partite</b><span>In <b>Partite</b> crei una gara e segni gol, assist e altro.</span></div></div>
-      <div class="hexa-guide-step"><span class="hgs-ico">📊</span><div><b>Guarda i numeri</b><span>Nel <b>Riepilogo</b> trovi classifiche e statistiche aggiornate.</span></div></div>
+      <div class="hexa-guide-step"><span class="hgs-ico">👥</span><div><b data-i18n="guideS1T">Aggiungi la squadra</b><span data-i18n-html="guideS1D">In <b>Giocatori</b> e <b>Portieri</b> inserisci i tuoi atleti.</span></div></div>
+      <div class="hexa-guide-step"><span class="hgs-ico">🏑</span><div><b data-i18n="guideS2T">Registra le partite</b><span data-i18n-html="guideS2D">In <b>Partite</b> crei una gara e segni gol, assist e altro.</span></div></div>
+      <div class="hexa-guide-step"><span class="hgs-ico">📊</span><div><b data-i18n="guideS3T">Guarda i numeri</b><span data-i18n-html="guideS3D">Nel <b>Riepilogo</b> trovi classifiche e statistiche aggiornate.</span></div></div>
     </div>
-    <p class="hexa-guide-note">I dati si salvano da soli nel cloud. Puoi riaprire questa guida da <b>Menù → Come funziona</b>.</p>
-    <button class="hexa-guide-btn" onclick="closeGuide()">Iniziamo</button>
+    <p class="hexa-guide-note" data-i18n-html="guideNote">I dati si salvano da soli nel cloud. Puoi riaprire questa guida da <b>Menù → Come funziona</b>.</p>
+    <button class="hexa-guide-btn" onclick="closeGuide()" data-i18n="guideBtn">Iniziamo</button>
   </div>
 </div>
 <script>
@@ -15964,6 +17333,9 @@ document.addEventListener("DOMContentLoaded", function() {
 var HX_INNERS = {"1": "<div class=\"photo\"></div><div class=\"hint\">la tua foto</div><div class=\"scrim-t\"></div>\n        <div class=\"top\">\n          <div class=\"comp\"><img class=\"clogo\" src=\"\" alt=\"\"><small>Hockey League</small></div>\n          <div class=\"spon\">Sponsor</div>\n        </div>\n        <div class=\"pad\">\n          <div class=\"eyebrow\">Finale partita</div>\n          <div class=\"score\"><span>4</span><i class=\"dash\"></i><span>2</span></div>\n          <div class=\"names\">HEXA SPORT <em>vs</em> ROLLER PISA</div>\n        </div>\n        <div class=\"xmarc\" style=\"display:none\"><span class=\"xm-lab\">Marcatori</span><span class=\"xm-val\">Rossi 2 \u00b7 Bianchi \u00b7 Verdi</span></div>\n        <div class=\"wm\"><i>\u2726</i>Hexa Sport</div>", "2": "<div class=\"photo\"></div><div class=\"hint\">la tua foto</div><div class=\"scrim-b\"></div>\n        <div class=\"pad\">\n          <div class=\"vs\">\n            <span class=\"crest home\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span><span class=\"ini\">HS</span></span></span>\n            <span>vs</span>\n            <span class=\"crest away\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span><span class=\"ini\">RP</span></span></span>\n          </div>\n          <div class=\"score\"><span>4</span><span>2</span></div>\n        </div>\n        <div class=\"wm\"><i>\u2726</i>Hexa Sport</div>", "3": "<div class=\"photo\"></div><div class=\"hint\">la tua foto</div><div class=\"scrim-t\"></div>\n        <div class=\"top\"><div class=\"comp\"><img class=\"clogo\" src=\"\" alt=\"\"><small>Hockey League</small></div></div>\n        <div class=\"scr\">4-2</div>\n        <div class=\"foot\">\n          <span class=\"crest home\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span>\n          <b>Finale</b>\n          <span class=\"crest away\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span>\n        </div>\n        <div class=\"strip\"><span>Sponsor</span><span>Sponsor</span><span>Sponsor</span><span>Sponsor</span></div>\n        <div class=\"xmarc\" style=\"display:none\"><span class=\"xm-lab\">Marcatori</span><span class=\"xm-val\">Rossi 2 \u00b7 Bianchi \u00b7 Verdi</span></div>\n        <div class=\"wm\" style=\"top:4.5cqw; bottom:auto\"><i>\u2726</i>Hexa Sport</div>", "4": "<div class=\"photo\"></div><div class=\"hint\">la tua foto</div>\n        <div class=\"hashtag\">#ForzaHexa</div>\n        <div class=\"deck\">\n          <div class=\"vname l\">Hexa Sport</div>\n          <div class=\"vname r\">Roller Pisa</div>\n          <div class=\"side\"><div class=\"blk\">4</div><span class=\"crest home\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span></div>\n          <div class=\"mid\"><b>Risultato finale</b><div class=\"comp\"><img class=\"clogo\" src=\"\" alt=\"\"><small>Hockey</small></div></div>\n          <div class=\"side\"><div class=\"blk\">2</div><span class=\"crest away\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span></div>\n        </div>\n        <div class=\"xmarc\" style=\"display:none\"><span class=\"xm-lab\">Marcatori</span><span class=\"xm-val\">Rossi 2 \u00b7 Bianchi \u00b7 Verdi</span></div>\n        <div class=\"wm\"><i>\u2726</i>Hexa Sport</div>", "5": "<div class=\"tex\"></div><div class=\"tex-grain\"></div>\n        <div class=\"pad\">\n          <div class=\"title\"><small>Finale</small><b>PARTITA</b></div>\n          <div class=\"row3\">\n            <span class=\"crest home\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span><span class=\"ini\">HS</span></span></span>\n            <div class=\"panel\">\n              <div class=\"comp\"><span class=\"cdisc\">HP</span><small>Hockey</small></div>\n              <div class=\"score\"><span>4</span><i class=\"dash\"></i><span>2</span></div>\n            </div>\n            <span class=\"crest away\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span><span class=\"ini\">RP</span></span></span>\n          </div>\n          <div class=\"meta\">Giornata 18 \u00b7 Serie A</div><div class=\"spon\">Sponsor</div><div class=\"xmarc\" style=\"display:none\"><span class=\"xm-lab\">Marcatori</span><span class=\"xm-val\">Rossi 2 \u00b7 Bianchi \u00b7 Verdi</span></div>\n        </div>\n        <img class=\"clogo clogo-tr\" src=\"\" alt=\"\">\n        <div class=\"wm\"><i>\u2726</i>Hexa Sport</div>", "6": "<div class=\"stripe\"></div><div class=\"tex-grain\"></div>\n        <div class=\"pad\">\n          <div class=\"eyebrow\">Risultato finale</div>\n          <div class=\"row3\">\n            <span class=\"crest home\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span><span class=\"ini\">HS</span></span></span>\n            <div class=\"score\"><span>4</span><i class=\"dash\"></i><span>2</span></div>\n            <span class=\"crest away\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span><span class=\"ini\">RP</span></span></span>\n          </div>\n          <div class=\"names\">Hexa Sport \u2014 Roller Pisa</div>\n          <div class=\"meta\">13 giu 2026 \u00b7 Serie A</div><div class=\"spon\">Sponsor</div><div class=\"xmarc\" style=\"display:none\"><span class=\"xm-lab\">Marcatori</span><span class=\"xm-val\">Rossi 2 \u00b7 Bianchi \u00b7 Verdi</span></div>\n        </div>\n        <img class=\"clogo clogo-tr\" src=\"\" alt=\"\">\n        <div class=\"wm\"><i>\u2726</i>Hexa Sport</div>", "7": "<div class=\"photo\"></div><div class=\"hint\">la tua foto</div>\n        <div class=\"ghost\"><span>4</span><i class=\"dash\"></i><span>2</span></div>\n        <div class=\"barb\">\n          <div class=\"mid\">Finale</div>\n          <div class=\"teams\">\n            <div class=\"team\"><span class=\"crest home\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span><span class=\"tname\">Hexa Sport</span></div>\n            <div class=\"team r\"><span class=\"crest away\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span><span class=\"tname\">Roller Pisa</span></div>\n          </div>\n        </div>\n        <div class=\"wm\"><i>\u2726</i>Hexa Sport</div>", "8": "<div class=\"tex-grain\"></div><div class=\"accent\"></div>\n        <div class=\"pad\">\n          <div class=\"eyebrow\">Risultato finale</div>\n          <div class=\"board\">\n            <div class=\"col\"><span class=\"crest home\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span><span class=\"tname\">Hexa Sport</span></div>\n            <div class=\"score\"><span>4</span><i class=\"bar\"></i><span>2</span></div>\n            <div class=\"col\"><span class=\"crest away\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span><span class=\"tname\">Roller Pisa</span></div>\n          </div>\n          <div class=\"meta\">13 giu 2026 \u00b7 Serie A</div><div class=\"spon\">Sponsor</div><div class=\"xmarc\" style=\"display:none\"><span class=\"xm-lab\">Marcatori</span><span class=\"xm-val\">Rossi 2 \u00b7 Bianchi \u00b7 Verdi</span></div>\n        </div>\n        <img class=\"clogo clogo-tr\" src=\"\" alt=\"\">\n        <div class=\"wm\"><i>\u2726</i>Hexa Sport</div>"};
 var HX_S7STORY = "<div class=\"photo\"></div><div class=\"hint\">la tua foto</div>\n        <div class=\"ghost\"><span>4</span><i class=\"dash\"></i><span>2</span></div>\n        <div class=\"midtop\">Finale</div>\n        <div class=\"barb\">\n          \n          <div class=\"teams\">\n            <div class=\"team\"><span class=\"crest home\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span><span class=\"tname\">Hexa Sport</span></div>\n            <div class=\"team r\"><span class=\"crest away\"><span class=\"ring\"></span><span class=\"badge\"></span><span class=\"in\"><span class=\"em\"></span></span></span><span class=\"tname\">Roller Pisa</span></div>\n          </div>\n        </div>\n        <div class=\"wm\"><i>\u2726</i>Hexa Sport</div>";
 var HX_STYLES = [[1,'Prima Pagina','foto'],[2,'Essenziale','foto'],[3,'Corsivo','foto'],[4,'Cartellone','foto'],[7,'Riflettore','foto'],[5,'Maglia','no foto'],[6,'Brand','no foto'],[8,'Tabellone','no foto']];
+function hxStName(s){ return tx('hxSt'+s[0], s[1]); }
+function hxStSub(s){ return s[2]==='foto' ? tx('hxWithPhoto','foto') : tx('hxNoPhoto','no foto'); }
+var HX_FMT_KEYS = {ar916:'hxFmtStory', ar45:'hxFmtPost', ar11:'hxFmtSquare', ar169:'hxFmtWide'};
 var HX_FMTS = [['ar916','9:16','Storia'],['ar45','4:5','Post'],['ar11','1:1','Quadrato'],['ar169','16:9','Orizz.']];
 var HX_NOPHOTO = {5:1,6:1,8:1};
 var HX_SWATCHES = ['#f5a623','#2f6fed','#c0392b','#1f9d55','#1c1c22','#7c3aed'];
@@ -16147,7 +17519,15 @@ function hxAutoFit(g){
     [].forEach.call(names, function(el){ shrink(el, 0.88); });
   }
 }
-(function(){ var _o=hxApplyTexts; hxApplyTexts=function(g){ var r=_o.apply(this, arguments); try{ hxAutoFit(g); }catch(e){} return r; }; })();
+function hxTranslateCard(g){
+  if(!g || currentLang==='it') return;
+  var map={'Finale partita':tx('hxImgFinal','Finale partita'),'Finale':tx('hxImgFinalShort','Finale'),'Risultato finale':tx('hxImgFinalResult','Risultato finale'),
+           'Marcatori':tx('hxScorers','Marcatori'),'PARTITA':tx('hxImgMatch','PARTITA'),'la tua foto':tx('hxImgYourPhoto','la tua foto')};
+  var w=document.createTreeWalker(g, NodeFilter.SHOW_TEXT), n, list=[];
+  while((n=w.nextNode())) list.push(n);
+  list.forEach(function(n){ var k=n.nodeValue.trim(); if(k && map.hasOwnProperty(k)) n.nodeValue=n.nodeValue.replace(k, map[k]); });
+}
+(function(){ var _o=hxApplyTexts; hxApplyTexts=function(g){ var r=_o.apply(this, arguments); try{ hxTranslateCard(g); }catch(e){} try{ hxAutoFit(g); }catch(e){} return r; }; })();
 function hxRepaint(){ var g=document.getElementById('hxg'); if(!g) return; hxFill(g); hxApplyMain(g); hxApplyTexts(g); }
 
 function hxSyncControls(){
@@ -16160,33 +17540,34 @@ function hxSyncControls(){
 function hxSyncMain(){
   var setv=function(m,v){ var inp=document.querySelector('.hx-tin[data-m="'+m+'"]'); if(inp) inp.value=(v||''); };
   setv('res',hxMain.res); setv('home',hxMain.home); setv('away',hxMain.away);
-  var labInp=document.querySelector('.hx-tin[data-m="lab"]'); if(labInp){ labInp.value=hxMain.lab||''; labInp.placeholder=(hxCur.style===3?'Finale':'Finale partita'); }
+  var labInp=document.querySelector('.hx-tin[data-m="lab"]'); if(labInp){ labInp.value=hxMain.lab||''; labInp.placeholder=(hxCur.style===3?tx('hxImgFinalShort','Finale'):tx('hxImgFinal','Finale partita')); }
   var ps=document.getElementById('hxPosSeg'); if(ps){ var ch=ps.children; for(var i=0;i<ch.length;i++) ch[i].classList.toggle('on', ch[i].getAttribute('data-pos')===hxS1pos); }
   var fs=document.getElementById('hxFitSeg'); if(fs){ var fch=fs.children; for(var j=0;j<fch.length;j++) fch[j].classList.toggle('on', fch[j].getAttribute('data-fit')===hxPhotoFit); }
   var z=document.getElementById('hxZoom'); if(z) z.value=hxPhotoZoom;
 }
 function hxBuild(){
-  if(document.getElementById('hx-overlay')) return;
-  var ov=document.createElement('div'); ov.id='hx-overlay'; ov.className='overlay';
-  var styleChips=''; for(var i=0;i<HX_STYLES.length;i++){var s=HX_STYLES[i]; styleChips+='<div class="hx-chip'+(s[0]===hxCur.style?' on':'')+'" data-st="'+s[0]+'">'+s[1]+'<small>'+s[2]+'</small></div>';}
-  var fmtChips=''; for(var j=0;j<HX_FMTS.length;j++){var f=HX_FMTS[j]; fmtChips+='<div class="hx-chip'+(f[0]===hxCur.fmt?' on':'')+'" data-fmt="'+f[0]+'">'+f[1]+'<small>'+f[2]+'</small></div>';}
+  var oldOv=document.getElementById('hx-overlay');
+  if(oldOv){ if(oldOv.getAttribute('data-lang')===currentLang) return; oldOv.parentNode.removeChild(oldOv); }
+  var ov=document.createElement('div'); ov.id='hx-overlay'; ov.className='overlay'; ov.setAttribute('data-lang', currentLang);
+  var styleChips=''; for(var i=0;i<HX_STYLES.length;i++){var s=HX_STYLES[i]; styleChips+='<div class="hx-chip'+(s[0]===hxCur.style?' on':'')+'" data-st="'+s[0]+'">'+hxStName(s)+'<small>'+hxStSub(s)+'</small></div>';}
+  var fmtChips=''; for(var j=0;j<HX_FMTS.length;j++){var f=HX_FMTS[j]; fmtChips+='<div class="hx-chip'+(f[0]===hxCur.fmt?' on':'')+'" data-fmt="'+f[0]+'">'+f[1]+'<small>'+tx(HX_FMT_KEYS[f[0]],f[2])+'</small></div>';}
   var swt=''; for(var k=0;k<HX_SWATCHES.length;k++){swt+='<div class="hx-swt" data-col="'+HX_SWATCHES[k]+'" style="background:'+HX_SWATCHES[k]+'"></div>';}
-  function row(key,lab,withInput){ return '<div class="hx-row" id="hxRow-'+key+'"><span class="hx-tog" data-x="'+key+'"></span><span class="hx-lab">'+lab+'</span>'+(withInput?('<input class="hx-tin" data-x="'+key+'">'):'<label class="hx-mini">Carica logo<input type="file" accept="image/*" id="hxClogoInput"></label>')+'</div>'; }
+  function row(key,lab,withInput){ return '<div class="hx-row" id="hxRow-'+key+'"><span class="hx-tog" data-x="'+key+'"></span><span class="hx-lab">'+lab+'</span>'+(withInput?('<input class="hx-tin" data-x="'+key+'">'):'<label class="hx-mini">'+tx('hxUploadLogo','Carica logo')+'<input type="file" accept="image/*" id="hxClogoInput"></label>')+'</div>'; }
   ov.innerHTML =
     '<div class="modal" style="max-width:480px">'+
-      '<div class="modal-header"><h2>Condividi risultato</h2><button class="modal-close" onclick="closeHexaShare()">&#10005;</button></div>'+
+      '<div class="modal-header"><h2>'+tx('hxPanelTitle','Condividi risultato')+'</h2><button class="modal-close" onclick="closeHexaShare()">&#10005;</button></div>'+
       '<div class="modal-body">'+
         '<div class="hx-pwrap"><div id="hxstage"><div class="g s1 ar45" id="hxg"></div></div></div>'+
-        '<div class="hx-sec"><h3>Stile</h3><div class="hx-chips" id="hxStyleChips">'+styleChips+'</div></div>'+
-        '<div class="hx-sec"><h3>Formato</h3><div class="hx-chips" id="hxFmtChips">'+fmtChips+'</div></div>'+
-        '<div id="hxPhotoGroup"><div class="hx-sec"><h3>Foto</h3></div><label class="hx-up">&#128247;&nbsp; Carica foto<input type="file" accept="image/*" id="hxPhotoInput"></label><div id="hxPhotoCtl" style="display:none"><div class="hx-row"><span class="hx-lab">Inquadratura</span><div class="hx-seg" id="hxFitSeg"><button data-fit="cover" class="on">Riempi</button><button data-fit="contain">Intera</button></div></div><div class="hx-row"><span class="hx-lab">Zoom</span><input type="range" min="1" max="2" step="0.05" value="1" id="hxZoom" class="hx-range"></div></div></div>'+
-        '<div id="hxColorGroup" style="display:none"><div class="hx-sec"><h3>Colore squadra</h3></div><div class="hx-sw" id="hxSwatches">'+swt+'</div></div>'+
-        '<div id="hxTesti"><div class="hx-sec"><h3>Testi</h3></div><div class="hx-row"><span class="hx-lab">Risultato</span><input class="hx-tin" data-m="res"></div><div class="hx-row" id="hxLabRow"><span class="hx-lab">Etichetta</span><input class="hx-tin" data-m="lab"></div><div id="hxTeamRows"><div class="hx-row"><span class="hx-lab">Casa</span><input class="hx-tin" data-m="home"></div><div class="hx-row"><span class="hx-lab">Ospite</span><input class="hx-tin" data-m="away"></div></div><div class="hx-row" id="hxPosRow"><span class="hx-lab">Posizione</span><div class="hx-seg" id="hxPosSeg"><button data-pos="alto" class="on">In alto</button><button data-pos="basso">In basso</button></div></div></div>'+
-        '<div id="hxScritte"><div class="hx-sec"><h3>Scritte</h3></div>'+
-          row('clogo','Logo camp.',false)+ row('spon','Sponsor',true)+ row('comp','Campionato',true)+ row('gior','Giornata',true)+ row('marc','Marcatori',true)+ row('hash','Hashtag',true)+
+        '<div class="hx-sec"><h3>'+tx('hxStyle','Stile')+'</h3><div class="hx-chips" id="hxStyleChips">'+styleChips+'</div></div>'+
+        '<div class="hx-sec"><h3>'+tx('hxFormat','Formato')+'</h3><div class="hx-chips" id="hxFmtChips">'+fmtChips+'</div></div>'+
+        '<div id="hxPhotoGroup"><div class="hx-sec"><h3>'+tx('hxPhoto','Foto')+'</h3></div><label class="hx-up">&#128247;&nbsp; '+tx('hxUploadPhoto','Carica foto')+'<input type="file" accept="image/*" id="hxPhotoInput"></label><div id="hxPhotoCtl" style="display:none"><div class="hx-row"><span class="hx-lab">'+tx('hxFraming','Inquadratura')+'</span><div class="hx-seg" id="hxFitSeg"><button data-fit="cover" class="on">'+tx('hxFillOpt','Riempi')+'</button><button data-fit="contain">'+tx('hxWhole','Intera')+'</button></div></div><div class="hx-row"><span class="hx-lab">Zoom</span><input type="range" min="1" max="2" step="0.05" value="1" id="hxZoom" class="hx-range"></div></div></div>'+
+        '<div id="hxColorGroup" style="display:none"><div class="hx-sec"><h3>'+tx('hxTeamColor','Colore squadra')+'</h3></div><div class="hx-sw" id="hxSwatches">'+swt+'</div></div>'+
+        '<div id="hxTesti"><div class="hx-sec"><h3>'+tx('hxTexts','Testi')+'</h3></div><div class="hx-row"><span class="hx-lab">'+tx('hxResult','Risultato')+'</span><input class="hx-tin" data-m="res"></div><div class="hx-row" id="hxLabRow"><span class="hx-lab">'+tx('hxLabel','Etichetta')+'</span><input class="hx-tin" data-m="lab"></div><div id="hxTeamRows"><div class="hx-row"><span class="hx-lab">'+tx('hxHome','Casa')+'</span><input class="hx-tin" data-m="home"></div><div class="hx-row"><span class="hx-lab">'+tx('hxAway','Ospite')+'</span><input class="hx-tin" data-m="away"></div></div><div class="hx-row" id="hxPosRow"><span class="hx-lab">'+tx('hxPosition','Posizione')+'</span><div class="hx-seg" id="hxPosSeg"><button data-pos="alto" class="on">'+tx('hxTop','In alto')+'</button><button data-pos="basso">'+tx('hxBottom','In basso')+'</button></div></div></div>'+
+        '<div id="hxScritte"><div class="hx-sec"><h3>'+tx('hxWriting','Scritte')+'</h3></div>'+
+          row('clogo',tx('hxCompLogo','Logo camp.'),false)+ row('spon','Sponsor',true)+ row('comp',tx('hxComp','Campionato'),true)+ row('gior',tx('hxRound','Giornata'),true)+ row('marc',tx('hxScorers','Marcatori'),true)+ row('hash','Hashtag',true)+
         '</div>'+
-        '<div class="hx-actions"><button class="btn btn-primary" onclick="hxDownload()">Scarica immagine</button><button class="btn btn-ghost" onclick="hxShare()">Condividi</button></div>'+
-        '<div class="hx-note">La foto resta solo sul telefono e non va sul cloud. I marcatori compaiono solo nel formato Storia.</div>'+
+        '<div class="hx-actions"><button class="btn btn-primary" onclick="hxDownload()">'+tx('hxDownload','Scarica immagine')+'</button><button class="btn btn-ghost" onclick="hxShare()">'+tx('shareSend','Condividi')+'</button></div>'+
+        '<div class="hx-note">'+tx('hxNote','La foto resta solo sul telefono e non va sul cloud. I marcatori compaiono solo nel formato Storia.')+'</div>'+
       '</div>'+
     '</div>';
   document.body.appendChild(ov);
@@ -16218,9 +17599,9 @@ function openHexaShare(){
   xt.clogo={on:!!hxCompLogo,val:''};
   xt.spon={on:false,val:''};
   xt.comp={on:!!d.comp, val:(d.comp||'Serie A')};
-  xt.gior={on:false, val:'Giornata'};
+  xt.gior={on:false, val:tx('hxRound','Giornata')};
   xt.marc={on:!!d.scorers, val:(d.scorers||'')};
-  xt.hash={on:false, val:('#Forza'+String(d.us||'').replace(/\s+/g,''))};
+  xt.hash={on:false, val:(tx('hxForza','#Forza')+String(d.us||'').replace(/\s+/g,''))};
   hxMain={res:(d.hg+'-'+d.ag), lab:'', home:d.home, away:d.away}; hxS1pos='alto'; hxPhotoFit='cover'; hxPhotoZoom=1;
   var sc=document.getElementById('hxStyleChips').children; for(var i=0;i<sc.length;i++) sc[i].classList.toggle('on', +sc[i].getAttribute('data-st')===1);
   var fc=document.getElementById('hxFmtChips').children; for(var j=0;j<fc.length;j++) fc[j].classList.toggle('on', fc[j].getAttribute('data-fmt')==='ar45');
@@ -16251,7 +17632,7 @@ function hxLoadPhoto(file){
     img.onerror=function(){ hxPhoto=r.result; hxRender(); };
     img.src=r.result;
   };
-  r.onerror=function(){ appAlert('Non riesco a leggere questa foto. Prova con un\u2019altra immagine dalla galleria.'); };
+  r.onerror=function(){ appAlert(tx('hxPhotoReadErr','Non riesco a leggere questa foto. Prova con un\u2019altra immagine dalla galleria.')); };
   r.readAsDataURL(file);
 }
 function hxExport(preferShare){
@@ -16259,7 +17640,7 @@ function hxExport(preferShare){
   var targetW=(hxCur.fmt==='ar169')?1200:1080; var scale=Math.max(1, targetW/node.offsetWidth);
   loadScript(CDN_HTML2CANVAS).then(function(){ return (document.fonts&&document.fonts.ready)?document.fonts.ready:null; })
   .then(function(){ try{ hxAutoFit(node); }catch(e){} return html2canvas(node,{scale:scale,backgroundColor:null,useCORS:true,logging:false}); })
-  .then(function(canvas){ canvas.toBlob(function(blob){ if(!blob){ appAlert('Creazione immagine non riuscita.'); return; }
+  .then(function(canvas){ canvas.toBlob(function(blob){ if(!blob){ appAlert(tx('hxImgFail','Creazione immagine non riuscita.')); return; }
     var fname=hxFileName();
     var file=null; try{ file=new File([blob],fname,{type:'image/png'}); }catch(e){}
     var canShare=!!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]}));
@@ -16271,7 +17652,7 @@ function hxExport(preferShare){
     if(canShare){ navigator.share({files:[file]}).then(done).catch(done); return; }
     window.open(url,'_blank'); done();
   },'image/png'); })
-  .catch(function(err){ console.error(err); appAlert('Immagine non creata. Se sei offline riprova quando torni connesso: la prima volta servono i caratteri da internet.'); });
+  .catch(function(err){ console.error(err); appAlert(tx('hxImgOffline','Immagine non creata. Se sei offline riprova quando torni connesso: la prima volta servono i caratteri da internet.')); });
 }
 function hxFileName(){
   try{
