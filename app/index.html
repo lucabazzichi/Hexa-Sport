@@ -3061,7 +3061,37 @@ html.hx-ro .lp-pressing{transform:none !important;border-color:var(--border) !im
   html.hx-ro #detail-breadcrumb .bc-comp{display:block;color:var(--text);font-weight:700;font-size:13.5px}
   html.hx-ro #detail-breadcrumb .bc-sep{display:none}
 }
+/* Aspetto scelto da chi guarda (solo sul suo dispositivo) */
+.hx-look-btn{font-size:17px;line-height:1}
+#hx-look{position:fixed;inset:0;z-index:9000;display:none}
+#hx-look.on{display:block}
+#hx-look .lk-dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+#hx-look .lk-sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg2);color:var(--text);border-radius:20px 20px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.3);max-width:560px;margin:0 auto;animation:lkUp .22s ease-out}
+@keyframes lkUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (min-width:769px){
+  #hx-look .lk-dim{background:transparent}
+  #hx-look .lk-sheet{left:auto;right:24px;bottom:auto;top:66px;width:330px;border-radius:14px;border:1px solid var(--border2);padding:14px 18px 16px;box-shadow:0 12px 36px rgba(0,0,0,.25);animation:none}
+  #hx-look .lk-grab{display:none}
+}
+@media (prefers-reduced-motion:reduce){ #hx-look .lk-sheet{animation:none} }
+#hx-look .lk-grab{width:40px;height:5px;border-radius:3px;background:var(--border2);margin:0 auto 12px}
+#hx-look .lk-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#hx-look .lk-t b{font-size:17px}
+#hx-look .lk-x{border:0;background:var(--bg3);color:var(--text2);width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer}
+#hx-look .lk-lab{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin:4px 0 8px}
+#hx-look .lk-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+#hx-look .lk-mode{font:inherit;border:1.5px solid var(--border2);background:var(--bg);color:var(--text);border-radius:11px;padding:10px 4px;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+#hx-look .lk-mode span{font-size:20px;line-height:1}
+#hx-look .lk-mode.on{border-color:var(--accent);background:var(--bg3);color:var(--accent)}
+#hx-look .lk-sw{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#hx-look .lk-sw button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;position:relative;padding:0;cursor:pointer}
+#hx-look .lk-sw button.on{border-color:var(--text)}
+#hx-look .lk-sw button.on::after{content:"\2713";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px}
+#hx-look .lk-team{font-size:12.5px;color:var(--text2);margin:-2px 0 12px;min-height:18px}
+#hx-look .lk-reset{font:inherit;border:0;background:none;color:var(--accent);font-weight:700;font-size:12.5px;padding:0;cursor:pointer}
+#hx-look .lk-foot{font-size:12px;color:var(--text3);line-height:1.45;border-top:1px solid var(--border);padding-top:10px}
 #hx-ro-bar{background:rgba(232,160,32,.14);color:var(--accent);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;border-bottom:1px solid rgba(232,160,32,.25);text-align:center}
+@supports (background: color-mix(in srgb, red 10%, transparent)){ #hx-ro-bar{background:color-mix(in srgb, var(--accent) 14%, transparent);border-bottom-color:color-mix(in srgb, var(--accent) 28%, transparent)} }
 body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
 #hx-ro-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 .hx-ro-foot{font-size:12px;color:var(--text3);text-align:center;margin:28px 0 8px}
@@ -14411,6 +14441,73 @@ document.addEventListener("DOMContentLoaded", function() {
     var token = window.HX_VIEW, PIN_KEY = 'hexa_view_pin_' + token;
     var gate = null, gateEl = null, ready = false, lastFetch = 0, curPin = '', lastVer = null, polling = false;
 
+    // ----- Aspetto scelto da chi guarda: tema e colore, salvati solo su questo dispositivo -----
+    var LOOK_KEY = 'hexa_view_look', LOOK_COLORS = [['orange','#e8a020','Arancione'],['red','#ef4444','Rosso'],['green','#22c55e','Verde'],['blue','#3b82f6','Blu'],['purple','#a855f7','Viola'],['pink','#ec4899','Rosa']];
+    var look = { mode: 'auto', color: null }, ownerAccent = 'orange', lookEl = null;
+    try {
+      var lk = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null');
+      if (lk && typeof lk === 'object') {
+        if (['light','dark','auto'].indexOf(lk.mode) !== -1) look.mode = lk.mode;
+        if (lk.color && LOOK_COLORS.some(function(c){ return c[0] === lk.color; })) look.color = lk.color;
+      }
+    } catch (e) {}
+    function saveLook(){ try { localStorage.setItem(LOOK_KEY, JSON.stringify(look)); } catch (e) {} }
+    function applyLook(rerender){
+      settings.themeMode = look.mode;
+      settings.accentColor = look.color || ownerAccent || 'orange';
+      if (rerender && typeof applyTheme === 'function') { try { applyTheme(); } catch (e) {} return; }
+      try {
+        if (document.body) {
+          document.body.setAttribute('data-theme', (typeof resolveTheme === 'function') ? resolveTheme() : 'dark');
+          document.body.setAttribute('data-accent', settings.accentColor);
+        }
+      } catch (e) {}
+    }
+    applyLook(false);
+    function renderLook(){
+      if (!lookEl) return;
+      var cur = look.color || ownerAccent || 'orange';
+      lookEl.innerHTML = '<div class="lk-dim" data-lk="close"></div>' +
+        '<div class="lk-sheet" role="dialog" aria-modal="true" aria-label="' + esc(T('lookTitle', 'Aspetto')) + '"><div class="lk-grab"></div>' +
+        '<div class="lk-t"><b>\uD83C\uDFA8 ' + esc(T('lookTitle', 'Aspetto')) + '</b><button class="lk-x" type="button" data-lk="close" aria-label="' + esc(T('close', 'Chiudi')) + '">\u2715</button></div>' +
+        '<div class="lk-lab">' + esc(T('lookTheme', 'Tema')) + '</div><div class="lk-modes">' +
+        [['light','\u2600\uFE0F',T('settingsLight','Chiaro')],['dark','\uD83C\uDF19',T('settingsDark','Scuro')],['auto','\uD83D\uDCF1',T('lookAuto','Automatico')]].map(function(m){
+          return '<button type="button" class="lk-mode' + (look.mode === m[0] ? ' on' : '') + '" data-mode="' + m[0] + '" aria-pressed="' + (look.mode === m[0]) + '"><span>' + m[1] + '</span>' + esc(m[2]) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="lk-lab">' + esc(T('lookColor', 'Colore')) + '</div><div class="lk-sw">' +
+        LOOK_COLORS.map(function(c){
+          return '<button type="button" data-color="' + c[0] + '" class="' + (cur === c[0] ? 'on' : '') + '" style="background:' + c[1] + '" aria-label="' + esc(c[2]) + '" aria-pressed="' + (cur === c[0]) + '"></button>';
+        }).join('') + '</div>' +
+        '<div class="lk-team">' + (look.color && look.color !== ownerAccent ? '<button class="lk-reset" type="button" data-lk="reset">\u21BA ' + esc(T('lookReset', 'Torna al colore della squadra')) + '</button>' : esc(T('lookTeamColor', 'Stai usando il colore della squadra'))) + '</div>' +
+        '<div class="lk-foot">' + esc(T('lookNote', 'Vale solo su questo dispositivo. Non cambia niente per l\u2019allenatore né per gli altri.')) + '</div></div>';
+    }
+    function openLook(){
+      if (!lookEl) {
+        lookEl = document.createElement('div'); lookEl.id = 'hx-look'; document.body.appendChild(lookEl);
+        lookEl.addEventListener('click', function(e){
+          var t = e.target.closest('[data-lk],[data-mode],[data-color]'); if (!t) return;
+          if (t.getAttribute('data-lk') === 'close') { closeLook(); return; }
+          if (t.getAttribute('data-lk') === 'reset') { look.color = null; }
+          else if (t.hasAttribute('data-mode')) { look.mode = t.getAttribute('data-mode'); }
+          else if (t.hasAttribute('data-color')) { var c = t.getAttribute('data-color'); look.color = (c === ownerAccent) ? null : c; }
+          saveLook(); applyLook(true); renderLook();
+        });
+      }
+      renderLook(); lookEl.classList.add('on');
+    }
+    function closeLook(){ if (lookEl) lookEl.classList.remove('on'); }
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLook(); });
+    window.hxOpenLook = openLook;
+    (function addLookButton(){
+      var hr = document.querySelector('header .header-right'); if (!hr || document.getElementById('hx-look-btn')) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'hx-look-btn'; b.className = 'profile-btn hx-look-btn';
+      b.setAttribute('aria-label', T('lookTitle', 'Aspetto')); b.title = T('lookTitle', 'Aspetto');
+      b.textContent = '\uD83C\uDFA8';
+      b.addEventListener('click', function(e){ e.stopPropagation(); if (lookEl && lookEl.classList.contains('on')) closeLook(); else openLook(); });
+      hr.appendChild(b);
+    })();
+
     // Tutto ciò che modifica i dati diventa inattivo (i pulsanti sono anche nascosti dal CSS)
     ['toggleEditMode','openLiveStartModal','deleteCurrentMatch','editCurrentMatchInfo','openNewPartita',
      'toggleMatchSelectionMode','toggleMatchSelection','bulkDeleteSelectedMatches','openConvocaModal','convocaPlayer',
@@ -14557,7 +14654,7 @@ document.addEventListener("DOMContentLoaded", function() {
       readGate().then(function(gd){
         if (!gd) return invalid();
         gate = gd;
-        if (gate.accent) { try { settings.accentColor = gate.accent; document.body.setAttribute('data-accent', gate.accent); } catch (e) {} }
+        if (gate.accent) { ownerAccent = gate.accent; applyLook(false); }
         if (!gate.pin) return fetchData('', true);
         var saved = ''; try { saved = localStorage.getItem(PIN_KEY) || ''; } catch (e) {}
         if (saved) fetchData(saved, true); else showPin('');
@@ -14605,15 +14702,17 @@ document.addEventListener("DOMContentLoaded", function() {
       DB.portieri = Array.isArray(d.portieri) ? d.portieri : [];
       if (data.season && SEASONS.indexOf(data.season) !== -1) currentSeason = data.season;
       var s = data.settings || {};
-      ['teamName','teamNameBySeason','teamLogo','teamLogoBySeason','opponentLogos','compLogos','accentColor'].forEach(function(k){
+      ['teamName','teamNameBySeason','teamLogo','teamLogoBySeason','opponentLogos','compLogos'].forEach(function(k){
         if (s[k] != null) settings[k] = s[k];
       });
+      if (s.accentColor) ownerAccent = s.accentColor;
       var first = !ready;
       ready = true; window.__hxViewReady = true; lastFetch = Date.now();
       lastVer = data.ver || null;
       try { buildSeasonSelector(); } catch (e) {}
       try { applyTeamIdentity(); } catch (e) {}
-      try { document.body.setAttribute('data-accent', settings.accentColor || 'orange'); } catch (e) {}
+      applyLook(false);
+      if (lookEl && lookEl.classList.contains('on')) renderLook();
       ensureChrome();
       try { document.title = (getTeamName() || 'Hexa Sport') + ' \u00b7 ' + currentSeason + ' \u00b7 Hexa Sport'; } catch (e) {}
       hideGate();
