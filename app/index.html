@@ -3035,6 +3035,18 @@ html.hx-ro .season-selector{pointer-events:none;cursor:default}
 html.hx-ro .season-selector select{display:none !important}
 html.hx-ro .avv-logo-img{pointer-events:none;cursor:default}
 html.hx-ro .lp-pressing{transform:none !important;border-color:var(--border) !important}
+@media (max-width:768px){
+  html.hx-ro .page-mobile-title.hx-title-row{display:flex;align-items:center;gap:0}
+  html.hx-ro .page-mobile-title.hx-title-row > span:not(.pmt-icon){flex:0 1 auto;min-width:0;margin-right:10px}
+  html.hx-ro .hx-title-row > .btn, html.hx-ro .hx-title-row .export-menu-wrap > .btn{margin-left:auto;font-size:12.5px !important;padding:8px 11px !important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  html.hx-ro .hx-title-row .export-menu-wrap{margin-left:auto}
+  html.hx-ro .hx-title-row .export-menu button{font-weight:500;letter-spacing:normal;text-transform:none;line-height:1.3}
+  html.hx-ro #partite-action-bar, html.hx-ro #page-giocatori .action-bar, html.hx-ro #page-portieri .action-bar{display:none !important}
+  html.hx-ro #page-match-detail .back-bar{flex-wrap:nowrap;margin-bottom:14px;gap:10px}
+  html.hx-ro #page-match-detail #detail-breadcrumb{order:0;flex:1 1 auto;flex-basis:auto;min-width:0;padding-top:0;font-size:13px;line-height:1.35;color:var(--text2)}
+  html.hx-ro #detail-breadcrumb .bc-comp{display:block;color:var(--text);font-weight:700;font-size:13.5px}
+  html.hx-ro #detail-breadcrumb .bc-sep{display:none}
+}
 #hx-ro-bar{background:rgba(232,160,32,.14);color:var(--accent);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;border-bottom:1px solid rgba(232,160,32,.25);text-align:center}
 body[data-theme="light"] #hx-ro-bar{color:var(--accent2)}
 #hx-ro-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
@@ -11889,8 +11901,9 @@ function renderMatchDetail(matchId) {
     var parts = p.data.split('-');
     if (parts.length === 3) dataFmt = parts[2] + '/' + parts[1] + '/' + parts[0];
   }
-  document.getElementById('detail-breadcrumb').textContent =
-    (p.competizione ? p.competizione + ' · ' : '') + (dataFmt || t('dateNotSet')) + ' · ' + (p.season || '—');
+  document.getElementById('detail-breadcrumb').innerHTML =
+    (p.competizione ? '<span class="bc-comp">' + escapeHtml(p.competizione) + '</span><span class="bc-sep"> · </span>' : '') +
+    '<span class="bc-rest">' + escapeHtml((dataFmt || t('dateNotSet')) + ' · ' + (p.season || '—')) + '</span>';
   var ris = p.golF > p.golS ? t('win') : (p.golF === p.golS ? t('draw') : t('loss'));
   var risCls = p.golF > p.golS ? 'pill-green' : (p.golF === p.golS ? 'pill-blue' : 'pill-red');
   var sedeTxt = p.sede === 'casa' ? '🏠 ' + t('home') : '✈️ ' + t('away');
@@ -14396,6 +14409,23 @@ document.addEventListener("DOMContentLoaded", function() {
         return __hxOpenModal.apply(this, arguments);
       };
     }
+
+    // Su telefono: Avversari / Esporta salgono nella riga del titolo, così non resta una riga con un pulsante solo
+    var __hxMq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null, __hxHomes = {};
+    var __hxMoves = [['#btn-avversari-list', '#page-partite .page-mobile-title'],
+                     ['#players-export-wrap', '#page-giocatori .page-mobile-title'],
+                     ['#goalies-export-wrap', '#page-portieri .page-mobile-title']];
+    function placeTitleButtons(){
+      __hxMoves.forEach(function(mv){
+        var el = document.querySelector(mv[0]), h1 = document.querySelector(mv[1]);
+        if (!el || !h1) return;
+        if (!__hxHomes[mv[0]]) { var ph = document.createComment('hx-posto'); el.parentNode.insertBefore(ph, el); __hxHomes[mv[0]] = ph; }
+        if (__hxMq && __hxMq.matches) { if (el.parentNode !== h1) h1.appendChild(el); h1.classList.add('hx-title-row'); }
+        else { var home = __hxHomes[mv[0]]; if (el.parentNode === h1) home.parentNode.insertBefore(el, home.nextSibling); h1.classList.remove('hx-title-row'); }
+      });
+    }
+    placeTitleButtons();
+    if (__hxMq) { if (__hxMq.addEventListener) __hxMq.addEventListener('change', placeTitleButtons); else if (__hxMq.addListener) __hxMq.addListener(placeTitleButtons); }
 
     function ensureGate(){
       if (!gateEl) { gateEl = document.createElement('div'); gateEl.id = 'hx-gate'; document.body.appendChild(gateEl); }
