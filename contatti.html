@@ -49,7 +49,7 @@
     <div>
       <form class="auth-form" id="contactForm" novalidate>
         <h2 class="h-md" style="margin-bottom:8px;">Scrivici un messaggio</h2>
-        <p class="sub" style="margin-bottom:26px;">Compila il modulo e ti rispondiamo via email. Dritti al punto, come piace a noi.</p>
+        <p class="sub" style="margin-bottom:26px;">Compila il modulo: si apre la tua app di posta con il messaggio già pronto, ti basta premere Invia. Ti rispondiamo via email, dritti al punto.</p>
 
         <div class="field">
           <label for="name">Nome e cognome</label>
@@ -75,7 +75,7 @@
 
         <button type="submit" class="btn btn-primary btn-lg btn-block">Invia messaggio</button>
 
-        <div class="form-msg" id="form-msg">Grazie! 📨 Abbiamo ricevuto il tuo messaggio, ti risponderemo al più presto.</div>
+        <div class="form-msg" id="form-msg">📨 Si è aperta la tua app di posta con il messaggio pronto: premi <b>Invia</b> per spedirlo. Se non si apre, scrivici a <a href="mailto:support.hexasport@gmail.com">support.hexasport@gmail.com</a>.</div>
       </form>
     </div>
   </div>
@@ -96,13 +96,23 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 (function () {
   "use strict";
   var f = document.getElementById("contactForm");
+  // Motivo già scelto se si arriva da un link (es. contatti.html?motivo=vendite)
+  try {
+    var m = (location.search.match(/[?&]motivo=([a-z]+)/) || [])[1];
+    var sel = document.getElementById("topic");
+    if (m && sel && sel.querySelector('option[value="' + m + '"]')) sel.value = m;
+  } catch (e) {}
+  // Il modulo non ha un server dietro: prepara l'email nell'app di posta di chi scrive
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!f.checkValidity()) { f.reportValidity(); return; }
+    var v = function (id) { return (document.getElementById(id).value || "").trim(); };
+    var sel = document.getElementById("topic");
+    var topic = sel.options[sel.selectedIndex].text;
+    var subject = "Hexa Sport \u00b7 " + topic + " \u00b7 " + v("name");
+    var body = v("message") + "\n\n\u2014\n" + v("name") + "\n" + v("email");
+    window.location.href = "mailto:support.hexasport@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     document.getElementById("form-msg").classList.add("show");
-    var btn = f.querySelector('button[type="submit"]');
-    btn.textContent = "Messaggio inviato ✓";
-    btn.disabled = true;
   });
 })();
 </script>
